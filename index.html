@@ -2,341 +2,1021 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06070c">
 <title>Lirik Jadi Kode – pembuat video lirik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <style>
-:root{--bg:#07080d;--pn:#10131b;--ln:#252a3a;--tx:#e8ebf4;--mu:#8e96ab;--ac:#ffb454;--ok:#7ee787;--er:#ff6b81}
+:root{color-scheme:dark;--bg:#06070c;--pn:#0e1118;--p2:#141926;--ln:#232a3b;--l2:#323c55;--tx:#e8ebf4;--mu:#98a0b6;--ac:#ffb454;--ok:#7ee787;--er:#ff6b81;--r:14px;--cvh:62vh}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.w{max-width:1000px;margin:auto;padding:20px 14px 70px;display:grid;gap:16px}
-@media(min-width:880px){.w{grid-template-columns:1fr 330px}.hd{grid-column:1/-1}.pv{position:sticky;top:14px;align-self:start}}
-h1{margin:0;font:700 24px ui-monospace,Consolas,monospace}h1 i{color:var(--ac);font-style:normal}
-h2{margin:0 0 6px;font-size:16px}
-p{margin:4px 0;color:var(--mu)}
-.c{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:14px;margin-bottom:16px}
-label{display:block;margin:10px 0 0;color:var(--mu);font-size:13px}
-input,select,textarea,button{font:inherit;color:var(--tx);background:#0a0c13;border:1px solid var(--ln);border-radius:7px;padding:8px 10px;width:100%;margin-top:4px}
-textarea{font-family:ui-monospace,Consolas,monospace;resize:vertical}
-button{cursor:pointer;background:#1a2030;width:auto;margin:8px 8px 0 0}
-button.p{background:var(--ac);color:#1a1200;border-color:var(--ac);font-weight:600}
-button:disabled{opacity:.45;cursor:not-allowed}
-:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#tap{display:block;width:100%;padding:18px;font-size:16px;margin:10px 0 0;border-color:var(--ac)}
-#nl{font:14px ui-monospace,Consolas,monospace;color:var(--ac);min-height:1.6em}
-#tb{max-height:300px;overflow:auto;margin-top:10px}
-.r{display:flex;gap:8px;align-items:center;padding:3px 0;border-bottom:1px solid #1a1e2b;height:30px}
-.r input{width:78px;margin:0;padding:3px 6px;flex:none}
-.r button{padding:1px 6px;margin:0;font-size:12px;flex:none}
-.r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:13px ui-monospace,Consolas,monospace}
-canvas{width:100%;max-width:330px;height:auto;display:block;margin:0 auto;background:#000;border-radius:8px;border:1px solid var(--ln)}
-#st{min-height:1.5em;font-size:13px;color:var(--mu)}#st.e{color:var(--er)}#st.o{color:var(--ok)}
-progress{width:100%}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 420px at 12% -10%,rgba(255,180,84,.10),transparent 60%) no-repeat,radial-gradient(700px 380px at 98% 0,rgba(110,160,255,.08),transparent 60%) no-repeat,var(--bg)}
 [hidden]{display:none!important}
+.app{max-width:1120px;margin:auto;padding:16px 14px calc(70px + env(safe-area-inset-bottom))}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;font:800 15px ui-monospace,Consolas,monospace;color:#1a1200;background:linear-gradient(135deg,#ffcf7a,#ff8a3d);box-shadow:0 6px 24px rgba(255,138,61,.35)}
+h1{margin:0;font:700 22px/1.1 ui-monospace,Consolas,monospace}h1 i{color:var(--ac);font-style:normal}
+.brand p{margin:3px 0 0;font-size:13px;color:var(--mu)}
+h2{margin:0 0 4px;font-size:18px}
+h3{margin:20px 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);font-weight:700}
+p{margin:4px 0;color:var(--mu)}
+.hint{font-size:13px}
+.layout{display:block}
+@media(min-width:900px){.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}.pv{grid-column:2;grid-row:1;position:sticky;top:14px}main{grid-column:1;grid-row:1}}
+@media(max-width:899px){:root{--cvh:30vh}.pv{position:sticky;top:0;z-index:30;margin:0 -14px 12px;border-radius:0 0 16px 16px;padding:10px 14px 10px;box-shadow:0 10px 30px rgba(0,0,0,.55)}}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:var(--r);padding:14px}
+.pn{background:var(--pn);border:1px solid var(--ln);border-radius:var(--r);padding:16px}
+
+/* tabs */
+.tabs{display:flex;gap:4px;background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:4px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:1;min-width:max-content;font:inherit;font-size:14px;font-weight:600;color:var(--mu);background:none;border:0;border-radius:9px;padding:9px 12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.tabs button:hover{color:var(--tx)}
+.tabs button[aria-selected=true]{background:#1c2335;color:var(--tx);box-shadow:inset 0 0 0 1px var(--l2)}
+.tabs b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#222a3d;font-size:12px}
+.tabs button[aria-selected=true] b{background:var(--ac);color:#1a1200}
+
+/* form */
+.f{display:block;margin:12px 0 0;color:var(--mu);font-size:13px}
+.f>input:not([type=range]):not([type=checkbox]):not([type=color]),.f>select,.f>textarea{display:block;width:100%;margin-top:5px}
+input,select,textarea{font:inherit;color:var(--tx);background:#0a0d14;border:1px solid var(--ln);border-radius:9px;padding:9px 11px;min-height:40px}
+textarea{font-family:ui-monospace,Consolas,monospace;font-size:14px;resize:vertical;line-height:1.5}
+input[type=number]{-moz-appearance:textfield}
+:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:560px){.g2{grid-template-columns:1fr}}
+.btn{font:inherit;font-size:14px;color:var(--tx);background:#182033;border:1px solid var(--l2);border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
+.btn:hover:not(:disabled){background:#1f2942}
+.btn.p{background:linear-gradient(180deg,#ffc36b,#ffa43b);color:#1d1300;border-color:#ffb454;font-weight:700}
+.btn.p:hover:not(:disabled){filter:brightness(1.06);background:linear-gradient(180deg,#ffc36b,#ffa43b)}
+.btn.s{padding:4px 10px;min-height:32px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acts .grow{flex:1}
+.rg{display:flex;gap:10px;align-items:center;margin-top:6px}
+.rg input{flex:1;min-height:0;padding:0;accent-color:var(--ac);background:none;border:0}
+.rg output{min-width:48px;text-align:right;color:var(--tx);font:12px ui-monospace,Consolas,monospace}
+.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px 16px;margin-top:8px}
+.sw{display:flex;align-items:center;gap:10px;color:var(--tx);cursor:pointer;font-size:14px}
+.sw input{appearance:none;-webkit-appearance:none;flex:none;width:36px;height:20px;min-height:0;padding:0;margin:0;border-radius:20px;background:#222a3b;border:1px solid var(--l2);position:relative;cursor:pointer;transition:.15s}
+.sw input::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--mu);transition:.15s}
+.sw input:checked{background:var(--ac);border-color:var(--ac)}
+.sw input:checked::after{left:18px;background:#1a1200}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* dropzone */
+.dz{position:relative;display:grid;place-items:center;text-align:center;gap:2px;padding:22px 12px;border:1.5px dashed var(--l2);border-radius:12px;background:#0b0e15;cursor:pointer;margin-top:8px}
+.dz:hover,.dz.on,.dz:focus-within{border-color:var(--ac);background:#15130c}
+.dz .ic{font-size:26px;line-height:1}
+.dz b{word-break:break-all}
+.dz small{color:var(--mu)}
+
+/* theme chips */
+.ths{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+.th{border:1px solid var(--l2);border-radius:11px;padding:10px;text-align:left;cursor:pointer;font:600 12.5px ui-monospace,Consolas,monospace;min-height:66px;color:#fff}
+.th:hover{border-color:#5a6788}
+.th[aria-pressed=true]{outline:2px solid var(--ac);outline-offset:1px}
+.th small{display:block;margin-top:7px;font:500 11px system-ui,sans-serif;color:#cfd5e6}
+.dt{margin-top:10px;border:1px solid var(--ln);border-radius:10px;background:#0b0e15}
+.dt summary{cursor:pointer;padding:10px 12px;color:var(--mu);font-size:13px}
+.cps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 12px;padding:4px 12px 12px}
+.cp{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx)}
+.cp input{width:34px;height:28px;min-height:0;padding:0;border:1px solid var(--l2);border-radius:6px;background:none;cursor:pointer}
+
+/* preview */
+.cvw{--ar:.5625;position:relative}
+#cv{display:block;margin:0 auto;width:min(100%,calc(var(--cvh)*var(--ar)));height:auto;background:#000;border-radius:10px;border:1px solid var(--ln)}
+.demo{position:absolute;left:50%;top:8px;transform:translateX(-50%);font-size:11px;background:rgba(0,0,0,.6);border:1px solid var(--l2);border-radius:20px;padding:2px 10px;color:var(--mu);pointer-events:none;white-space:nowrap}
+.tr{display:flex;align-items:center;gap:10px;margin-top:10px}
+.tr input[type=range]{flex:1;min-height:0;padding:0;accent-color:var(--ac);background:none;border:0;min-width:0}
+.tr .btn{min-width:42px;padding:6px 10px}
+#tm{font:12px ui-monospace,Consolas,monospace;color:var(--mu);white-space:nowrap}
+.pv .acts{margin-top:10px}
+.pv .acts .btn.p{flex:1}
+progress{width:100%;height:8px;accent-color:var(--ac);margin-top:6px}
+#pgt{font-size:12px;color:var(--mu);display:flex;justify-content:space-between;gap:8px;align-items:center}
+#st{min-height:1.5em;font-size:13px;color:var(--mu);margin-top:8px}#st.e{color:var(--er)}#st.o{color:var(--ok)}
+@media(max-width:899px){#st{margin-top:4px;font-size:12px}.pv .acts{margin-top:8px}}
+
+/* sync */
+.tap{display:block;width:100%;margin:12px 0 0;padding:20px;font:700 16px system-ui;color:var(--tx);background:#1a2030;border:2px solid var(--ac);border-radius:12px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tap:disabled{opacity:.4;cursor:not-allowed;border-color:var(--l2)}
+.tap:not(:disabled):active{background:#2a2412}
+.nl{font:14px ui-monospace,Consolas,monospace;color:var(--ac);min-height:1.6em;margin-top:8px}
+.nl small{display:block;color:var(--mu);font-size:12px}
+.empty{padding:22px;text-align:center;color:var(--mu);border:1px dashed var(--l2);border-radius:12px;margin-top:10px}
+.tlh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.tlh label{display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-weight:400}
+.tlh input{accent-color:var(--ac);min-height:0;padding:0;background:none;border:0;width:120px}
+.tlb{overflow-x:auto;border:1px solid var(--ln);border-radius:10px;background:#0a0d14;margin-top:8px}
+.tli{position:relative;height:110px;width:max-content}
+#tlc{display:block;touch-action:none;cursor:crosshair}
+#ph{position:absolute;top:0;left:0;width:2px;height:100%;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.75);pointer-events:none;will-change:transform}
+.tbl{max-height:340px;overflow:auto;margin-top:10px;position:relative;border:1px solid var(--ln);border-radius:10px;background:#0a0d14}
+.r{display:grid;grid-template-columns:26px 78px auto minmax(0,1fr) 30px;gap:6px;align-items:center;padding:5px 8px;border-bottom:1px solid #161b27}
+.r:last-child{border-bottom:0}
+.r.on{background:rgba(255,180,84,.09);box-shadow:inset 3px 0 var(--ac)}
+.r .n{color:var(--mu);font:12px ui-monospace,Consolas,monospace;text-align:right}
+.r input{min-height:32px;padding:3px 7px;font-size:13px;width:100%}
+.r .tx{font-family:ui-monospace,Consolas,monospace}
+.r .rb{display:flex;gap:3px}
+.r button{font:inherit;font-size:12px;color:var(--tx);background:#182033;border:1px solid var(--l2);border-radius:7px;min-width:28px;height:30px;padding:0 5px;cursor:pointer}
+.r button:hover{background:#222d48}
+.r .x{color:var(--er);min-width:0;width:30px}
+@media(max-width:600px){.r{grid-template-columns:24px 78px 1fr 30px;grid-template-areas:"n tm rb x" ". tx tx tx"}.r .n{grid-area:n}.r .tm{grid-area:tm}.r .rb{grid-area:rb}.r .tx{grid-area:tx}.r .x{grid-area:x}}
+
+/* result */
+#rv{display:block;width:100%;max-height:52vh;border-radius:10px;background:#000;margin-top:10px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:13px;margin-top:8px}
+.kv dt{color:var(--mu)}.kv dd{margin:0;color:var(--tx)}
+.eng{margin-top:12px;font-size:13px;padding:10px 12px;border-radius:10px;border:1px solid var(--ln);background:#0b0e15;color:var(--mu)}
+.eng b{color:var(--ok)}.eng.w b{color:var(--ac)}
+main[inert]{opacity:.55;pointer-events:none}
+@media(max-width:480px){.tabs button{padding:8px 7px;font-size:13px;gap:4px}.tabs b{width:18px;height:18px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="w">
-<header class="hd"><h1>lirik<i>.</i>jadiKode()</h1><p>Masukkan audio dan lirik, atur waktunya, unduh videonya. Semua berjalan di browser Anda, tanpa server.</p></header>
-<main>
-<section class="c">
-<h2>1. Bahan</h2>
-<label>File audio (MP3, M4A, WAV)<input type="file" id="af" accept="audio/*,video/*"></label>
-<label>Judul lagu<input id="ti" value="Kita Lewati Berdua"></label>
-<label>Lirik, satu baris per baris kode. Format LRC ([01:23.45] teks) juga bisa, waktunya otomatis terpakai.
-<textarea id="ly" rows="9" placeholder="namun percayalah&#10;kita akan lewati berdua&#10;di kala hujan turun"></textarea></label>
-<div class="g">
-<label>Gaya kode<select id="md"><option value="auto">Otomatis dari lirik</option><option value="raw">Manual (saya tulis kodenya)</option></select></label>
-<label>Ukuran video<select id="sz"><option value="576x1024">576×1024 (cepat)</option><option value="720x1280">720×1280</option><option value="1080x1920">1080×1920 (HD, berat)</option></select></label>
+<div class="app">
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">&lt;/&gt;</div>
+    <div><h1>lirik<i>.</i>jadiKode()</h1><p>Ubah lirik lagu jadi video “mengetik kode”. Semua diproses di browser Anda, tanpa server.</p></div>
+  </div>
+  <div class="acts" style="margin:0"><button class="btn s" id="sv" type="button">Simpan proyek</button><button class="btn s" id="ld" type="button">Buka proyek</button><input type="file" id="pf" accept=".json,application/json" hidden></div>
+</header>
+
+<div class="layout">
+<!-- ============ PRATINJAU ============ -->
+<aside class="pv card" aria-label="Pratinjau dan unduh">
+  <div class="cvw"><canvas id="cv" width="576" height="1024" aria-label="Pratinjau video"></canvas><span class="demo" id="demo">Contoh tampilan</span></div>
+  <div class="tr">
+    <button class="btn" id="pl" type="button" aria-label="Putar">▶</button>
+    <input type="range" id="sk" min="0" max="1" step="0.05" value="0" aria-label="Posisi lagu">
+    <span id="tm">0:00</span>
+  </div>
+  <div class="acts">
+    <button class="btn p" id="ex" type="button">⬇ Unduh video</button>
+    <button class="btn" id="png" type="button" title="Simpan frame saat ini sebagai gambar">PNG</button>
+  </div>
+  <div id="exw" hidden>
+    <progress id="pg" max="1" value="0"></progress>
+    <div id="pgt"><span id="pgs"></span><button class="btn s" id="cx" type="button">Batal</button></div>
+  </div>
+  <div id="st" role="status" aria-live="polite"></div>
+</aside>
+
+<!-- ============ PANEL ============ -->
+<main id="mn">
+<div class="tabs" role="tablist" aria-label="Langkah">
+  <button role="tab" type="button" data-tab="p1" aria-selected="true" aria-controls="p1"><b>1</b>Bahan</button>
+  <button role="tab" type="button" data-tab="p2" aria-selected="false" aria-controls="p2"><b>2</b>Waktu</button>
+  <button role="tab" type="button" data-tab="p3" aria-selected="false" aria-controls="p3"><b>3</b>Tampilan</button>
+  <button role="tab" type="button" data-tab="p4" aria-selected="false" aria-controls="p4"><b>4</b>Ekspor</button>
 </div>
-<button class="p" id="go">Lanjut ke sinkronisasi</button>
+
+<!-- 1 BAHAN -->
+<section class="pn" id="p1" role="tabpanel">
+  <h2>Bahan</h2>
+  <label class="dz" id="dz"><input class="vh" type="file" id="af" accept="audio/*,video/*"><span class="ic" aria-hidden="true">♪</span><b id="dzt">Pilih atau seret file audio ke sini</b><small id="dzs">MP3, M4A, WAV, OGG, atau video (diambil suaranya)</small></label>
+  <div class="g2">
+    <label class="f">Judul lagu<input id="ti" value="Kita Lewati Berdua" maxlength="80" autocomplete="off"></label>
+    <label class="f">Gaya kode
+      <select data-o="lang"><option value="ts">TypeScript (otomatis dari lirik)</option><option value="py">Python (otomatis dari lirik)</option><option value="raw">Manual (saya tulis kodenya)</option></select>
+    </label>
+  </div>
+  <label class="f">Lirik, satu baris per baris kode. Format LRC ([01:23.45] teks) juga bisa, waktunya otomatis terpakai.
+    <textarea id="ly" rows="9" placeholder="namun percayalah&#10;kita akan lewati berdua&#10;di kala hujan turun"></textarea>
+  </label>
+  <div class="acts"><button class="btn p" id="go" type="button">Terapkan lirik, lanjut ke sinkronisasi</button><button class="btn" id="rs" type="button">Reset proyek</button></div>
 </section>
-<section class="c" id="s2" hidden>
-<h2>2. Sinkronisasi waktu</h2>
-<p>Putar lagu lambat, ketuk tombol (atau Spasi) tepat saat tiap baris mulai dinyanyikan. Lalu koreksi di tabel: ▶ putar dari baris itu, ⏱ pakai posisi lagu sekarang, − / + geser 0,1 dtk.</p>
-<label>Kecepatan lagu saat tap-sync<select id="sp"><option value="1">Normal</option><option value="0.75" selected>Lambat 0,75×</option><option value="0.5">Sangat lambat 0,5×</option></select></label>
-<button id="sb">Mulai tap-sync</button><button id="un">Ulang baris terakhir</button><button id="eq">Bagi rata otomatis</button><button id="ofm">Semua −0,1 dtk</button><button id="ofp">Semua +0,1 dtk</button>
-<button id="tap" disabled>KETUK saat baris ini dimulai</button>
-<div id="nl"></div>
-<div id="tb"></div>
+
+<!-- 2 WAKTU -->
+<section class="pn" id="p2" role="tabpanel" hidden>
+  <h2>Sinkronisasi waktu</h2>
+  <div class="empty" id="e2">Pilih audio dan terapkan lirik di langkah 1 dulu.</div>
+  <div id="c2" hidden>
+    <p class="hint">Putar lagu lambat, ketuk tombol besar (atau tekan Spasi) tepat saat tiap baris mulai dinyanyikan. Lalu rapikan di linimasa: seret penanda untuk menggeser waktu, klik gelombang untuk pindah posisi.</p>
+    <div class="g2">
+      <label class="f">Kecepatan saat tap-sync
+        <select data-o="sp"><option value="1">Normal</option><option value="0.75">Lambat 0,75×</option><option value="0.5">Sangat lambat 0,5×</option></select>
+      </label>
+      <label class="f">Kompensasi refleks
+        <span class="rg"><input type="range" data-o="rt" min="0" max="300" step="10"><output data-for="rt"></output></span>
+      </label>
+    </div>
+    <div class="acts">
+      <button class="btn p" id="sb" type="button">Mulai tap-sync</button>
+      <button class="btn" id="sx" type="button" disabled>Berhenti</button>
+      <button class="btn" id="un" type="button" disabled>Ulang baris terakhir</button>
+      <button class="btn" id="eq" type="button">Bagi rata otomatis</button>
+    </div>
+    <button class="tap" id="tap" type="button" disabled>KETUK saat baris ini dimulai</button>
+    <div class="nl" id="nl" aria-live="polite"></div>
+    <div class="tlh"><span>Linimasa</span><label>Zoom<input type="range" data-o="zm" min="20" max="240" step="10" aria-label="Zoom linimasa"></label></div>
+    <div class="tlb" id="tlb" hidden><div class="tli"><canvas id="tlc" aria-label="Linimasa gelombang suara dan penanda lirik"></canvas><div id="ph"></div></div></div>
+    <div class="acts">
+      <button class="btn s" id="uz" type="button" title="Ctrl+Z">↶ Urungkan</button>
+      <button class="btn s" id="ofm" type="button">Semua −0,1 dtk</button>
+      <button class="btn s" id="ofp" type="button">Semua +0,1 dtk</button>
+      <label class="sw" style="margin-left:auto"><input type="checkbox" id="fl" checked><span>Ikuti baris</span></label>
+    </div>
+    <div class="tbl" id="tb"></div>
+    <p class="hint">Pintasan: Spasi = putar/jeda (atau ketuk saat tap-sync) · ← → = geser 2 dtk (Shift = 0,5) · Ctrl+Z = urungkan.</p>
+  </div>
+</section>
+
+<!-- 3 TAMPILAN -->
+<section class="pn" id="p3" role="tabpanel" hidden>
+  <h2>Tampilan</h2>
+  <p class="hint">Perubahan langsung terlihat di pratinjau. Sebelum audio dipilih, pratinjau memakai contoh lirik.</p>
+  <h3>Tema warna</h3>
+  <div class="ths" id="ths"></div>
+  <details class="dt"><summary>Atur warna sendiri</summary><div class="cps" id="cps"></div></details>
+
+  <h3>Teks kode</h3>
+  <div class="g2">
+    <label class="f">Jenis huruf
+      <select data-o="fam"><option value="jb">JetBrains Mono</option><option value="fira">Fira Code</option><option value="cas">Cascadia Code</option><option value="cons">Consolas</option><option value="sf">SF Mono / Menlo</option><option value="cou">Courier New</option><option value="mono">Monospace bawaan</option></select>
+    </label>
+    <label class="f">Ketebalan
+      <select data-o="fwt"><option value="400">Tipis</option><option value="600">Sedang</option><option value="700">Tebal</option><option value="800">Sangat tebal</option></select>
+    </label>
+    <label class="f">Ukuran teks<span class="rg"><input type="range" data-o="fsz" min="0.7" max="1.4" step="0.05"><output data-for="fsz"></output></span></label>
+    <label class="f">Jarak antarbaris<span class="rg"><input type="range" data-o="lh" min="1.3" max="2.4" step="0.05"><output data-for="lh"></output></span></label>
+    <label class="f">Kecepatan mengetik<span class="rg"><input type="range" data-o="tsp" min="0.5" max="3" step="0.1"><output data-for="tsp"></output></span></label>
+  </div>
+
+  <h3>Efek</h3>
+  <div class="g2">
+    <label class="f">Partikel latar<span class="rg"><input type="range" data-o="fxp" min="0" max="200" step="10"><output data-for="fxp"></output></span></label>
+    <label class="f">Cahaya (glow)<span class="rg"><input type="range" data-o="fxg" min="0" max="200" step="10"><output data-for="fxg"></output></span></label>
+    <label class="f">Kemiringan 3D<span class="rg"><input type="range" data-o="fxt" min="0" max="200" step="10"><output data-for="fxt"></output></span></label>
+    <label class="f">Vinyet (tepi gelap)<span class="rg"><input type="range" data-o="fxv" min="0" max="150" step="10"><output data-for="fxv"></output></span></label>
+    <label class="f">Garis scanline (retro)<span class="rg"><input type="range" data-o="fxs" min="0" max="100" step="10"><output data-for="fxs"></output></span></label>
+  </div>
+
+  <h3>Elemen</h3>
+  <div class="sws">
+    <label class="sw"><input type="checkbox" data-o="oln"><span>Nomor baris</span></label>
+    <label class="sw"><input type="checkbox" data-o="ocr"><span>Kursor mengetik</span></label>
+    <label class="sw"><input type="checkbox" data-o="otb"><span>Popup “Tab”</span></label>
+    <label class="sw"><input type="checkbox" data-o="obd"><span>Pita sorot baris</span></label>
+    <label class="sw"><input type="checkbox" data-o="ohd"><span>Header nama file</span></label>
+    <label class="sw"><input type="checkbox" data-o="oen"><span>Zoom-out di akhir</span></label>
+    <label class="sw"><input type="checkbox" data-o="ote"><span>Layar terminal akhir</span></label>
+  </div>
+
+  <h3>Teks tambahan</h3>
+  <div class="g2">
+    <label class="f">Watermark (mis. @namakamu)<input data-o="wm" maxlength="40" placeholder="kosongkan untuk menyembunyikan" autocomplete="off"></label>
+    <label class="f">Perintah terminal akhir<input data-o="tcmd" maxlength="60" placeholder="otomatis, mis. bun run kitaLewatiBerdua" autocomplete="off"></label>
+  </div>
+  <div class="acts"><button class="btn" id="rl" type="button">Kembalikan tampilan bawaan</button></div>
+</section>
+
+<!-- 4 EKSPOR -->
+<section class="pn" id="p4" role="tabpanel" hidden>
+  <h2>Ekspor video</h2>
+  <div class="g2">
+    <label class="f">Rasio layar
+      <select data-o="ra"><option value="9:16">9:16 — TikTok, Reels, Shorts</option><option value="4:5">4:5 — Feed Instagram</option><option value="1:1">1:1 — Persegi</option><option value="16:9">16:9 — YouTube / layar lebar</option></select>
+    </label>
+    <label class="f">Resolusi
+      <select data-o="qs"><option value="s">Hemat (cepat, file kecil)</option><option value="m">Standar HD</option><option value="l">Tinggi Full HD (lebih lama)</option></select>
+    </label>
+    <label class="f">Frame per detik
+      <select data-o="fps"><option value="24">24 fps</option><option value="30">30 fps</option><option value="60">60 fps (halus, file besar)</option></select>
+    </label>
+    <label class="f">Format
+      <select data-o="fmt"><option value="auto">Otomatis (MP4 bila bisa)</option><option value="mp4">MP4</option><option value="webm">WebM</option></select>
+    </label>
+    <label class="f">Kualitas gambar
+      <select data-o="qb"><option value="0.6">Hemat ukuran</option><option value="1">Seimbang</option><option value="1.7">Terbaik</option></select>
+    </label>
+    <label class="f">Fade-out suara di akhir<span class="rg"><input type="range" data-o="fad" min="0" max="3" step="0.5"><output data-for="fad"></output></span></label>
+  </div>
+  <p id="vsz" class="hint"></p>
+
+  <h3>Potong lagu</h3>
+  <p class="hint">Mau ambil sebagian lagu saja (mis. 30 detik reff)? Atur awal dan akhir. Penanda abu-abu di linimasa menunjukkan bagian yang dibuang.</p>
+  <div class="g2">
+    <label class="f">Mulai (detik)<input type="number" id="t0n" min="0" step="0.1" inputmode="decimal"></label>
+    <label class="f">Selesai (detik)<input type="number" id="t1n" min="0" step="0.1" inputmode="decimal"></label>
+  </div>
+  <div class="acts"><button class="btn s" id="t0b" type="button">Mulai = posisi lagu sekarang</button><button class="btn s" id="t1b" type="button">Selesai = posisi lagu sekarang</button><button class="btn s" id="t01" type="button">Pakai seluruh lagu</button></div>
+  <p id="tlen" class="hint"></p>
+
+  <div class="eng" id="eng">Memeriksa kemampuan browser…</div>
+
+  <div id="res" hidden>
+    <h3>Hasil terakhir</h3>
+    <video id="rv" controls playsinline preload="metadata"></video>
+    <dl class="kv" id="ri"></dl>
+    <div class="acts"><a class="btn p" id="rd" href="#" download>⬇ Unduh lagi</a></div>
+  </div>
 </section>
 </main>
-<aside class="pv c">
-<h2>3. Pratinjau dan unduh</h2>
-<canvas id="cv" width="576" height="1024"></canvas>
-<input type="range" id="sk" min="0" max="1" step="0.05" value="0" aria-label="Posisi lagu">
-<p><span id="tm">0:00</span></p>
-<button id="pl">▶ Putar</button><button class="p" id="ex">Unduh video</button>
-<progress id="pg" max="1" value="0" hidden></progress>
-<div id="st" role="status"></div>
-</aside>
+</div>
 </div>
 <audio id="au" preload="auto"></audio>
+
+<!-- Pustaka muxer (MIT): mp4-muxer 5.2.2 dan webm-muxer 5.1.4, oleh Vanilagy. Disematkan agar berjalan offline. -->
+<script>var Mp4Muxer=(()=>{var e=Object.defineProperty,t=Object.getOwnPropertyDescriptor,i=Object.getOwnPropertyNames,s=Object.prototype.hasOwnProperty,a=(e,t,i)=>{if(!t.has(e))throw TypeError("Cannot "+i)},r=(e,t,i)=>(a(e,t,"read from private field"),i?i.call(e):t.get(e)),n=(e,t,i)=>{if(t.has(e))throw TypeError("Cannot add the same private member more than once");t instanceof WeakSet?t.add(e):t.set(e,i)},o=(e,t,i,s)=>(a(e,t,"write to private field"),s?s.call(e,i):t.set(e,i),i),h=(e,t,i)=>(a(e,t,"access private method"),i),l={};((t,i)=>{for(var s in i)e(t,s,{get:i[s],enumerable:!0})})(l,{ArrayBufferTarget:()=>Me,FileSystemWritableFileStreamTarget:()=>Oe,Muxer:()=>Rt,StreamTarget:()=>We});var d,f,u,m,p,c,w,g,b=new Uint8Array(8),y=new DataView(b.buffer),k=e=>[(e%256+256)%256],T=e=>(y.setUint16(0,e,!1),[b[0],b[1]]),C=e=>(y.setUint32(0,e,!1),[b[1],b[2],b[3]]),v=e=>(y.setUint32(0,e,!1),[b[0],b[1],b[2],b[3]]),S=e=>(y.setUint32(0,Math.floor(e/2**32),!1),y.setUint32(4,e,!1),[b[0],b[1],b[2],b[3],b[4],b[5],b[6],b[7]]),x=e=>(y.setInt16(0,256*e,!1),[b[0],b[1]]),z=e=>(y.setInt32(0,65536*e,!1),[b[0],b[1],b[2],b[3]]),E=e=>(y.setInt32(0,2**30*e,!1),[b[0],b[1],b[2],b[3]]),A=(e,t=!1)=>{let i=Array(e.length).fill(null).map((t,i)=>e.charCodeAt(i));return t&&i.push(0),i},M=e=>e&&e[e.length-1],W=e=>{let t;for(let i of e)(!t||i.presentationTimestamp>t.presentationTimestamp)&&(t=i);return t},O=(e,t,i=!0)=>{let s=e*t;return i?Math.round(s):s},B=e=>{let t=e*(Math.PI/180),i=Math.cos(t),s=Math.sin(t);return[i,s,0,-s,i,0,0,0,1]},U=B(0),D=e=>[z(e[0]),z(e[1]),E(e[2]),z(e[3]),z(e[4]),E(e[5]),z(e[6]),z(e[7]),E(e[8])],j=e=>e?"object"!=typeof e?e:Array.isArray(e)?e.map(j):Object.fromEntries(Object.entries(e).map(([e,t])=>[e,j(t)])):e,R=e=>e>=0&&e<2**32,I=(e,t,i)=>({type:e,contents:t&&new Uint8Array(t.flat(10)),children:i}),N=(e,t,i,s,a)=>I(e,[k(t),C(i),s??[]],a),V=e=>({type:"mdat",largeSize:e}),F=(e,t,i=!1)=>I("moov",null,[L(t,e),...e.map(e=>$(e,t)),i?me(e):null]),L=(e,t)=>{let i=O(Math.max(0,...t.filter(e=>e.samples.length>0).map(e=>{const t=W(e.samples);return t.presentationTimestamp+t.duration})),Bt),s=Math.max(...t.map(e=>e.id))+1,a=!R(e)||!R(i),r=a?S:v;return N("mvhd",+a,0,[r(e),r(e),v(Bt),r(i),z(1),x(1),Array(10).fill(0),D(U),Array(24).fill(0),v(s)])},$=(e,t)=>I("trak",null,[P(e,t),H(e,t)]),P=(e,t)=>{let i,s=W(e.samples),a=O(s?s.presentationTimestamp+s.duration:0,Bt),r=!R(t)||!R(a),n=r?S:v;return i="video"===e.info.type?"number"==typeof e.info.rotation?B(e.info.rotation):e.info.rotation:U,N("tkhd",+r,3,[n(t),n(t),v(e.id),v(0),n(a),Array(8).fill(0),T(0),T(0),x("audio"===e.info.type?1:0),T(0),D(i),z("video"===e.info.type?e.info.width:0),z("video"===e.info.type?e.info.height:0)])},H=(e,t)=>I("mdia",null,[_(e,t),q("video"===e.info.type?"vide":"soun"),G(e)]),_=(e,t)=>{let i=W(e.samples),s=O(i?i.presentationTimestamp+i.duration:0,e.timescale),a=!R(t)||!R(s),r=a?S:v;return N("mdhd",+a,0,[r(t),r(t),v(e.timescale),r(s),T(21956),T(0)])},q=e=>N("hdlr",0,0,[A("mhlr"),A(e),v(0),v(0),v(0),A("mp4-muxer-hdlr",!0)]),G=e=>I("minf",null,["video"===e.info.type?J():K(),Q(),Z(e)]),J=()=>N("vmhd",0,1,[T(0),T(0),T(0),T(0)]),K=()=>N("smhd",0,0,[T(0),T(0)]),Q=()=>I("dinf",null,[X()]),X=()=>N("dref",0,0,[v(1)],[Y()]),Y=()=>N("url ",0,1),Z=e=>{const t=e.compositionTimeOffsetTable.length>1||e.compositionTimeOffsetTable.some(e=>0!==e.sampleCompositionTimeOffset);return I("stbl",null,[ee(e),oe(e),he(e),le(e),de(e),fe(e),t?ue(e):null])},ee=e=>N("stsd",0,0,[v(1)],["video"===e.info.type?te(Se[e.info.codec],e):ne(ze[e.info.codec],e)]),te=(e,t)=>{return I(e,[Array(6).fill(0),T(1),T(0),T(0),Array(12).fill(0),T(t.info.width),T(t.info.height),v(4718592),v(4718592),v(0),T(1),Array(32).fill(0),T(24),(i=65535,y.setInt16(0,i,!1),[b[0],b[1]])],[xe[t.info.codec](t),t.info.decoderConfig.colorSpace?re(t):null]);var i},ie={bt709:1,bt470bg:5,smpte170m:6},se={bt709:1,smpte170m:6,"iec61966-2-1":13},ae={rgb:0,bt709:1,bt470bg:5,smpte170m:6},re=e=>I("colr",[A("nclx"),T(ie[e.info.decoderConfig.colorSpace.primaries]),T(se[e.info.decoderConfig.colorSpace.transfer]),T(ae[e.info.decoderConfig.colorSpace.matrix]),k((e.info.decoderConfig.colorSpace.fullRange?1:0)<<7)]),ne=(e,t)=>I(e,[Array(6).fill(0),T(1),T(0),T(0),v(0),T(t.info.numberOfChannels),T(16),T(0),T(0),z(t.info.sampleRate)],[Ee[t.info.codec](t)]),oe=e=>N("stts",0,0,[v(e.timeToSampleTable.length),e.timeToSampleTable.map(e=>[v(e.sampleCount),v(e.sampleDelta)])]),he=e=>{if(e.samples.every(e=>"key"===e.type))return null;let t=[...e.samples.entries()].filter(([,e])=>"key"===e.type);return N("stss",0,0,[v(t.length),t.map(([e])=>v(e+1))])},le=e=>N("stsc",0,0,[v(e.compactlyCodedChunkTable.length),e.compactlyCodedChunkTable.map(e=>[v(e.firstChunk),v(e.samplesPerChunk),v(1)])]),de=e=>N("stsz",0,0,[v(0),v(e.samples.length),e.samples.map(e=>v(e.size))]),fe=e=>e.finalizedChunks.length>0&&M(e.finalizedChunks).offset>=2**32?N("co64",0,0,[v(e.finalizedChunks.length),e.finalizedChunks.map(e=>S(e.offset))]):N("stco",0,0,[v(e.finalizedChunks.length),e.finalizedChunks.map(e=>v(e.offset))]),ue=e=>N("ctts",0,0,[v(e.compositionTimeOffsetTable.length),e.compositionTimeOffsetTable.map(e=>[v(e.sampleCount),v(e.sampleCompositionTimeOffset)])]),me=e=>I("mvex",null,e.map(pe)),pe=e=>N("trex",0,0,[v(e.id),v(1),v(0),v(0),v(0)]),ce=(e,t)=>I("moof",null,[we(e),...t.map(be)]),we=e=>N("mfhd",0,0,[v(e)]),ge=e=>{let t=0,i=0,s="delta"===e.type;return i|=+s,t|=s?1:2,t<<24|i<<16},be=e=>I("traf",null,[ye(e),ke(e),Te(e)]),ye=e=>{let t=0;t|=8,t|=16,t|=32,t|=131072;let i=e.currentChunk.samples[1]??e.currentChunk.samples[0],s={duration:i.timescaleUnitsToNextSample,size:i.size,flags:ge(i)};return N("tfhd",0,131128,[v(e.id),v(s.duration),v(s.size),v(s.flags)])},ke=e=>N("tfdt",1,0,[S(O(e.currentChunk.startTimestamp,e.timescale))]),Te=e=>{let t=e.currentChunk.samples.map(e=>e.timescaleUnitsToNextSample),i=e.currentChunk.samples.map(e=>e.size),s=e.currentChunk.samples.map(ge),a=e.currentChunk.samples.map(t=>O(t.presentationTimestamp-t.decodeTimestamp,e.timescale)),r=new Set(t),n=new Set(i),o=new Set(s),h=new Set(a),l=2===o.size&&s[0]!==s[1],d=r.size>1,f=n.size>1,u=!l&&o.size>1,m=h.size>1||[...h].some(e=>0!==e),p=0;return p|=1,p|=4*+l,p|=256*+d,p|=512*+f,p|=1024*+u,p|=2048*+m,N("trun",1,p,[v(e.currentChunk.samples.length),v(e.currentChunk.offset-e.currentChunk.moofOffset||0),l?v(s[0]):[],e.currentChunk.samples.map((e,r)=>{return[d?v(t[r]):[],f?v(i[r]):[],u?v(s[r]):[],m?(n=a[r],y.setInt32(0,n,!1),[b[0],b[1],b[2],b[3]]):[]];var n})])},Ce=(e,t)=>N("tfra",1,0,[v(e.id),v(63),v(e.finalizedChunks.length),e.finalizedChunks.map(i=>[S(O(i.startTimestamp,e.timescale)),S(i.moofOffset),v(t+1),v(1),v(1)])]),ve=()=>N("mfro",0,0,[v(0)]),Se={avc:"avc1",hevc:"hvc1",vp9:"vp09",av1:"av01"},xe={avc:e=>e.info.decoderConfig&&I("avcC",[...new Uint8Array(e.info.decoderConfig.description)]),hevc:e=>e.info.decoderConfig&&I("hvcC",[...new Uint8Array(e.info.decoderConfig.description)]),vp9:e=>{if(!e.info.decoderConfig)return null;let t=e.info.decoderConfig;if(!t.colorSpace)throw new Error("'colorSpace' is required in the decoder config for VP9.");let i=t.codec.split("."),s=Number(i[1]),a=Number(i[2]),r=0+(Number(i[3])<<4)+Number(t.colorSpace.fullRange);return N("vpcC",1,0,[k(s),k(a),k(r),k(2),k(2),k(2),T(0)])},av1:()=>I("av1C",[129,0,0,0])},ze={aac:"mp4a",opus:"Opus"},Ee={aac:e=>{let t=new Uint8Array(e.info.decoderConfig.description);return N("esds",0,0,[v(58753152),k(32+t.byteLength),T(1),k(0),v(75530368),k(18+t.byteLength),k(64),k(21),C(0),v(130071),v(130071),v(92307584),k(t.byteLength),...t,v(109084800),k(1),k(2)])},opus:e=>{let t=3840,i=0;const s=e.info.decoderConfig?.description;if(s){if(s.byteLength<18)throw new TypeError("Invalid decoder description provided for Opus; must be at least 18 bytes long.");const e=ArrayBuffer.isView(s)?new DataView(s.buffer,s.byteOffset,s.byteLength):new DataView(s);t=e.getUint16(10,!0),i=e.getInt16(14,!0)}return I("dOps",[k(0),k(e.info.numberOfChannels),T(t),v(e.info.sampleRate),x(i),k(0)])}},Ae=(Symbol("isTarget"),class{}),Me=class extends Ae{constructor(){super(...arguments),this.buffer=null}},We=class extends Ae{constructor(e){if(super(),this.options=e,"object"!=typeof e)throw new TypeError("StreamTarget requires an options object to be passed to its constructor.");if(e.onData){if("function"!=typeof e.onData)throw new TypeError("options.onData, when provided, must be a function.");if(e.onData.length<2)throw new TypeError("options.onData, when provided, must be a function that takes in at least two arguments (data and position). Ignoring the position argument, which specifies the byte offset at which the data is to be written, can lead to broken outputs.")}if(void 0!==e.chunked&&"boolean"!=typeof e.chunked)throw new TypeError("options.chunked, when provided, must be a boolean.");if(void 0!==e.chunkSize&&(!Number.isInteger(e.chunkSize)||e.chunkSize<1024))throw new TypeError("options.chunkSize, when provided, must be an integer and not smaller than 1024.")}},Oe=class extends Ae{constructor(e,t){if(super(),this.stream=e,this.options=t,!(e instanceof FileSystemWritableFileStream))throw new TypeError("FileSystemWritableFileStreamTarget requires a FileSystemWritableFileStream instance.");if(void 0!==t&&"object"!=typeof t)throw new TypeError("FileSystemWritableFileStreamTarget's options, when provided, must be an object.");if(t&&void 0!==t.chunkSize&&(!Number.isInteger(t.chunkSize)||t.chunkSize<=0))throw new TypeError("options.chunkSize, when provided, must be a positive integer")}},Be=class{constructor(){this.pos=0,n(this,d,new Uint8Array(8)),n(this,f,new DataView(r(this,d).buffer)),this.offsets=new WeakMap}seek(e){this.pos=e}writeU32(e){r(this,f).setUint32(0,e,!1),this.write(r(this,d).subarray(0,4))}writeU64(e){r(this,f).setUint32(0,Math.floor(e/2**32),!1),r(this,f).setUint32(4,e,!1),this.write(r(this,d).subarray(0,8))}writeAscii(e){for(let t=0;t<e.length;t++)r(this,f).setUint8(t%8,e.charCodeAt(t)),t%8==7&&this.write(r(this,d));e.length%8!=0&&this.write(r(this,d).subarray(0,e.length%8))}writeBox(e){if(this.offsets.set(e,this.pos),e.contents&&!e.children)this.writeBoxHeader(e,e.size??e.contents.byteLength+8),this.write(e.contents);else{let t=this.pos;if(this.writeBoxHeader(e,0),e.contents&&this.write(e.contents),e.children)for(let t of e.children)t&&this.writeBox(t);let i=this.pos,s=e.size??i-t;this.seek(t),this.writeBoxHeader(e,s),this.seek(i)}}writeBoxHeader(e,t){this.writeU32(e.largeSize?1:t),this.writeAscii(e.type),e.largeSize&&this.writeU64(t)}measureBoxHeader(e){return 8+(e.largeSize?8:0)}patchBox(e){let t=this.pos;this.seek(this.offsets.get(e)),this.writeBox(e),this.seek(t)}measureBox(e){if(e.contents&&!e.children){return this.measureBoxHeader(e)+e.contents.byteLength}{let t=this.measureBoxHeader(e);if(e.contents&&(t+=e.contents.byteLength),e.children)for(let i of e.children)i&&(t+=this.measureBox(i));return t}}};d=new WeakMap,f=new WeakMap;var Ue=class extends Be{constructor(e){super(),n(this,w),n(this,u,void 0),n(this,m,new ArrayBuffer(65536)),n(this,p,new Uint8Array(r(this,m))),n(this,c,0),o(this,u,e)}write(e){h(this,w,g).call(this,this.pos+e.byteLength),r(this,p).set(e,this.pos),this.pos+=e.byteLength,o(this,c,Math.max(r(this,c),this.pos))}finalize(){h(this,w,g).call(this,this.pos),r(this,u).buffer=r(this,m).slice(0,Math.max(r(this,c),this.pos))}};u=new WeakMap,m=new WeakMap,p=new WeakMap,c=new WeakMap,w=new WeakSet,g=function(e){let t=r(this,m).byteLength;for(;t<e;)t*=2;if(t===r(this,m).byteLength)return;let i=new ArrayBuffer(t),s=new Uint8Array(i);s.set(r(this,p),0),o(this,m,i),o(this,p,s)};var De,je,Re,Ie,Ne,Ve,Fe,Le,$e,Pe,He,_e,qe,Ge=class extends Be{constructor(e){super(),n(this,Ve),n(this,Le),n(this,Pe),n(this,_e),n(this,De,void 0),n(this,je,[]),n(this,Re,void 0),n(this,Ie,void 0),n(this,Ne,[]),o(this,De,e),o(this,Re,e.options?.chunked??!1),o(this,Ie,e.options?.chunkSize??16777216)}write(e){r(this,je).push({data:e.slice(),start:this.pos}),this.pos+=e.byteLength}flush(){if(0===r(this,je).length)return;let e=[],t=[...r(this,je)].sort((e,t)=>e.start-t.start);e.push({start:t[0].start,size:t[0].data.byteLength});for(let i=1;i<t.length;i++){let s=e[e.length-1],a=t[i];a.start<=s.start+s.size?s.size=Math.max(s.size,a.start+a.data.byteLength-s.start):e.push({start:a.start,size:a.data.byteLength})}for(let t of e){t.data=new Uint8Array(t.size);for(let e of r(this,je))t.start<=e.start&&e.start<t.start+t.size&&t.data.set(e.data,e.start-t.start);r(this,Re)?(h(this,Ve,Fe).call(this,t.data,t.start),h(this,_e,qe).call(this)):r(this,De).options.onData?.(t.data,t.start)}r(this,je).length=0}finalize(){r(this,Re)&&h(this,_e,qe).call(this,!0)}};De=new WeakMap,je=new WeakMap,Re=new WeakMap,Ie=new WeakMap,Ne=new WeakMap,Ve=new WeakSet,Fe=function(e,t){let i=r(this,Ne).findIndex(e=>e.start<=t&&t<e.start+r(this,Ie));-1===i&&(i=h(this,Pe,He).call(this,t));let s=r(this,Ne)[i],a=t-s.start,n=e.subarray(0,Math.min(r(this,Ie)-a,e.byteLength));s.data.set(n,a);let o={start:a,end:a+n.byteLength};if(h(this,Le,$e).call(this,s,o),0===s.written[0].start&&s.written[0].end===r(this,Ie)&&(s.shouldFlush=!0),r(this,Ne).length>2){for(let e=0;e<r(this,Ne).length-1;e++)r(this,Ne)[e].shouldFlush=!0;h(this,_e,qe).call(this)}n.byteLength<e.byteLength&&h(this,Ve,Fe).call(this,e.subarray(n.byteLength),t+n.byteLength)},Le=new WeakSet,$e=function(e,t){let i=0,s=e.written.length-1,a=-1;for(;i<=s;){let r=Math.floor(i+(s-i+1)/2);e.written[r].start<=t.start?(i=r+1,a=r):s=r-1}for(e.written.splice(a+1,0,t),(-1===a||e.written[a].end<t.start)&&a++;a<e.written.length-1&&e.written[a].end>=e.written[a+1].start;)e.written[a].end=Math.max(e.written[a].end,e.written[a+1].end),e.written.splice(a+1,1)},Pe=new WeakSet,He=function(e){let t={start:Math.floor(e/r(this,Ie))*r(this,Ie),data:new Uint8Array(r(this,Ie)),written:[],shouldFlush:!1};return r(this,Ne).push(t),r(this,Ne).sort((e,t)=>e.start-t.start),r(this,Ne).indexOf(t)},_e=new WeakSet,qe=function(e=!1){for(let t=0;t<r(this,Ne).length;t++){let i=r(this,Ne)[t];if(i.shouldFlush||e){for(let e of i.written)r(this,De).options.onData?.(i.data.subarray(e.start,e.end),i.start+e.start);r(this,Ne).splice(t--,1)}}};var Je,Ke,Qe,Xe,Ye,Ze,et,tt,it,st,at,rt,nt,ot,ht,lt,dt,ft,ut,mt,pt,ct,wt,gt,bt,yt,kt,Tt,Ct,vt,St,xt,zt,Et,At,Mt,Wt,Ot=class extends Ge{constructor(e){super(new We({onData:(t,i)=>e.stream.write({type:"write",data:t,position:i}),chunked:!0,chunkSize:e.options?.chunkSize}))}},Bt=1e3,Ut=["avc","hevc","vp9","av1"],Dt=["aac","opus"],jt=["strict","offset","cross-track-offset"],Rt=class{constructor(e){if(n(this,nt),n(this,ht),n(this,dt),n(this,ut),n(this,pt),n(this,wt),n(this,bt),n(this,kt),n(this,Ct),n(this,St),n(this,zt),n(this,At),n(this,Je,void 0),n(this,Ke,void 0),n(this,Qe,void 0),n(this,Xe,void 0),n(this,Ye,null),n(this,Ze,null),n(this,et,Math.floor(Date.now()/1e3)+2082844800),n(this,tt,[]),n(this,it,1),n(this,st,[]),n(this,at,[]),n(this,rt,!1),h(this,nt,ot).call(this,e),e.video=j(e.video),e.audio=j(e.audio),e.fastStart=j(e.fastStart),this.target=e.target,o(this,Je,{firstTimestampBehavior:"strict",...e}),e.target instanceof Me)o(this,Ke,new Ue(e.target));else if(e.target instanceof We)o(this,Ke,new Ge(e.target));else{if(!(e.target instanceof Oe))throw new Error(`Invalid target: ${e.target}`);o(this,Ke,new Ot(e.target))}h(this,ut,mt).call(this),h(this,ht,lt).call(this)}addVideoChunk(e,t,i,s){if(!(e instanceof EncodedVideoChunk))throw new TypeError("addVideoChunk's first argument (sample) must be of type EncodedVideoChunk.");if(t&&"object"!=typeof t)throw new TypeError("addVideoChunk's second argument (meta), when provided, must be an object.");if(void 0!==i&&(!Number.isFinite(i)||i<0))throw new TypeError("addVideoChunk's third argument (timestamp), when provided, must be a non-negative real number.");if(void 0!==s&&!Number.isFinite(s))throw new TypeError("addVideoChunk's fourth argument (compositionTimeOffset), when provided, must be a real number.");let a=new Uint8Array(e.byteLength);e.copyTo(a),this.addVideoChunkRaw(a,e.type,i??e.timestamp,e.duration,t,s)}addVideoChunkRaw(e,t,i,s,a,n){if(!(e instanceof Uint8Array))throw new TypeError("addVideoChunkRaw's first argument (data) must be an instance of Uint8Array.");if("key"!==t&&"delta"!==t)throw new TypeError("addVideoChunkRaw's second argument (type) must be either 'key' or 'delta'.");if(!Number.isFinite(i)||i<0)throw new TypeError("addVideoChunkRaw's third argument (timestamp) must be a non-negative real number.");if(!Number.isFinite(s)||s<0)throw new TypeError("addVideoChunkRaw's fourth argument (duration) must be a non-negative real number.");if(a&&"object"!=typeof a)throw new TypeError("addVideoChunkRaw's fifth argument (meta), when provided, must be an object.");if(void 0!==n&&!Number.isFinite(n))throw new TypeError("addVideoChunkRaw's sixth argument (compositionTimeOffset), when provided, must be a real number.");if(h(this,At,Mt).call(this),!r(this,Je).video)throw new Error("No video track declared.");if("object"==typeof r(this,Je).fastStart&&r(this,Ye).samples.length===r(this,Je).fastStart.expectedVideoChunks)throw new Error(`Cannot add more video chunks than specified in 'fastStart' (${r(this,Je).fastStart.expectedVideoChunks}).`);let o=h(this,wt,gt).call(this,r(this,Ye),e,t,i,s,a,n);if("fragmented"===r(this,Je).fastStart&&r(this,Ze)){for(;r(this,at).length>0&&r(this,at)[0].decodeTimestamp<=o.decodeTimestamp;){let e=r(this,at).shift();h(this,bt,yt).call(this,r(this,Ze),e)}o.decodeTimestamp<=r(this,Ze).lastDecodeTimestamp?h(this,bt,yt).call(this,r(this,Ye),o):r(this,st).push(o)}else h(this,bt,yt).call(this,r(this,Ye),o)}addAudioChunk(e,t,i){if(!(e instanceof EncodedAudioChunk))throw new TypeError("addAudioChunk's first argument (sample) must be of type EncodedAudioChunk.");if(t&&"object"!=typeof t)throw new TypeError("addAudioChunk's second argument (meta), when provided, must be an object.");if(void 0!==i&&(!Number.isFinite(i)||i<0))throw new TypeError("addAudioChunk's third argument (timestamp), when provided, must be a non-negative real number.");let s=new Uint8Array(e.byteLength);e.copyTo(s),this.addAudioChunkRaw(s,e.type,i??e.timestamp,e.duration,t)}addAudioChunkRaw(e,t,i,s,a){if(!(e instanceof Uint8Array))throw new TypeError("addAudioChunkRaw's first argument (data) must be an instance of Uint8Array.");if("key"!==t&&"delta"!==t)throw new TypeError("addAudioChunkRaw's second argument (type) must be either 'key' or 'delta'.");if(!Number.isFinite(i)||i<0)throw new TypeError("addAudioChunkRaw's third argument (timestamp) must be a non-negative real number.");if(!Number.isFinite(s)||s<0)throw new TypeError("addAudioChunkRaw's fourth argument (duration) must be a non-negative real number.");if(a&&"object"!=typeof a)throw new TypeError("addAudioChunkRaw's fifth argument (meta), when provided, must be an object.");if(h(this,At,Mt).call(this),!r(this,Je).audio)throw new Error("No audio track declared.");if("object"==typeof r(this,Je).fastStart&&r(this,Ze).samples.length===r(this,Je).fastStart.expectedAudioChunks)throw new Error(`Cannot add more audio chunks than specified in 'fastStart' (${r(this,Je).fastStart.expectedAudioChunks}).`);let n=h(this,wt,gt).call(this,r(this,Ze),e,t,i,s,a);if("fragmented"===r(this,Je).fastStart&&r(this,Ye)){for(;r(this,st).length>0&&r(this,st)[0].decodeTimestamp<=n.decodeTimestamp;){let e=r(this,st).shift();h(this,bt,yt).call(this,r(this,Ye),e)}n.decodeTimestamp<=r(this,Ye).lastDecodeTimestamp?h(this,bt,yt).call(this,r(this,Ze),n):r(this,at).push(n)}else h(this,bt,yt).call(this,r(this,Ze),n)}finalize(){if(r(this,rt))throw new Error("Cannot finalize a muxer more than once.");if("fragmented"===r(this,Je).fastStart){for(let e of r(this,st))h(this,bt,yt).call(this,r(this,Ye),e);for(let e of r(this,at))h(this,bt,yt).call(this,r(this,Ze),e);h(this,St,xt).call(this,!1)}else r(this,Ye)&&h(this,Ct,vt).call(this,r(this,Ye)),r(this,Ze)&&h(this,Ct,vt).call(this,r(this,Ze));let e=[r(this,Ye),r(this,Ze)].filter(Boolean);if("in-memory"===r(this,Je).fastStart){let t;for(let i=0;i<2;i++){let i=F(e,r(this,et)),s=r(this,Ke).measureBox(i);t=r(this,Ke).measureBox(r(this,Xe));let a=r(this,Ke).pos+s+t;for(let e of r(this,tt)){e.offset=a;for(let{data:i}of e.samples)a+=i.byteLength,t+=i.byteLength}if(a<2**32)break;t>=2**32&&(r(this,Xe).largeSize=!0)}let i=F(e,r(this,et));r(this,Ke).writeBox(i),r(this,Xe).size=t,r(this,Ke).writeBox(r(this,Xe));for(let e of r(this,tt))for(let t of e.samples)r(this,Ke).write(t.data),t.data=null}else if("fragmented"===r(this,Je).fastStart){let t=r(this,Ke).pos,i=(e=>I("mfra",null,[...e.map(Ce),ve()]))(e);r(this,Ke).writeBox(i);let s=r(this,Ke).pos-t;r(this,Ke).seek(r(this,Ke).pos-4),r(this,Ke).writeU32(s)}else{let t=r(this,Ke).offsets.get(r(this,Xe)),i=r(this,Ke).pos-t;r(this,Xe).size=i,r(this,Xe).largeSize=i>=2**32,r(this,Ke).patchBox(r(this,Xe));let s=F(e,r(this,et));if("object"==typeof r(this,Je).fastStart){r(this,Ke).seek(r(this,Qe)),r(this,Ke).writeBox(s);let e=t-r(this,Ke).pos;r(this,Ke).writeBox({type:"free",size:e})}else r(this,Ke).writeBox(s)}h(this,zt,Et).call(this),r(this,Ke).finalize(),o(this,rt,!0)}};return Je=new WeakMap,Ke=new WeakMap,Qe=new WeakMap,Xe=new WeakMap,Ye=new WeakMap,Ze=new WeakMap,et=new WeakMap,tt=new WeakMap,it=new WeakMap,st=new WeakMap,at=new WeakMap,rt=new WeakMap,nt=new WeakSet,ot=function(e){if("object"!=typeof e)throw new TypeError("The muxer requires an options object to be passed to its constructor.");if(!(e.target instanceof Ae))throw new TypeError("The target must be provided and an instance of Target.");if(e.video){if(!Ut.includes(e.video.codec))throw new TypeError(`Unsupported video codec: ${e.video.codec}`);if(!Number.isInteger(e.video.width)||e.video.width<=0)throw new TypeError(`Invalid video width: ${e.video.width}. Must be a positive integer.`);if(!Number.isInteger(e.video.height)||e.video.height<=0)throw new TypeError(`Invalid video height: ${e.video.height}. Must be a positive integer.`);const t=e.video.rotation;if("number"==typeof t&&![0,90,180,270].includes(t))throw new TypeError(`Invalid video rotation: ${t}. Has to be 0, 90, 180 or 270.`);if(Array.isArray(t)&&(9!==t.length||t.some(e=>"number"!=typeof e)))throw new TypeError(`Invalid video transformation matrix: ${t.join()}`);if(void 0!==e.video.frameRate&&(!Number.isInteger(e.video.frameRate)||e.video.frameRate<=0))throw new TypeError(`Invalid video frame rate: ${e.video.frameRate}. Must be a positive integer.`)}if(e.audio){if(!Dt.includes(e.audio.codec))throw new TypeError(`Unsupported audio codec: ${e.audio.codec}`);if(!Number.isInteger(e.audio.numberOfChannels)||e.audio.numberOfChannels<=0)throw new TypeError(`Invalid number of audio channels: ${e.audio.numberOfChannels}. Must be a positive integer.`);if(!Number.isInteger(e.audio.sampleRate)||e.audio.sampleRate<=0)throw new TypeError(`Invalid audio sample rate: ${e.audio.sampleRate}. Must be a positive integer.`)}if(e.firstTimestampBehavior&&!jt.includes(e.firstTimestampBehavior))throw new TypeError(`Invalid first timestamp behavior: ${e.firstTimestampBehavior}`);if("object"==typeof e.fastStart){if(e.video){if(void 0===e.fastStart.expectedVideoChunks)throw new TypeError("'fastStart' is an object but is missing property 'expectedVideoChunks'.");if(!Number.isInteger(e.fastStart.expectedVideoChunks)||e.fastStart.expectedVideoChunks<0)throw new TypeError("'expectedVideoChunks' must be a non-negative integer.")}if(e.audio){if(void 0===e.fastStart.expectedAudioChunks)throw new TypeError("'fastStart' is an object but is missing property 'expectedAudioChunks'.");if(!Number.isInteger(e.fastStart.expectedAudioChunks)||e.fastStart.expectedAudioChunks<0)throw new TypeError("'expectedAudioChunks' must be a non-negative integer.")}}else if(![!1,"in-memory","fragmented"].includes(e.fastStart))throw new TypeError("'fastStart' option must be false, 'in-memory', 'fragmented' or an object.");if(void 0!==e.minFragmentDuration&&(!Number.isFinite(e.minFragmentDuration)||e.minFragmentDuration<0))throw new TypeError("'minFragmentDuration' must be a non-negative number.")},ht=new WeakSet,lt=function(){var e;if(r(this,Ke).writeBox((e={holdsAvc:"avc"===r(this,Je).video?.codec,fragmented:"fragmented"===r(this,Je).fastStart}).fragmented?I("ftyp",[A("iso5"),v(512),A("iso5"),A("iso6"),A("mp41")]):I("ftyp",[A("isom"),v(512),A("isom"),e.holdsAvc?A("avc1"):[],A("mp41")])),o(this,Qe,r(this,Ke).pos),"in-memory"===r(this,Je).fastStart)o(this,Xe,V(!1));else if("fragmented"===r(this,Je).fastStart);else{if("object"==typeof r(this,Je).fastStart){let e=h(this,dt,ft).call(this);r(this,Ke).seek(r(this,Ke).pos+e)}o(this,Xe,V(!0)),r(this,Ke).writeBox(r(this,Xe))}h(this,zt,Et).call(this)},dt=new WeakSet,ft=function(){if("object"!=typeof r(this,Je).fastStart)return;let e=0,t=[r(this,Je).fastStart.expectedVideoChunks,r(this,Je).fastStart.expectedAudioChunks];for(let i of t)i&&(e+=8*Math.ceil(2/3*i),e+=4*i,e+=12*Math.ceil(2/3*i),e+=4*i,e+=8*i);return e+=4096,e},ut=new WeakSet,mt=function(){if(r(this,Je).video&&o(this,Ye,{id:1,info:{type:"video",codec:r(this,Je).video.codec,width:r(this,Je).video.width,height:r(this,Je).video.height,rotation:r(this,Je).video.rotation??0,decoderConfig:null},timescale:r(this,Je).video.frameRate??57600,samples:[],finalizedChunks:[],currentChunk:null,firstDecodeTimestamp:void 0,lastDecodeTimestamp:-1,timeToSampleTable:[],compositionTimeOffsetTable:[],lastTimescaleUnits:null,lastSample:null,compactlyCodedChunkTable:[]}),r(this,Je).audio&&(o(this,Ze,{id:r(this,Je).video?2:1,info:{type:"audio",codec:r(this,Je).audio.codec,numberOfChannels:r(this,Je).audio.numberOfChannels,sampleRate:r(this,Je).audio.sampleRate,decoderConfig:null},timescale:r(this,Je).audio.sampleRate,samples:[],finalizedChunks:[],currentChunk:null,firstDecodeTimestamp:void 0,lastDecodeTimestamp:-1,timeToSampleTable:[],compositionTimeOffsetTable:[],lastTimescaleUnits:null,lastSample:null,compactlyCodedChunkTable:[]}),"aac"===r(this,Je).audio.codec)){let e=h(this,pt,ct).call(this,2,r(this,Je).audio.sampleRate,r(this,Je).audio.numberOfChannels);r(this,Ze).info.decoderConfig={codec:r(this,Je).audio.codec,description:e,numberOfChannels:r(this,Je).audio.numberOfChannels,sampleRate:r(this,Je).audio.sampleRate}}},pt=new WeakSet,ct=function(e,t,i){let s=[96e3,88200,64e3,48e3,44100,32e3,24e3,22050,16e3,12e3,11025,8e3,7350].indexOf(t),a=i,r="";r+=e.toString(2).padStart(5,"0"),r+=s.toString(2).padStart(4,"0"),15===s&&(r+=t.toString(2).padStart(24,"0")),r+=a.toString(2).padStart(4,"0");let n=8*Math.ceil(r.length/8);r=r.padEnd(n,"0");let o=new Uint8Array(r.length/8);for(let e=0;e<r.length;e+=8)o[e/8]=parseInt(r.slice(e,e+8),2);return o},wt=new WeakSet,gt=function(e,t,i,s,a,r,n){let o=s/1e6,l=(s-(n??0))/1e6,d=a/1e6,f=h(this,kt,Tt).call(this,o,l,e);return o=f.presentationTimestamp,l=f.decodeTimestamp,r?.decoderConfig&&(null===e.info.decoderConfig?e.info.decoderConfig=r.decoderConfig:Object.assign(e.info.decoderConfig,r.decoderConfig)),{presentationTimestamp:o,decodeTimestamp:l,duration:d,data:t,size:t.byteLength,type:i,timescaleUnitsToNextSample:O(d,e.timescale)}},bt=new WeakSet,yt=function(e,t){"fragmented"!==r(this,Je).fastStart&&e.samples.push(t);const i=O(t.presentationTimestamp-t.decodeTimestamp,e.timescale);if(null!==e.lastTimescaleUnits){let s=O(t.decodeTimestamp,e.timescale,!1),a=Math.round(s-e.lastTimescaleUnits);if(e.lastTimescaleUnits+=a,e.lastSample.timescaleUnitsToNextSample=a,"fragmented"!==r(this,Je).fastStart){let t=M(e.timeToSampleTable);1===t.sampleCount?(t.sampleDelta=a,t.sampleCount++):t.sampleDelta===a?t.sampleCount++:(t.sampleCount--,e.timeToSampleTable.push({sampleCount:2,sampleDelta:a}));const s=M(e.compositionTimeOffsetTable);s.sampleCompositionTimeOffset===i?s.sampleCount++:e.compositionTimeOffsetTable.push({sampleCount:1,sampleCompositionTimeOffset:i})}}else e.lastTimescaleUnits=0,"fragmented"!==r(this,Je).fastStart&&(e.timeToSampleTable.push({sampleCount:1,sampleDelta:O(t.duration,e.timescale)}),e.compositionTimeOffsetTable.push({sampleCount:1,sampleCompositionTimeOffset:i}));e.lastSample=t;let s=!1;if(e.currentChunk){let i=t.presentationTimestamp-e.currentChunk.startTimestamp;if("fragmented"===r(this,Je).fastStart){let a=r(this,Ye)??r(this,Ze);const n=r(this,Je).minFragmentDuration??1;e===a&&"key"===t.type&&i>=n&&(s=!0,h(this,St,xt).call(this))}else s=i>=.5}else s=!0;s&&(e.currentChunk&&h(this,Ct,vt).call(this,e),e.currentChunk={startTimestamp:t.presentationTimestamp,samples:[]}),e.currentChunk.samples.push(t)},kt=new WeakSet,Tt=function(e,t,i){const s="strict"===r(this,Je).firstTimestampBehavior,a=-1===i.lastDecodeTimestamp;if(s&&a&&0!==t)throw new Error(`The first chunk for your media track must have a timestamp of 0 (received DTS=${t}).Non-zero first timestamps are often caused by directly piping frames or audio data from a MediaStreamTrack into the encoder. Their timestamps are typically relative to the age of thedocument, which is probably what you want.\n\nIf you want to offset all timestamps of a track such that the first one is zero, set firstTimestampBehavior: 'offset' in the options.\n`);if("offset"===r(this,Je).firstTimestampBehavior||"cross-track-offset"===r(this,Je).firstTimestampBehavior){let s;void 0===i.firstDecodeTimestamp&&(i.firstDecodeTimestamp=t),s="offset"===r(this,Je).firstTimestampBehavior?i.firstDecodeTimestamp:Math.min(r(this,Ye)?.firstDecodeTimestamp??1/0,r(this,Ze)?.firstDecodeTimestamp??1/0),t-=s,e-=s}if(t<i.lastDecodeTimestamp)throw new Error(`Timestamps must be monotonically increasing (DTS went from ${1e6*i.lastDecodeTimestamp} to ${1e6*t}).`);return i.lastDecodeTimestamp=t,{presentationTimestamp:e,decodeTimestamp:t}},Ct=new WeakSet,vt=function(e){if("fragmented"===r(this,Je).fastStart)throw new Error("Can't finalize individual chunks if 'fastStart' is set to 'fragmented'.");if(e.currentChunk)if(e.finalizedChunks.push(e.currentChunk),r(this,tt).push(e.currentChunk),0!==e.compactlyCodedChunkTable.length&&M(e.compactlyCodedChunkTable).samplesPerChunk===e.currentChunk.samples.length||e.compactlyCodedChunkTable.push({firstChunk:e.finalizedChunks.length,samplesPerChunk:e.currentChunk.samples.length}),"in-memory"!==r(this,Je).fastStart){e.currentChunk.offset=r(this,Ke).pos;for(let t of e.currentChunk.samples)r(this,Ke).write(t.data),t.data=null;h(this,zt,Et).call(this)}else e.currentChunk.offset=0},St=new WeakSet,xt=function(e=!0){if("fragmented"!==r(this,Je).fastStart)throw new Error("Can't finalize a fragment unless 'fastStart' is set to 'fragmented'.");let t=[r(this,Ye),r(this,Ze)].filter(e=>e&&e.currentChunk);if(0===t.length)return;let i=(s=this,a=it,{set _(e){o(s,a,e,n)},get _(){return r(s,a,l)}})._++;var s,a,n,l;if(1===i){let e=F(t,r(this,et),!0);r(this,Ke).writeBox(e)}let d=r(this,Ke).pos,f=ce(i,t);r(this,Ke).writeBox(f);{let e=V(!1),i=0;for(let e of t)for(let t of e.currentChunk.samples)i+=t.size;let s=r(this,Ke).measureBox(e)+i;s>=2**32&&(e.largeSize=!0,s=r(this,Ke).measureBox(e)+i),e.size=s,r(this,Ke).writeBox(e)}for(let e of t){e.currentChunk.offset=r(this,Ke).pos,e.currentChunk.moofOffset=d;for(let t of e.currentChunk.samples)r(this,Ke).write(t.data),t.data=null}let u=r(this,Ke).pos;r(this,Ke).seek(r(this,Ke).offsets.get(f));let m=ce(i,t);r(this,Ke).writeBox(m),r(this,Ke).seek(u);for(let e of t)e.finalizedChunks.push(e.currentChunk),r(this,tt).push(e.currentChunk),e.currentChunk=null;e&&h(this,zt,Et).call(this)},zt=new WeakSet,Et=function(){r(this,Ke)instanceof Ge&&r(this,Ke).flush()},At=new WeakSet,Mt=function(){if(r(this,rt))throw new Error("Cannot add new video or audio chunks after the file has been finalized.")},Wt=l,((a,r,n,o)=>{if(r&&"object"==typeof r||"function"==typeof r)for(let h of i(r))s.call(a,h)||h===n||e(a,h,{get:()=>r[h],enumerable:!(o=t(r,h))||o.enumerable});return a})(e({},"__esModule",{value:!0}),Wt)})();"object"==typeof module&&"object"==typeof module.exports&&Object.assign(module.exports,Mp4Muxer);</script>
+<script>var WebMMuxer=(()=>{var t=Object.defineProperty,e=Object.getOwnPropertyDescriptor,i=Object.getOwnPropertyNames,s=Object.prototype.hasOwnProperty,a=(t,e,i)=>{if(!e.has(t))throw TypeError("Cannot "+i)},r=(t,e,i)=>(a(t,e,"read from private field"),i?i.call(t):e.get(t)),n=(t,e,i)=>{if(e.has(t))throw TypeError("Cannot add the same private member more than once");e instanceof WeakSet?e.add(t):e.set(t,i)},h=(t,e,i,s)=>(a(t,e,"write to private field"),s?s.call(t,i):e.set(t,i),i),o=(t,e,i)=>(a(t,e,"access private method"),i),d={};((e,i)=>{for(var s in i)t(e,s,{get:i[s],enumerable:!0})})(d,{ArrayBufferTarget:()=>I,FileSystemWritableFileStreamTarget:()=>x,Muxer:()=>We,StreamTarget:()=>B,SubtitleEncoder:()=>$e});var l,u,c,f,w,p,m,b,g,y,k,v,M,E,W,T,S,U=class{constructor(t){this.value=t}},C=class{constructor(t){this.value=t}},A=t=>t<256?1:t<65536?2:t<1<<24?3:t<2**32?4:t<2**40?5:6,L=(t,e,i)=>{let s=0;for(let a=e;a<i;a++){let e=7-(7&a);s<<=1,s|=(t[Math.floor(a/8)]&1<<e)>>e}return s},z=(Symbol("isTarget"),class{}),I=class extends z{constructor(){super(...arguments),this.buffer=null}},B=class extends z{constructor(t){if(super(),this.options=t,"object"!=typeof t)throw new TypeError("StreamTarget requires an options object to be passed to its constructor.");if(t.onData){if("function"!=typeof t.onData)throw new TypeError("options.onData, when provided, must be a function.");if(t.onData.length<2)throw new TypeError("options.onData, when provided, must be a function that takes in at least two arguments (data and position). Ignoring the position argument, which specifies the byte offset at which the data is to be written, can lead to broken outputs.")}if(t.onHeader&&"function"!=typeof t.onHeader)throw new TypeError("options.onHeader, when provided, must be a function.");if(t.onCluster&&"function"!=typeof t.onCluster)throw new TypeError("options.onCluster, when provided, must be a function.");if(void 0!==t.chunked&&"boolean"!=typeof t.chunked)throw new TypeError("options.chunked, when provided, must be a boolean.");if(void 0!==t.chunkSize&&(!Number.isInteger(t.chunkSize)||t.chunkSize<1024))throw new TypeError("options.chunkSize, when provided, must be an integer and not smaller than 1024.")}},x=class extends z{constructor(t,e){if(super(),this.stream=t,this.options=e,!(t instanceof FileSystemWritableFileStream))throw new TypeError("FileSystemWritableFileStreamTarget requires a FileSystemWritableFileStream instance.");if(void 0!==e&&"object"!=typeof e)throw new TypeError("FileSystemWritableFileStreamTarget's options, when provided, must be an object.");if(e&&void 0!==e.chunkSize&&(!Number.isInteger(e.chunkSize)||e.chunkSize<=0))throw new TypeError("options.chunkSize, when provided, must be a positive integer")}},N=class{constructor(){n(this,c),n(this,w),n(this,m),n(this,g),n(this,k),this.pos=0,n(this,l,new Uint8Array(8)),n(this,u,new DataView(r(this,l).buffer)),this.offsets=new WeakMap,this.dataOffsets=new WeakMap}seek(t){this.pos=t}writeEBMLVarInt(t,e=(t=>{if(t<127)return 1;if(t<16383)return 2;if(t<2097151)return 3;if(t<268435455)return 4;if(t<2**35-1)return 5;if(t<2**42-1)return 6;throw new Error("EBML VINT size not supported "+t)})(t)){let i=0;switch(e){case 1:r(this,u).setUint8(i++,128|t);break;case 2:r(this,u).setUint8(i++,64|t>>8),r(this,u).setUint8(i++,t);break;case 3:r(this,u).setUint8(i++,32|t>>16),r(this,u).setUint8(i++,t>>8),r(this,u).setUint8(i++,t);break;case 4:r(this,u).setUint8(i++,16|t>>24),r(this,u).setUint8(i++,t>>16),r(this,u).setUint8(i++,t>>8),r(this,u).setUint8(i++,t);break;case 5:r(this,u).setUint8(i++,8|t/2**32&7),r(this,u).setUint8(i++,t>>24),r(this,u).setUint8(i++,t>>16),r(this,u).setUint8(i++,t>>8),r(this,u).setUint8(i++,t);break;case 6:r(this,u).setUint8(i++,4|t/2**40&3),r(this,u).setUint8(i++,t/2**32|0),r(this,u).setUint8(i++,t>>24),r(this,u).setUint8(i++,t>>16),r(this,u).setUint8(i++,t>>8),r(this,u).setUint8(i++,t);break;default:throw new Error("Bad EBML VINT size "+e)}this.write(r(this,l).subarray(0,i))}writeEBML(t){if(null!==t)if(t instanceof Uint8Array)this.write(t);else if(Array.isArray(t))for(let e of t)this.writeEBML(e);else if(this.offsets.set(t,this.pos),o(this,g,y).call(this,t.id),Array.isArray(t.data)){let e=this.pos,i=-1===t.size?1:t.size??4;-1===t.size?o(this,c,f).call(this,255):this.seek(this.pos+i);let s=this.pos;if(this.dataOffsets.set(t,s),this.writeEBML(t.data),-1!==t.size){let t=this.pos-s,a=this.pos;this.seek(e),this.writeEBMLVarInt(t,i),this.seek(a)}}else if("number"==typeof t.data){let e=t.size??A(t.data);this.writeEBMLVarInt(e),o(this,g,y).call(this,t.data,e)}else"string"==typeof t.data?(this.writeEBMLVarInt(t.data.length),o(this,k,v).call(this,t.data)):t.data instanceof Uint8Array?(this.writeEBMLVarInt(t.data.byteLength,t.size),this.write(t.data)):t.data instanceof U?(this.writeEBMLVarInt(4),o(this,w,p).call(this,t.data.value)):t.data instanceof C&&(this.writeEBMLVarInt(8),o(this,m,b).call(this,t.data.value))}};l=new WeakMap,u=new WeakMap,c=new WeakSet,f=function(t){r(this,u).setUint8(0,t),this.write(r(this,l).subarray(0,1))},w=new WeakSet,p=function(t){r(this,u).setFloat32(0,t,!1),this.write(r(this,l).subarray(0,4))},m=new WeakSet,b=function(t){r(this,u).setFloat64(0,t,!1),this.write(r(this,l))},g=new WeakSet,y=function(t,e=A(t)){let i=0;switch(e){case 6:r(this,u).setUint8(i++,t/2**40|0);case 5:r(this,u).setUint8(i++,t/2**32|0);case 4:r(this,u).setUint8(i++,t>>24);case 3:r(this,u).setUint8(i++,t>>16);case 2:r(this,u).setUint8(i++,t>>8);case 1:r(this,u).setUint8(i++,t);break;default:throw new Error("Bad UINT size "+e)}this.write(r(this,l).subarray(0,i))},k=new WeakSet,v=function(t){this.write(new Uint8Array(t.split("").map(t=>t.charCodeAt(0))))};var V,j,F,R,$=class extends N{constructor(t){super(),n(this,T),n(this,M,void 0),n(this,E,new ArrayBuffer(65536)),n(this,W,new Uint8Array(r(this,E))),h(this,M,t)}write(t){o(this,T,S).call(this,this.pos+t.byteLength),r(this,W).set(t,this.pos),this.pos+=t.byteLength}finalize(){o(this,T,S).call(this,this.pos),r(this,M).buffer=r(this,E).slice(0,this.pos)}};M=new WeakMap,E=new WeakMap,W=new WeakMap,T=new WeakSet,S=function(t){let e=r(this,E).byteLength;for(;e<t;)e*=2;if(e===r(this,E).byteLength)return;let i=new ArrayBuffer(e),s=new Uint8Array(i);s.set(r(this,W),0),h(this,E,i),h(this,W,s)};var O=class extends N{constructor(t){super(),this.target=t,n(this,V,!1),n(this,j,void 0),n(this,F,void 0),n(this,R,void 0)}write(t){if(!r(this,V))return;let e=this.pos;if(e<r(this,F)){if(e+t.byteLength<=r(this,F))return;t=t.subarray(r(this,F)-e),e=0}let i=e+t.byteLength-r(this,F),s=r(this,j).byteLength;for(;s<i;)s*=2;if(s!==r(this,j).byteLength){let t=new Uint8Array(s);t.set(r(this,j),0),h(this,j,t)}r(this,j).set(t,e-r(this,F)),h(this,R,Math.max(r(this,R),e+t.byteLength))}startTrackingWrites(){h(this,V,!0),h(this,j,new Uint8Array(1024)),h(this,F,this.pos),h(this,R,this.pos)}getTrackedWrites(){if(!r(this,V))throw new Error("Can't get tracked writes since nothing was tracked.");let t={data:r(this,j).subarray(0,r(this,R)-r(this,F)),start:r(this,F),end:r(this,R)};return h(this,j,void 0),h(this,V,!1),t}};V=new WeakMap,j=new WeakMap,F=new WeakMap,R=new WeakMap;var D,H,P,q,_,G,J,K,Q,X,Y,Z,tt,et,it=class extends O{constructor(t,e){super(t),n(this,J),n(this,Q),n(this,Y),n(this,tt),n(this,D,[]),n(this,H,0),n(this,P,void 0),n(this,q,void 0),n(this,_,void 0),n(this,G,[]),h(this,P,e),h(this,q,t.options?.chunked??!1),h(this,_,t.options?.chunkSize??16777216)}write(t){super.write(t),r(this,D).push({data:t.slice(),start:this.pos}),this.pos+=t.byteLength}flush(){if(0===r(this,D).length)return;let t=[],e=[...r(this,D)].sort((t,e)=>t.start-e.start);t.push({start:e[0].start,size:e[0].data.byteLength});for(let i=1;i<e.length;i++){let s=t[t.length-1],a=e[i];a.start<=s.start+s.size?s.size=Math.max(s.size,a.start+a.data.byteLength-s.start):t.push({start:a.start,size:a.data.byteLength})}for(let e of t){e.data=new Uint8Array(e.size);for(let t of r(this,D))e.start<=t.start&&t.start<e.start+e.size&&e.data.set(t.data,t.start-e.start);if(r(this,q))o(this,J,K).call(this,e.data,e.start),o(this,tt,et).call(this);else{if(r(this,P)&&e.start<r(this,H))throw new Error("Internal error: Monotonicity violation.");this.target.options.onData?.(e.data,e.start),h(this,H,e.start+e.data.byteLength)}}r(this,D).length=0}finalize(){r(this,q)&&o(this,tt,et).call(this,!0)}};D=new WeakMap,H=new WeakMap,P=new WeakMap,q=new WeakMap,_=new WeakMap,G=new WeakMap,J=new WeakSet,K=function(t,e){let i=r(this,G).findIndex(t=>t.start<=e&&e<t.start+r(this,_));-1===i&&(i=o(this,Y,Z).call(this,e));let s=r(this,G)[i],a=e-s.start,n=t.subarray(0,Math.min(r(this,_)-a,t.byteLength));s.data.set(n,a);let h={start:a,end:a+n.byteLength};if(o(this,Q,X).call(this,s,h),0===s.written[0].start&&s.written[0].end===r(this,_)&&(s.shouldFlush=!0),r(this,G).length>2){for(let t=0;t<r(this,G).length-1;t++)r(this,G)[t].shouldFlush=!0;o(this,tt,et).call(this)}n.byteLength<t.byteLength&&o(this,J,K).call(this,t.subarray(n.byteLength),e+n.byteLength)},Q=new WeakSet,X=function(t,e){let i=0,s=t.written.length-1,a=-1;for(;i<=s;){let r=Math.floor(i+(s-i+1)/2);t.written[r].start<=e.start?(i=r+1,a=r):s=r-1}for(t.written.splice(a+1,0,e),(-1===a||t.written[a].end<e.start)&&a++;a<t.written.length-1&&t.written[a].end>=t.written[a+1].start;)t.written[a].end=Math.max(t.written[a].end,t.written[a+1].end),t.written.splice(a+1,1)},Y=new WeakSet,Z=function(t){let e={start:Math.floor(t/r(this,_))*r(this,_),data:new Uint8Array(r(this,_)),written:[],shouldFlush:!1};return r(this,G).push(e),r(this,G).sort((t,e)=>t.start-e.start),r(this,G).indexOf(e)},tt=new WeakSet,et=function(t=!1){for(let e=0;e<r(this,G).length;e++){let i=r(this,G)[e];if(i.shouldFlush||t){for(let t of i.written){if(r(this,P)&&i.start+t.start<r(this,H))throw new Error("Internal error: Monotonicity violation.");this.target.options.onData?.(i.data.subarray(t.start,t.end),i.start+t.start),h(this,H,i.start+t.end)}r(this,G).splice(e--,1)}}};var st,at,rt,nt,ht,ot,dt,lt,ut,ct,ft,wt,pt,mt,bt,gt,yt,kt,vt,Mt,Et,Wt,Tt,St,Ut,Ct,At,Lt,zt,It,Bt,xt,Nt,Vt,jt,Ft,Rt,$t,Ot,Dt,Ht,Pt,qt,_t,Gt,Jt,Kt,Qt,Xt,Yt,Zt,te,ee,ie,se,ae,re,ne,he,oe,de,le,ue,ce,fe,we,pe,me,be,ge,ye,ke=class extends it{constructor(t,e){super(new B({onData:(e,i)=>t.stream.write({type:"write",data:e,position:i}),chunked:!0,chunkSize:t.options?.chunkSize}),e)}},ve=8192,Me="https://github.com/Vanilagy/webm-muxer",Ee=["strict","offset","permissive"],We=class{constructor(t){n(this,Ct),n(this,Lt),n(this,It),n(this,xt),n(this,Vt),n(this,Ft),n(this,$t),n(this,Dt),n(this,Pt),n(this,_t),n(this,Jt),n(this,Qt),n(this,Yt),n(this,te),n(this,ie),n(this,ae),n(this,ne),n(this,oe),n(this,le),n(this,ce),n(this,we),n(this,me),n(this,ge),n(this,st,void 0),n(this,at,void 0),n(this,rt,void 0),n(this,nt,void 0),n(this,ht,void 0),n(this,ot,void 0),n(this,dt,void 0),n(this,lt,void 0),n(this,ut,void 0),n(this,ct,void 0),n(this,ft,void 0),n(this,wt,void 0),n(this,pt,void 0),n(this,mt,void 0),n(this,bt,0),n(this,gt,[]),n(this,yt,[]),n(this,kt,[]),n(this,vt,void 0),n(this,Mt,void 0),n(this,Et,-1),n(this,Wt,-1),n(this,Tt,-1),n(this,St,void 0),n(this,Ut,!1),o(this,Ct,At).call(this,t),h(this,st,{type:"webm",firstTimestampBehavior:"strict",...t}),this.target=t.target;let e=!!r(this,st).streaming;if(t.target instanceof I)h(this,at,new $(t.target));else if(t.target instanceof B)h(this,at,new it(t.target,e));else{if(!(t.target instanceof x))throw new Error(`Invalid target: ${t.target}`);h(this,at,new ke(t.target,e))}o(this,Lt,zt).call(this)}addVideoChunk(t,e,i){if(!(t instanceof EncodedVideoChunk))throw new TypeError("addVideoChunk's first argument (chunk) must be of type EncodedVideoChunk.");if(e&&"object"!=typeof e)throw new TypeError("addVideoChunk's second argument (meta), when provided, must be an object.");if(void 0!==i&&(!Number.isFinite(i)||i<0))throw new TypeError("addVideoChunk's third argument (timestamp), when provided, must be a non-negative real number.");let s=new Uint8Array(t.byteLength);t.copyTo(s),this.addVideoChunkRaw(s,t.type,i??t.timestamp,e)}addVideoChunkRaw(t,e,i,s){if(!(t instanceof Uint8Array))throw new TypeError("addVideoChunkRaw's first argument (data) must be an instance of Uint8Array.");if("key"!==e&&"delta"!==e)throw new TypeError("addVideoChunkRaw's second argument (type) must be either 'key' or 'delta'.");if(!Number.isFinite(i)||i<0)throw new TypeError("addVideoChunkRaw's third argument (timestamp) must be a non-negative real number.");if(s&&"object"!=typeof s)throw new TypeError("addVideoChunkRaw's fourth argument (meta), when provided, must be an object.");if(o(this,ge,ye).call(this),!r(this,st).video)throw new Error("No video track declared.");void 0===r(this,vt)&&h(this,vt,i),s&&o(this,Yt,Zt).call(this,s);let a=o(this,ae,re).call(this,t,e,i,1);for("V_VP9"===r(this,st).video.codec&&o(this,te,ee).call(this,a),h(this,Et,a.timestamp);r(this,yt).length>0&&r(this,yt)[0].timestamp<=a.timestamp;){let t=r(this,yt).shift();o(this,oe,de).call(this,t,!1)}!r(this,st).audio||a.timestamp<=r(this,Wt)?o(this,oe,de).call(this,a,!0):r(this,gt).push(a),o(this,ie,se).call(this),o(this,Jt,Kt).call(this)}addAudioChunk(t,e,i){if(!(t instanceof EncodedAudioChunk))throw new TypeError("addAudioChunk's first argument (chunk) must be of type EncodedAudioChunk.");if(e&&"object"!=typeof e)throw new TypeError("addAudioChunk's second argument (meta), when provided, must be an object.");if(void 0!==i&&(!Number.isFinite(i)||i<0))throw new TypeError("addAudioChunk's third argument (timestamp), when provided, must be a non-negative real number.");let s=new Uint8Array(t.byteLength);t.copyTo(s),this.addAudioChunkRaw(s,t.type,i??t.timestamp,e)}addAudioChunkRaw(t,e,i,s){if(!(t instanceof Uint8Array))throw new TypeError("addAudioChunkRaw's first argument (data) must be an instance of Uint8Array.");if("key"!==e&&"delta"!==e)throw new TypeError("addAudioChunkRaw's second argument (type) must be either 'key' or 'delta'.");if(!Number.isFinite(i)||i<0)throw new TypeError("addAudioChunkRaw's third argument (timestamp) must be a non-negative real number.");if(s&&"object"!=typeof s)throw new TypeError("addAudioChunkRaw's fourth argument (meta), when provided, must be an object.");if(o(this,ge,ye).call(this),!r(this,st).audio)throw new Error("No audio track declared.");void 0===r(this,Mt)&&h(this,Mt,i),s?.decoderConfig&&(r(this,st).streaming?h(this,ct,o(this,le,ue).call(this,s.decoderConfig.description)):o(this,ce,fe).call(this,r(this,ct),s.decoderConfig.description));let a=o(this,ae,re).call(this,t,e,i,2);for(h(this,Wt,a.timestamp);r(this,gt).length>0&&r(this,gt)[0].timestamp<=a.timestamp;){let t=r(this,gt).shift();o(this,oe,de).call(this,t,!0)}!r(this,st).video||a.timestamp<=r(this,Et)?o(this,oe,de).call(this,a,!r(this,st).video):r(this,yt).push(a),o(this,ie,se).call(this),o(this,Jt,Kt).call(this)}addSubtitleChunk(t,e,i){if("object"!=typeof t||!t)throw new TypeError("addSubtitleChunk's first argument (chunk) must be an object.");if(!(t.body instanceof Uint8Array))throw new TypeError("body must be an instance of Uint8Array.");if(!Number.isFinite(t.timestamp)||t.timestamp<0)throw new TypeError("timestamp must be a non-negative real number.");if(!Number.isFinite(t.duration)||t.duration<0)throw new TypeError("duration must be a non-negative real number.");if(t.additions&&!(t.additions instanceof Uint8Array))throw new TypeError("additions, when present, must be an instance of Uint8Array.");if("object"!=typeof e)throw new TypeError("addSubtitleChunk's second argument (meta) must be an object.");if(o(this,ge,ye).call(this),!r(this,st).subtitles)throw new Error("No subtitle track declared.");e?.decoderConfig&&(r(this,st).streaming?h(this,ft,o(this,le,ue).call(this,e.decoderConfig.description)):o(this,ce,fe).call(this,r(this,ft),e.decoderConfig.description));let s=o(this,ae,re).call(this,t.body,"key",i??t.timestamp,3,t.duration,t.additions);h(this,Tt,s.timestamp),r(this,kt).push(s),o(this,ie,se).call(this),o(this,Jt,Kt).call(this)}finalize(){if(r(this,Ut))throw new Error("Cannot finalize a muxer more than once.");for(;r(this,gt).length>0;)o(this,oe,de).call(this,r(this,gt).shift(),!0);for(;r(this,yt).length>0;)o(this,oe,de).call(this,r(this,yt).shift(),!0);for(;r(this,kt).length>0&&r(this,kt)[0].timestamp<=r(this,bt);)o(this,oe,de).call(this,r(this,kt).shift(),!1);if(r(this,pt)&&o(this,me,be).call(this),r(this,at).writeEBML(r(this,wt)),!r(this,st).streaming){let t=r(this,at).pos,e=r(this,at).pos-r(this,Qt,Xt);r(this,at).seek(r(this,at).offsets.get(r(this,rt))+4),r(this,at).writeEBMLVarInt(e,6),r(this,dt).data=new C(r(this,bt)),r(this,at).seek(r(this,at).offsets.get(r(this,dt))),r(this,at).writeEBML(r(this,dt)),r(this,ht).data[0].data[1].data=r(this,at).offsets.get(r(this,wt))-r(this,Qt,Xt),r(this,ht).data[1].data[1].data=r(this,at).offsets.get(r(this,nt))-r(this,Qt,Xt),r(this,ht).data[2].data[1].data=r(this,at).offsets.get(r(this,ot))-r(this,Qt,Xt),r(this,at).seek(r(this,at).offsets.get(r(this,ht))),r(this,at).writeEBML(r(this,ht)),r(this,at).seek(t)}o(this,Jt,Kt).call(this),r(this,at).finalize(),h(this,Ut,!0)}};st=new WeakMap,at=new WeakMap,rt=new WeakMap,nt=new WeakMap,ht=new WeakMap,ot=new WeakMap,dt=new WeakMap,lt=new WeakMap,ut=new WeakMap,ct=new WeakMap,ft=new WeakMap,wt=new WeakMap,pt=new WeakMap,mt=new WeakMap,bt=new WeakMap,gt=new WeakMap,yt=new WeakMap,kt=new WeakMap,vt=new WeakMap,Mt=new WeakMap,Et=new WeakMap,Wt=new WeakMap,Tt=new WeakMap,St=new WeakMap,Ut=new WeakMap,Ct=new WeakSet,At=function(t){if("object"!=typeof t)throw new TypeError("The muxer requires an options object to be passed to its constructor.");if(!(t.target instanceof z))throw new TypeError("The target must be provided and an instance of Target.");if(t.video){if("string"!=typeof t.video.codec)throw new TypeError(`Invalid video codec: ${t.video.codec}. Must be a string.`);if(!Number.isInteger(t.video.width)||t.video.width<=0)throw new TypeError(`Invalid video width: ${t.video.width}. Must be a positive integer.`);if(!Number.isInteger(t.video.height)||t.video.height<=0)throw new TypeError(`Invalid video height: ${t.video.height}. Must be a positive integer.`);if(void 0!==t.video.frameRate&&(!Number.isFinite(t.video.frameRate)||t.video.frameRate<=0))throw new TypeError(`Invalid video frame rate: ${t.video.frameRate}. Must be a positive number.`);if(void 0!==t.video.alpha&&"boolean"!=typeof t.video.alpha)throw new TypeError(`Invalid video alpha: ${t.video.alpha}. Must be a boolean.`)}if(t.audio){if("string"!=typeof t.audio.codec)throw new TypeError(`Invalid audio codec: ${t.audio.codec}. Must be a string.`);if(!Number.isInteger(t.audio.numberOfChannels)||t.audio.numberOfChannels<=0)throw new TypeError(`Invalid number of audio channels: ${t.audio.numberOfChannels}. Must be a positive integer.`);if(!Number.isInteger(t.audio.sampleRate)||t.audio.sampleRate<=0)throw new TypeError(`Invalid audio sample rate: ${t.audio.sampleRate}. Must be a positive integer.`);if(void 0!==t.audio.bitDepth&&(!Number.isInteger(t.audio.bitDepth)||t.audio.bitDepth<=0))throw new TypeError(`Invalid audio bit depth: ${t.audio.bitDepth}. Must be a positive integer.`)}if(t.subtitles&&"string"!=typeof t.subtitles.codec)throw new TypeError(`Invalid subtitles codec: ${t.subtitles.codec}. Must be a string.`);if(void 0!==t.type&&!["webm","matroska"].includes(t.type))throw new TypeError(`Invalid type: ${t.type}. Must be 'webm' or 'matroska'.`);if(t.firstTimestampBehavior&&!Ee.includes(t.firstTimestampBehavior))throw new TypeError(`Invalid first timestamp behavior: ${t.firstTimestampBehavior}`);if(void 0!==t.streaming&&"boolean"!=typeof t.streaming)throw new TypeError(`Invalid streaming option: ${t.streaming}. Must be a boolean.`)},Lt=new WeakSet,zt=function(){r(this,at)instanceof O&&r(this,at).target.options.onHeader&&r(this,at).startTrackingWrites(),o(this,It,Bt).call(this),r(this,st).streaming||o(this,Ft,Rt).call(this),o(this,$t,Ot).call(this),o(this,xt,Nt).call(this),o(this,Vt,jt).call(this),r(this,st).streaming||(o(this,Dt,Ht).call(this),o(this,Pt,qt).call(this)),o(this,_t,Gt).call(this),o(this,Jt,Kt).call(this)},It=new WeakSet,Bt=function(){let t={id:440786851,data:[{id:17030,data:1},{id:17143,data:1},{id:17138,data:4},{id:17139,data:8},{id:17026,data:r(this,st).type??"webm"},{id:17031,data:2},{id:17029,data:2}]};r(this,at).writeEBML(t)},xt=new WeakSet,Nt=function(){h(this,ut,{id:236,size:4,data:new Uint8Array(ve)}),h(this,ct,{id:236,size:4,data:new Uint8Array(ve)}),h(this,ft,{id:236,size:4,data:new Uint8Array(ve)})},Vt=new WeakSet,jt=function(){h(this,lt,{id:21936,data:[{id:21937,data:2},{id:21946,data:2},{id:21947,data:2},{id:21945,data:0}]})},Ft=new WeakSet,Rt=function(){const t=new Uint8Array([28,83,187,107]),e=new Uint8Array([21,73,169,102]),i=new Uint8Array([22,84,174,107]);h(this,ht,{id:290298740,data:[{id:19899,data:[{id:21419,data:t},{id:21420,size:5,data:0}]},{id:19899,data:[{id:21419,data:e},{id:21420,size:5,data:0}]},{id:19899,data:[{id:21419,data:i},{id:21420,size:5,data:0}]}]})},$t=new WeakSet,Ot=function(){let t={id:17545,data:new C(0)};h(this,dt,t);let e={id:357149030,data:[{id:2807729,data:1e6},{id:19840,data:Me},{id:22337,data:Me},r(this,st).streaming?null:t]};h(this,nt,e)},Dt=new WeakSet,Ht=function(){let t={id:374648427,data:[]};h(this,ot,t),r(this,st).video&&t.data.push({id:174,data:[{id:215,data:1},{id:29637,data:1},{id:131,data:1},{id:134,data:r(this,st).video.codec},r(this,ut),r(this,st).video.frameRate?{id:2352003,data:1e9/r(this,st).video.frameRate}:null,{id:224,data:[{id:176,data:r(this,st).video.width},{id:186,data:r(this,st).video.height},r(this,st).video.alpha?{id:21440,data:1}:null,r(this,lt)]}]}),r(this,st).audio&&(h(this,ct,r(this,st).streaming?r(this,ct)||null:{id:236,size:4,data:new Uint8Array(ve)}),t.data.push({id:174,data:[{id:215,data:2},{id:29637,data:2},{id:131,data:2},{id:134,data:r(this,st).audio.codec},r(this,ct),{id:225,data:[{id:181,data:new U(r(this,st).audio.sampleRate)},{id:159,data:r(this,st).audio.numberOfChannels},r(this,st).audio.bitDepth?{id:25188,data:r(this,st).audio.bitDepth}:null]}]})),r(this,st).subtitles&&t.data.push({id:174,data:[{id:215,data:3},{id:29637,data:3},{id:131,data:17},{id:134,data:r(this,st).subtitles.codec},r(this,ft)]})},Pt=new WeakSet,qt=function(){let t={id:408125543,size:r(this,st).streaming?-1:6,data:[r(this,st).streaming?null:r(this,ht),r(this,nt),r(this,ot)]};if(h(this,rt,t),r(this,at).writeEBML(t),r(this,at)instanceof O&&r(this,at).target.options.onHeader){let{data:t,start:e}=r(this,at).getTrackedWrites();r(this,at).target.options.onHeader(t,e)}},_t=new WeakSet,Gt=function(){h(this,wt,{id:475249515,data:[]})},Jt=new WeakSet,Kt=function(){r(this,at)instanceof it&&r(this,at).flush()},Qt=new WeakSet,Xt=function(){return r(this,at).dataOffsets.get(r(this,rt))},Yt=new WeakSet,Zt=function(t){if(t.decoderConfig){if(t.decoderConfig.colorSpace){let e=t.decoderConfig.colorSpace;if(h(this,St,e),r(this,lt).data=[{id:21937,data:{rgb:1,bt709:1,bt470bg:5,smpte170m:6}[e.matrix]},{id:21946,data:{bt709:1,smpte170m:6,"iec61966-2-1":13}[e.transfer]},{id:21947,data:{bt709:1,bt470bg:5,smpte170m:6}[e.primaries]},{id:21945,data:[1,2][Number(e.fullRange)]}],!r(this,st).streaming){let t=r(this,at).pos;r(this,at).seek(r(this,at).offsets.get(r(this,lt))),r(this,at).writeEBML(r(this,lt)),r(this,at).seek(t)}}t.decoderConfig.description&&(r(this,st).streaming?h(this,ut,o(this,le,ue).call(this,t.decoderConfig.description)):o(this,ce,fe).call(this,r(this,ut),t.decoderConfig.description))}},te=new WeakSet,ee=function(t){if("key"!==t.type)return;if(!r(this,St))return;let e=0;if(2!==L(t.data,0,2))return;e+=2;let i=(L(t.data,e+1,e+2)<<1)+L(t.data,e+0,e+1);e+=2,3===i&&e++;let s=L(t.data,e+0,e+1);if(e++,s)return;let a=L(t.data,e+0,e+1);if(e++,0!==a)return;e+=2;let n=L(t.data,e+0,e+24);if(e+=24,4817730!==n)return;i>=2&&e++;let h={rgb:7,bt709:2,bt470bg:1,smpte170m:3}[r(this,St).matrix];((t,e,i,s)=>{for(let a=e;a<i;a++){let e=Math.floor(a/8),r=t[e],n=7-(7&a);r&=~(1<<n),r|=(s&1<<i-a-1)>>i-a-1<<n,t[e]=r}})(t.data,e+0,e+3,h)},ie=new WeakSet,se=function(){let t=Math.min(r(this,st).video?r(this,Et):1/0,r(this,st).audio?r(this,Wt):1/0),e=r(this,kt);for(;e.length>0&&e[0].timestamp<=t;)o(this,oe,de).call(this,e.shift(),!r(this,st).video&&!r(this,st).audio)},ae=new WeakSet,re=function(t,e,i,s,a,r){return{data:t,additions:r,type:e,timestamp:o(this,ne,he).call(this,i,s),duration:a,trackNumber:s}},ne=new WeakSet,he=function(t,e){let i=r(this,1===e?Et:2===e?Wt:Tt);if(3!==e){let s=r(this,1===e?vt:Mt);if("strict"===r(this,st).firstTimestampBehavior&&-1===i&&0!==t)throw new Error(`The first chunk for your media track must have a timestamp of 0 (received ${t}). Non-zero first timestamps are often caused by directly piping frames or audio data from a MediaStreamTrack into the encoder. Their timestamps are typically relative to the age of the document, which is probably what you want.\n\nIf you want to offset all timestamps of a track such that the first one is zero, set firstTimestampBehavior: 'offset' in the options.\nIf you want to allow non-zero first timestamps, set firstTimestampBehavior: 'permissive'.\n`);"offset"===r(this,st).firstTimestampBehavior&&(t-=s)}if(t<i)throw new Error(`Timestamps must be monotonically increasing (went from ${i} to ${t}).`);if(t<0)throw new Error(`Timestamps must be non-negative (received ${t}).`);return t},oe=new WeakSet,de=function(t,e){r(this,st).streaming&&!r(this,ot)&&(o(this,Dt,Ht).call(this),o(this,Pt,qt).call(this));let i=Math.floor(t.timestamp/1e3),s=i-r(this,mt),a=e&&"key"===t.type&&s>=1e3,n=s>=32768;if((!r(this,pt)||a||n)&&(o(this,we,pe).call(this,i),s=0),s<0)return;let d=new Uint8Array(4),l=new DataView(d.buffer);if(l.setUint8(0,128|t.trackNumber),l.setInt16(1,s,!1),void 0!==t.duration||t.additions){let e=Math.floor(t.duration/1e3),i={id:160,data:[{id:161,data:[d,t.data]},void 0!==t.duration?{id:155,data:e}:null,t.additions?{id:30113,data:t.additions}:null]};r(this,at).writeEBML(i)}else{l.setUint8(3,Number("key"===t.type)<<7);let e={id:163,data:[d,t.data]};r(this,at).writeEBML(e)}h(this,bt,Math.max(r(this,bt),i))},le=new WeakSet,ue=function(t){return{id:25506,size:4,data:new Uint8Array(t)}},ce=new WeakSet,fe=function(t,e){let i=r(this,at).pos;r(this,at).seek(r(this,at).offsets.get(t));let s=6+e.byteLength,a=ve-s;if(a<0){let t=e.byteLength+a;e=e instanceof ArrayBuffer?e.slice(0,t):e.buffer.slice(0,t),a=0}t=[o(this,le,ue).call(this,e),{id:236,size:4,data:new Uint8Array(a)}],r(this,at).writeEBML(t),r(this,at).seek(i)},we=new WeakSet,pe=function(t){r(this,pt)&&o(this,me,be).call(this),r(this,at)instanceof O&&r(this,at).target.options.onCluster&&r(this,at).startTrackingWrites(),h(this,pt,{id:524531317,size:r(this,st).streaming?-1:5,data:[{id:231,data:t}]}),r(this,at).writeEBML(r(this,pt)),h(this,mt,t);let e=r(this,at).offsets.get(r(this,pt))-r(this,Qt,Xt);r(this,wt).data.push({id:187,data:[{id:179,data:t},r(this,st).video?{id:183,data:[{id:247,data:1},{id:241,data:e}]}:null,r(this,st).audio?{id:183,data:[{id:247,data:2},{id:241,data:e}]}:null]})},me=new WeakSet,be=function(){if(!r(this,st).streaming){let t=r(this,at).pos-r(this,at).dataOffsets.get(r(this,pt)),e=r(this,at).pos;r(this,at).seek(r(this,at).offsets.get(r(this,pt))+4),r(this,at).writeEBMLVarInt(t,5),r(this,at).seek(e)}if(r(this,at)instanceof O&&r(this,at).target.options.onCluster){let{data:t,start:e}=r(this,at).getTrackedWrites();r(this,at).target.options.onCluster(t,e,r(this,mt))}},ge=new WeakSet,ye=function(){if(r(this,Ut))throw new Error("Cannot add new video or audio chunks after the file has been finalized.")};var Te,Se,Ue,Ce,Ae,Le,ze,Ie,Be,xe,Ne=/(?:(.+?)\n)?((?:\d{2}:)?\d{2}:\d{2}.\d{3})\s+-->\s+((?:\d{2}:)?\d{2}:\d{2}.\d{3})/g,Ve=/^WEBVTT.*?\n{2}/,je=/(?:(\d{2}):)?(\d{2}):(\d{2}).(\d{3})/,Fe=/<(?:(\d{2}):)?(\d{2}):(\d{2}).(\d{3})>/g,Re=new TextEncoder,$e=class{constructor(t){n(this,Le),n(this,Ie),n(this,Te,void 0),n(this,Se,void 0),n(this,Ue,!1),n(this,Ce,void 0),n(this,Ae,!1),h(this,Te,t)}configure(t){if("webvtt"!==t.codec)throw new Error("Codec must be 'webvtt'.");h(this,Se,t)}encode(t){if(!r(this,Se))throw new Error("Encoder not configured.");let e;if(t=t.replace("\r\n","\n").replace("\r","\n"),Ne.lastIndex=0,!r(this,Ue)){if(!Ve.test(t)){let t=new Error("WebVTT preamble incorrect.");throw r(this,Te).error(t),t}e=Ne.exec(t);let i=t.slice(0,e?.index??t.length).trimEnd();if(!i){let t=new Error("No WebVTT preamble provided.");throw r(this,Te).error(t),t}h(this,Ce,Re.encode(i)),h(this,Ue,!0),e&&(t=t.slice(e.index),Ne.lastIndex=0)}for(;e=Ne.exec(t);){let i=t.slice(0,e.index),s=e[1]||"",a=e.index+e[0].length,n=t.indexOf("\n",a)+1,d=t.slice(a,n).trim(),l=t.indexOf("\n\n",a);-1===l&&(l=t.length);let u=o(this,Le,ze).call(this,e[2]),c=o(this,Le,ze).call(this,e[3])-u,f=t.slice(n,l),w=`${d}\n${s}\n${i}`;Fe.lastIndex=0,f=f.replace(Fe,t=>{let e=o(this,Le,ze).call(this,t.slice(1,-1))-u;return`<${o(this,Ie,Be).call(this,e)}>`}),t=t.slice(l).trimStart(),Ne.lastIndex=0;let p={body:Re.encode(f),additions:""===w.trim()?void 0:Re.encode(w),timestamp:1e3*u,duration:1e3*c},m={};r(this,Ae)||(m.decoderConfig={description:r(this,Ce)},h(this,Ae,!0)),r(this,Te).output(p,m)}}};return Te=new WeakMap,Se=new WeakMap,Ue=new WeakMap,Ce=new WeakMap,Ae=new WeakMap,Le=new WeakSet,ze=function(t){let e=je.exec(t);if(!e)throw new Error("Expected match.");return 36e5*Number(e[1]||"0")+6e4*Number(e[2])+1e3*Number(e[3])+Number(e[4])},Ie=new WeakSet,Be=function(t){let e=Math.floor(t/36e5),i=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3),a=t%1e3;return e.toString().padStart(2,"0")+":"+i.toString().padStart(2,"0")+":"+s.toString().padStart(2,"0")+"."+a.toString().padStart(3,"0")},xe=d,((a,r,n,h)=>{if(r&&"object"==typeof r||"function"==typeof r)for(let o of i(r))s.call(a,o)||o===n||t(a,o,{get:()=>r[o],enumerable:!(h=e(r,o))||h.enumerable});return a})(t({},"__esModule",{value:!0}),xe)})();"object"==typeof module&&"object"==typeof module.exports&&Object.assign(module.exports,WebMMuxer);</script>
 <script>
 "use strict";
-const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),ez=x=>1-Math.pow(1-x,3);
-const FONT='"JetBrains Mono","Fira Code","SF Mono",Consolas,"DejaVu Sans Mono","Liberation Mono",monospace';
-const KW=new Set(['if','else','while','for','const','let','var','function','async','await','return','export','new','yield','import','from','try','catch','throw','true','false','null']);
-const au=$('au'),cv=$('cv'),cx=cv.getContext('2d'),bg=document.createElement('canvas'),bx=bg.getContext('2d');
-const S={L:[],T:[],D:[],TT:[],cs:0,zo:0,auto:true,dur:0,name:'lagu',slug:'lagu',url:''};
-let W=576,H=1024,AC=null,gain=null,dest=null,mix=false,busy=false,sync=false,K=0;
-const msg=(t,c='')=>{const e=$('st');e.textContent=t;e.className=c};
+/* ================= util ================= */
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const ez=x=>1-Math.pow(1-x,3);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const mch=new MessageChannel();let yq=[];mch.port1.onmessage=()=>{const f=yq;yq=[];f.forEach(r=>r())};
+const yieldUI=()=>new Promise(r=>{yq.push(r);mch.port2.postMessage(0)});   // tidak dibatasi saat tab tersembunyi
+const fmt=(t,d=0)=>{t=Math.max(0,t||0);const m=Math.floor(t/60),s=t-m*60;return d?m+':'+(Math.floor(s*10)/10).toFixed(1).padStart(4,'0'):m+':'+String(Math.floor(s)).padStart(2,'0')};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const ident=w=>w.toLowerCase().replace(/[^\p{L}\p{N}_]/gu,'');
-const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-const P=Array.from({length:28},(_,i)=>{const r=n=>{const x=Math.sin(i*97.13+n*12.9898)*43758.5453;return x-Math.floor(x)};return{x:r(1),y:r(2),r:r(3)*5+2,v:r(4)*.02+.008,a:r(5)*.14+.04,c:r(6)<.6?'255,150,60':r(6)<.85?'255,90,90':'110,160,255'}});
+const hx=h=>{h=h.replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');const n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]};
+const rgba=(h,a)=>{const[r,g,b]=hx(h);return`rgba(${r},${g},${b},${a})`};
+const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const debounce=(f,ms)=>{let t=0;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(...a),ms)}};
 
-function initAudio(){
-  if(AC)return;
-  try{
-    AC=new(window.AudioContext||window.webkitAudioContext)();
-    const src=AC.createMediaElementSource(au);
-    gain=AC.createGain();dest=AC.createMediaStreamDestination();
-    src.connect(gain);gain.connect(AC.destination);src.connect(dest);mix=true;
-  }catch(e){mix=false}
-}
-async function play(){initAudio();if(AC)try{await AC.resume()}catch(e){}await au.play()}
-function setSize(){[W,H]=$('sz').value.split('x').map(Number);cv.width=W;cv.height=H;bg.width=Math.ceil(W/4);bg.height=Math.ceil(H/4)}
+/* ================= tema & opsi ================= */
+const THEMES={
+ amber:{n:'Amber Malam',bg:'#05060a',gl:'#ffaa46',bd:'#505f96',kw:'#c678dd',fn:'#e5c07b',pr:'#5fb3ff',vr:'#ff5d7a',nm:'#ffa657',st:'#98c379',tx:'#f4f6fb',cm:'#6b7385',pt:['#ff963c','#ff5a5a','#6ea0ff']},
+ dracula:{n:'Dracula',bg:'#1b1c26',gl:'#bd93f9',bd:'#44475a',kw:'#ff79c6',fn:'#50fa7b',pr:'#8be9fd',vr:'#ffb86c',nm:'#bd93f9',st:'#f1fa8c',tx:'#f8f8f2',cm:'#6272a4',pt:['#bd93f9','#ff79c6','#8be9fd']},
+ tokyo:{n:'Tokyo Night',bg:'#16161e',gl:'#7aa2f7',bd:'#2f3549',kw:'#bb9af7',fn:'#7aa2f7',pr:'#7dcfff',vr:'#f7768e',nm:'#ff9e64',st:'#9ece6a',tx:'#c0caf5',cm:'#565f89',pt:['#7aa2f7','#bb9af7','#73daca']},
+ mocha:{n:'Catppuccin Mocha',bg:'#0f0f17',gl:'#cba6f7',bd:'#313244',kw:'#cba6f7',fn:'#89b4fa',pr:'#89dceb',vr:'#f38ba8',nm:'#fab387',st:'#a6e3a1',tx:'#cdd6f4',cm:'#6c7086',pt:['#f5c2e7','#cba6f7','#89b4fa']},
+ monokai:{n:'Monokai',bg:'#191a16',gl:'#a6e22e',bd:'#49483e',kw:'#f92672',fn:'#a6e22e',pr:'#66d9ef',vr:'#fd971f',nm:'#ae81ff',st:'#e6db74',tx:'#f8f8f2',cm:'#75715e',pt:['#f92672','#a6e22e','#66d9ef']},
+ nord:{n:'Nord',bg:'#1e222a',gl:'#88c0d0',bd:'#3b4252',kw:'#81a1c1',fn:'#88c0d0',pr:'#8fbcbb',vr:'#d08770',nm:'#b48ead',st:'#a3be8c',tx:'#eceff4',cm:'#616e88',pt:['#88c0d0','#81a1c1','#b48ead']},
+ synth:{n:'Synthwave',bg:'#120d1f',gl:'#ff7edb',bd:'#4a2c7a',kw:'#fede5d',fn:'#36f9f6',pr:'#ff7edb',vr:'#72f1b8',nm:'#f97e72',st:'#ff8b39',tx:'#ffffff',cm:'#848bbd',pt:['#ff7edb','#36f9f6','#fede5d']},
+ sakura:{n:'Sakura',bg:'#140a10',gl:'#ff8fb8',bd:'#5a2a43',kw:'#ff7aa8',fn:'#ffd1e0',pr:'#9ad1ff',vr:'#ffb4c8',nm:'#ffc27a',st:'#b5e8a0',tx:'#fff0f5',cm:'#8a6577',pt:['#ff8fb8','#ffc2d9','#c9a0ff']},
+ matrix:{n:'Matrix',bg:'#020804',gl:'#00ff78',bd:'#0e3c20',kw:'#00ff9c',fn:'#9dff7a',pr:'#39d98a',vr:'#b6ffb0',nm:'#d7ff7a',st:'#8affc1',tx:'#c8ffd8',cm:'#2f6b43',pt:['#00ff78','#78ffa0','#00b45a']}
+};
+const COLS=[['bg','Latar'],['gl','Cahaya / aksen'],['bd','Pita sorot'],['tx','Teks biasa'],['kw','Kata kunci'],['fn','Fungsi'],['pr','Properti'],['vr','Variabel'],['nm','Angka'],['st','String'],['cm','Komentar / nomor']];
+const FAMS={jb:'"JetBrains Mono"',fira:'"Fira Code"',cas:'"Cascadia Code","Cascadia Mono"',cons:'Consolas',sf:'"SF Mono",Menlo',cou:'"Courier New"',mono:'monospace'};
+const FALL=',"JetBrains Mono","Fira Code","SF Mono",Consolas,"DejaVu Sans Mono","Liberation Mono",monospace';
+const SIZES={'9:16':{s:[540,960],m:[720,1280],l:[1080,1920]},'4:5':{s:[576,720],m:[864,1080],l:[1080,1350]},'1:1':{s:[540,540],m:[720,720],l:[1080,1080]},'16:9':{s:[960,540],m:[1280,720],l:[1920,1080]}};
+const DEF={lang:'ts',fam:'jb',fwt:600,fsz:1,lh:1.7,tsp:1,fxp:100,fxg:100,fxt:100,fxv:100,fxs:0,oln:true,ocr:true,otb:true,obd:true,ohd:true,oen:true,ote:true,wm:'',tcmd:'',ra:'9:16',qs:'m',fps:30,fmt:'auto',qb:1,fad:.5,rt:120,sp:.75,zm:60,theme:'amber'};
+const OUT={fsz:v=>Math.round(v*100)+'%',lh:v=>(+v).toFixed(2),tsp:v=>(+v).toFixed(1)+'×',fxp:v=>v+'%',fxg:v=>v+'%',fxt:v=>v+'%',fxv:v=>v+'%',fxs:v=>v+'%',fad:v=>v?v+' dtk':'mati',rt:v=>v+' ms'};
+let O={...DEF,col:{...THEMES.amber}};
 
-function gen(l,i){
-  const w=l.trim().split(/\s+/).map(ident).filter(Boolean);
-  if(!w.length)return'  // '+l.trim();
-  const[o,m,...r]=w,a=r.slice(0,2).join(', '),t=r.slice(2).map(x=>'.'+x+'()').join('');
-  if(!m)return'  '+o+'();';
-  if(!r.length)return'  '+o+'.'+m+'();';
-  return'  '+[`${o}.${m}(${a})${t};`,`const ${o} = ${m}(${a})${t};`,`await ${o}.${m}(${a})${t};`,`if (${o}) ${m}(${a})${t};`][i%4];
+/* ================= state ================= */
+const au=$('au'),cv=$('cv'),cx=cv.getContext('2d'),bg=document.createElement('canvas'),bx=bg.getContext('2d');
+const S={L:[],T:[],t0:0,t1:0,dur:0,buf:null,peaks:null,pk:1,url:'',fileName:'',pend:null};
+const DEMO={L:['namun percayalah','kita akan lewati berdua','di kala hujan turun','kau tak pernah sendiri'],T:[2.2,4.6,7,9.4],dur:14};
+let ST=null,W=576,H=1024,busy=false,abort=false,RT=false,sync=false,K=0,dirty=true,tlDirty=true,lastT=-1,curRow=-2,resUrl='',hist=[],RC={},PC=[],X={};
+const CANCEL=new Error('batal');
+const msg=(t,c='')=>{const e=$('st');e.textContent=t;e.className=c};
+const PT=Array.from({length:28},(_,i)=>{const r=n=>{const x=Math.sin(i*97.13+n*12.9898)*43758.5453;return x-Math.floor(x)};return{x:r(1),y:r(2),r:r(3)*5+2,v:r(4)*.02+.008,a:r(5)*.14+.04,ci:r(6)<.6?0:r(6)<.85?1:2}});
+
+/* ================= generator kode ================= */
+function gen(l,i,lg){
+  const py=lg==='py';
+  const w=l.trim().split(/\s+/).map(ident).filter(Boolean).map(x=>/^\d/.test(x)?'_'+x:x);
+  if(!w.length)return(py?'# ':'// ')+l.trim();
+  const[o,m,...r]=w,a=r.slice(0,2).join(', '),t=r.slice(2).map(x=>'.'+x+'()').join(''),e=py?'':';';
+  if(!m)return o+'()'+e;
+  if(!r.length)return o+'.'+m+'()'+e;
+  const v=i%6;
+  if(py)return[`${o}.${m}(${a})${t}`,`${o} = ${m}(${a})${t}`,`await ${o}.${m}(${a})${t}`,`if ${o}: ${m}(${a})${t}`,`${o}, ${m} = ${r[0]}, ${r[1]||'None'}`,`${o} = ${m} or ${r[0]}`][v];
+  return[`${o}.${m}(${a})${t};`,`const ${o} = ${m}(${a})${t};`,`await ${o}.${m}(${a})${t};`,`if (${o}) ${m}(${a})${t};`,`const { ${o}, ${m} } = ${r[0]};`,`let ${o} = ${m} ?? ${r[0]};`][v];
 }
-function fixT(){
-  const n=S.L.length,dur=S.dur||60,a=Math.min(1.5,dur*.1),b=Math.max(a+.5,dur-4.5),T=S.T.slice(0,n);
-  for(let i=0;i<n;i++)if(T[i]==null||isNaN(T[i])){
-    let l=i-1;while(l>=0&&T[l]==null)l--;
-    let r=i+1;while(r<n&&T[r]==null)r++;
+function fixT(T0,n,dur,t0,t1){
+  const len=t1-t0,a=t0+Math.min(1.5,len*.1),b=Math.max(a+.5,t1-4.5),T=T0.slice(0,n),bad=x=>x==null||isNaN(x);
+  for(let i=0;i<n;i++)if(bad(T[i])){
+    let l=i-1;while(l>=0&&bad(T[l]))l--;
+    let r=i+1;while(r<n&&bad(T[r]))r++;
     const tl=l>=0?T[l]:a,tr=r<n?T[r]:b;T[i]=tl+(i-l)*(tr-tl)/(r-l);
   }
-  for(let i=0;i<n;i++){T[i]=clamp(T[i],.2,dur-1.2);if(i&&T[i]<T[i-1]+.15)T[i]=T[i-1]+.15}
-  return T;
+  const hi=Math.max(1,dur-1.2);
+  for(let i=0;i<n;i++){T[i]=clamp(T[i],.2,hi);if(i&&T[i]<T[i-1]+.15)T[i]=T[i-1]+.15}
+  for(let i=n-1;i>=0;i--){const m=i===n-1?hi:T[i+1]-.15;if(T[i]>m)T[i]=m}
+  return T.map(x=>Math.max(0,x));
 }
-function build(){
-  if(!S.L.length)return;
-  const T=fixT(),dur=S.dur||60,n=T.length;
-  S.auto=$('md').value==='auto';
-  let cs=dur>8?dur-3.6:dur*.6;cs=Math.min(Math.max(cs,T[n-1]+.9),dur-.4);S.cs=cs;
-  const w=$('ti').value.split(/\s+/).map(ident).filter(Boolean);
-  let nm=w.map((x,i)=>i?x[0].toUpperCase()+x.slice(1):x).join('')||'lagu';if(/^\d/.test(nm))nm='_'+nm;
-  S.name=nm;S.slug=w.join('-')||'lagu';
-  if(S.auto){S.D=['export async function '+nm+'() {',...S.L.map((l,i)=>gen(l,i)),'}'];S.TT=[0,...T,cs];S.zo=cs+.7}
-  else{S.D=S.L.slice();S.TT=T;S.zo=cs}
+/* membangun state render dari lirik + waktu + opsi */
+function mk(L0,T0,t0,t1,dur,title){
+  const lg=O.lang,auto=lg!=='raw',st={D:[],TT:[],n:0,auto,lg,off:auto?1:0,mc:10,nL:0};
+  if(!L0.length||t1<=t0)return st;
+  let L=L0.map(s=>s.replace(/\t/g,'  ')),T=fixT(T0,L.length,dur,t0,t1);
+  let keep=T.findIndex(x=>x>=t1-1);keep=keep<0?L.length:Math.max(1,keep);   // baris di luar potongan tidak ditampilkan
+  L=L.slice(0,keep);T=T.slice(0,keep);const n=keep,E=t1;
+  let cs=E-t0>8?E-3.6:t0+(E-t0)*.6;cs=Math.min(Math.max(cs,T[n-1]+.9),E-.4);if(!O.oen)cs=1e9;
+  const w=title.split(/\s+/).map(ident).filter(Boolean),cap=x=>x[0].toUpperCase()+x.slice(1);
+  let nm=lg==='py'?w.join('_'):w.map((x,i)=>i?cap(x):x).join('');nm=nm||'lagu';if(/^\d/.test(nm))nm='_'+nm;
+  const slug=w.join('-')||'lagu',ext={ts:'.ts',py:'.py',raw:'.js'}[lg],badge={ts:'TS',py:'PY',raw:'JS'}[lg];
+  const h0=Math.max(0,Math.min(t0,T[0]-.5));
+  let D,TT,endT,zo;
+  if(lg==='ts'){D=['export async function '+nm+'() {',...L.map((l,i)=>'  '+gen(l,i,lg)),'}'];TT=[h0,...T,cs];endT=E;zo=cs+.7}
+  else if(lg==='py'){D=['async def '+nm+'():',...L.map((l,i)=>'    '+gen(l,i,lg))];TT=[h0,...T];endT=cs;zo=cs+.7}
+  else{D=L;TT=T;endT=cs;zo=cs}
+  Object.assign(st,{D,TT,n:D.length,nL:n,endT,zo,cs,name:nm,slug,ext,bc:{ts:'#5aa9ff',py:'#ffd43b',raw:'#f7df1e'}[lg],
+    mc:Math.max(...D.map(d=>d.length),nm.length+6)+6,
+    head:[[[nm+ext+' — '+title.toUpperCase(),'pu']],[[nm+ext+'  ','tx'],[badge,'tb'],['    lirik'+ext,'cm']],[['lagu › '+nm+ext+' › ','pu'],['ƒ '+nm,'ac']]],
+    cmd:O.tcmd.trim()||'~/'+slug+' → '+({ts:'bun run '+nm,py:'python '+nm+'.py',raw:'node '+slug+'.js'}[lg])});
+  return st;
 }
-function tok(s){
-  if(/^\s*\/\//.test(s))return[[s,'#6b7385']];
-  const parts=s.match(/\s+|[\p{L}\p{N}_$]+|./gu)||[],out=[];let prev='';
-  for(let q=0;q<parts.length;q++){
-    const p=parts[q];let c='#d7dce8';
-    if(/^\s+$/.test(p)){out.push([p,c]);continue}
-    const nx=parts[q+1]||'';
-    if(/^[\p{L}_$]/u.test(p)){
-      if(prev==='.')c=nx==='('?'#e5c07b':'#5fb3ff';
-      else if(KW.has(p))c='#c678dd';
-      else if(nx==='(')c='#e5c07b';
-      else if(prev==='const'||prev==='let')c='#ff5d7a';
-      else c='#f4f6fb';
-    }else if(/^\d/.test(p))c='#ffa657';else c='#9aa4bd';
-    out.push([p,c]);prev=p;
+function rebuild(){
+  themeCache();
+  const demo=!S.L.length,title=$('ti').value||'lagu';
+  if(demo)ST=mk(DEMO.L,DEMO.T,0,DEMO.dur,DEMO.dur,title);
+  else{
+    const mx=Math.max(0,...S.T.filter(x=>x!=null)),dur=S.dur||Math.max(60,mx+10);
+    ST=mk(S.L,S.T,S.t0||0,S.t1||dur,dur,title);
   }
-  return out;
+  $('demo').hidden=!demo;dirty=true;tlDirty=true;
 }
 
+/* ================= tokenizer sintaks ================= */
+const KWS={ts:new Set(['if','else','while','for','of','in','const','let','var','function','async','await','return','export','new','yield','import','from','try','catch','throw','true','false','null','class','extends','this','default','switch','case','break','continue','typeof','void','type','interface']),
+ py:new Set(['def','async','await','return','if','elif','else','for','while','in','not','and','or','is','import','from','as','class','lambda','with','try','except','raise','pass','break','continue','yield','None','True','False'])};
+KWS.raw=KWS.ts;
+const TC=new Map(),RW=/\s+|[\p{L}\p{N}_$]+|./uy;
+function tok(s,lg){
+  const key=lg+'\u0001'+s;let o=TC.get(key);if(o)return o;
+  o=[];const kw=KWS[lg],cm=lg==='py'?'#':'//';let i=0,prev='';
+  while(i<s.length){
+    if(s.startsWith(cm,i)){o.push([s.slice(i),'cm']);break}
+    const ch=s[i];
+    if(ch==='"'||ch==="'"||ch==='`'){let j=i+1;while(j<s.length&&s[j]!==ch){if(s[j]==='\\')j++;j++}j=Math.min(s.length,j+1);o.push([s.slice(i,j),'st']);prev='';i=j;continue}
+    RW.lastIndex=i;const p=RW.exec(s)[0];i+=p.length;
+    if(/^\s+$/.test(p)){o.push([p,'tx']);continue}
+    const nx=s[i]==='(';let r='tx';
+    if(/^[\p{L}_$]/u.test(p)){
+      if(prev==='.')r=nx?'fn':'pr';
+      else if(kw.has(p))r='kw';
+      else if(prev==='def'||prev==='function'||prev==='class'||nx)r='fn';
+      else if(prev==='const'||prev==='let'||prev==='var')r='vr';
+    }else r=/^\d/.test(p)?'nm':'pu';
+    o.push([p,r]);prev=p;
+  }
+  if(TC.size>8000)TC.clear();TC.set(key,o);return o;
+}
 const CW=new Map();
-function cum(s){let c=CW.get(s);if(c)return c;let a=0;c=[];for(let q=0;q<s.length;q++){const r=((Math.sin(q*12.9898+s.length*78.233)*43758.5453)%1+1)%1;a+=(s[q]===' '?1.9:/[.(,]/.test(s[q])?1.5:1)*(.6+.8*r);c.push(a)}c=c.map(v=>v/a);CW.set(s,c);return c}
-function paint(c,tk,x,y,a,st){c.globalAlpha=a;for(const[sg,col]of tk){c.fillStyle=col;c.fillText(sg,x,y);x+=sg.length*st}c.globalAlpha=1}
+function cum(s){let c=CW.get(s);if(c)return c;let a=0;c=[];for(let q=0;q<s.length;q++){const r=((Math.sin(q*12.9898+s.length*78.233)*43758.5453)%1+1)%1;a+=(s[q]===' '?1.9:/[.(,]/.test(s[q])?1.5:1)*(.6+.8*r);c.push(a)}c=c.map(v=>v/a);if(CW.size>4000)CW.clear();CW.set(s,c);return c}
+function paint(c,tk,x,y,a,sw){c.globalAlpha=a;for(const[sg,r]of tk){c.fillStyle=RC[r]||RC.tx;c.fillText(sg,x,y);x+=sg.length*sw}c.globalAlpha=1}
+function themeCache(){
+  const C=O.col;
+  RC={tx:C.tx,kw:C.kw,fn:C.fn,pr:C.pr,vr:C.vr,nm:C.nm,st:C.st,cm:C.cm,pu:mix(C.tx,C.bg,.4),gu:mix(C.cm,C.bg,.15),ac:'#f5c04a',tb:'#5aa9ff'};
+  PC=(C.pt||THEMES.amber.pt).map(h=>hx(h).join(','));
+  X={pb:mix(C.bg,C.tx,.08),ps:mix(C.bg,C.tx,.25),pt:mix(C.bg,C.tx,.7),tm:mix(C.bg,'#ffffff',.05),tmu:mix(C.tx,C.bg,.4),tmt:mix(C.tx,C.bg,.08),glc:mix(C.gl,'#ffffff',.6)};
+}
+const fontStr=(w,px)=>`${w} ${px}px ${FAMS[O.fam]||FAMS.jb}${FALL}`;
+
+/* ================= render kanvas ================= */
 function draw(t){
-  const k=W/576,fs=26*k,lh=fs*1.7,n=S.D.length;
-  cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;
-  cx.fillStyle='#05060a';cx.fillRect(0,0,W,H);
-  P.forEach((p,j)=>{
+  const st=ST;if(!st||!st.n)return;
+  const C=O.col,D=st.D,TT=st.TT,n=D.length;
+  const k=Math.min(W/576,H/1024),fs=26*k*O.fsz,lh=fs*O.lh;
+  RC.tb=st.bc;
+  cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.textAlign='left';
+  cx.fillStyle=C.bg;cx.fillRect(0,0,W,H);
+  if(O.fxp>0){const pa=O.fxp/100;PT.forEach((p,j)=>{
     const y=(((p.y-t*p.v)%1)+1)%1*H,x=p.x*W+Math.sin(t*.3+j)*10*k;
-    cx.fillStyle=`rgba(${p.c},${p.a})`;cx.beginPath();cx.arc(x,y,p.r*k*2,0,6.2832);cx.fill();
-  });
-  let i=-1;for(let q=0;q<n;q++){if(S.TT[q]<=t)i=q;else break}
+    cx.fillStyle=`rgba(${PC[p.ci]},${Math.min(1,p.a*pa)})`;cx.beginPath();cx.arc(x,y,p.r*k*2,0,6.2832);cx.fill();
+  })}
+  let i=-1;for(let q=0;q<n;q++){if(TT[q]<=t)i=q;else break}
   if(i>=0){
-    cx.font=`600 ${fs}px ${FONT}`;const cw=cx.measureText('M').width;
-    const txt=S.D[i],t0=S.TT[i],nx=i+1<n?S.TT[i+1]:(S.auto?(S.dur||t+1):S.cs);
-    const hd=i===0&&S.auto,dl=hd?Math.min(.7,(nx-t0)*.3):0,td=hd?Math.min(1.3,Math.max(.05,(nx-t0)*.85-dl)):Math.max(.05,Math.min((nx-t0)*.92,txt.length*.35+.5));
-    const cm=cum(txt),pr=clamp((t-t0-dl)/td,0,1);let ty=0;while(ty<cm.length&&cm[ty]<=pr)ty++;
-    const typing=ty<txt.length,u=ez(clamp((t-t0)/(hd?1.5:.4),0,1)),p=hd?-2.6+2.6*u:i-1+u,z=ez(clamp((t-S.zo)/1.6,0,1));
-    const R=n+3,zs=2.3,mc=Math.max(...S.D.map(d=>d.length),S.name.length+6)+6;
-    const sf=Math.min(W*.88/(mc*cw),H*.42/(R*lh)),s=(zs+(Math.min(sf,zs)-zs)*z)*(1+.05*Math.exp(-(t-t0)*6)*(1-z));
-    const fp=p+((n-4)/2-p)*z,fy=H*.46+(H*.3-H*.46)*z,padL=W*(.06-.01*z),gx=3*cw*s;
-    const sh=len=>Math.max(0,(len+4)*cw*s+padL-W*.8),pl=i>0?S.D[i-1].length:0;
+    cx.font=fontStr(O.fwt,fs);const cw=cx.measureText('M').width;
+    const txt=D[i],ti0=TT[i],nx=i+1<n?TT[i+1]:st.endT;
+    const hd=i===0&&st.auto,dl=hd?Math.min(.7,(nx-ti0)*.3):0;
+    const td=hd?Math.min(1.3/O.tsp,Math.max(.05,(nx-ti0)*.85-dl)):Math.max(.05,Math.min((nx-ti0)*.92,(txt.length*.35+.5)/O.tsp));
+    const cm=cum(txt),pr=clamp((t-ti0-dl)/td,0,1);let ty=0;while(ty<cm.length&&cm[ty]<=pr)ty++;
+    const typing=ty<txt.length,u=ez(clamp((t-ti0)/(hd?1.5:.4),0,1)),p=hd?-2.6+2.6*u:i-1+u,z=ez(clamp((t-st.zo)/1.6,0,1));
+    const R=n+3,zs=2.3,sf=Math.min(W*.88/(st.mc*cw),H*.42/(R*lh)),s=(zs+(Math.min(sf,zs)-zs)*z)*(1+.05*Math.exp(-(t-ti0)*6)*(1-z));
+    const gwid=O.oln?3:1,fp=p+((n-4)/2-p)*z,fy=H*.46+(H*.3-H*.46)*z,padL=W*(.06-.01*z),gx=gwid*cw*s,sw=cw*s;
+    const sh=len=>Math.max(0,(len+gwid+1)*sw+padL-W*.8),pl=i>0?D[i-1].length:0;
     const shift=(sh(pl)+(sh(ty)-sh(pl))*u)*(1-z);
-    const gl=cx.createRadialGradient(W/2,fy,0,W/2,fy,W*.75);
-    gl.addColorStop(0,'rgba(255,170,70,.09)');gl.addColorStop(1,'rgba(255,170,70,0)');
-    cx.fillStyle=gl;cx.fillRect(0,0,W,H);
-    const bh=lh*s*1.05,ba=(hd?u:1)*(1-z);
-    cx.save();cx.translate(W/2,H/2);cx.rotate((-.05+Math.sin(t*.45)*.018)*(1-z));cx.transform(1,(-.04+Math.sin(t*.31)*.015)*(1-z),0,1,0,0);cx.translate(-W/2,-H/2);
-    cx.fillStyle=`rgba(80,95,150,${.26*ba})`;cx.fillRect(-W,fy-bh/2,3*W,bh);
-    cx.fillStyle=`rgba(255,255,255,${.1*ba})`;cx.fillRect(-W,fy-bh/2,3*W,Math.max(1,k));cx.fillRect(-W,fy+bh/2,3*W,Math.max(1,k));
-    cx.textBaseline='middle';cx.font=`600 ${fs*s}px ${FONT}`;
+    if(O.fxg>0){const gl=cx.createRadialGradient(W/2,fy,0,W/2,fy,W*.75);gl.addColorStop(0,rgba(C.gl,.09*O.fxg/100));gl.addColorStop(1,rgba(C.gl,0));cx.fillStyle=gl;cx.fillRect(0,0,W,H)}
+    const bh=lh*s*1.05,ba=(hd?u:1)*(1-z),tf=O.fxt/100;
+    cx.save();cx.translate(W/2,H/2);cx.rotate((-.05+Math.sin(t*.45)*.018)*(1-z)*tf);cx.transform(1,(-.04+Math.sin(t*.31)*.015)*(1-z)*tf,0,1,0,0);cx.translate(-W/2,-H/2);
+    if(O.obd){cx.fillStyle=rgba(C.bd,.26*ba);cx.fillRect(-W,fy-bh/2,3*W,bh);
+      cx.fillStyle=`rgba(255,255,255,${.1*ba})`;cx.fillRect(-W,fy-bh/2,3*W,Math.max(1,k));cx.fillRect(-W,fy+bh/2,3*W,Math.max(1,k))}
+    cx.textBaseline='middle';cx.font=fontStr(O.fwt,fs*s);
     bx.setTransform(1,0,0,1,0,0);bx.clearRect(0,0,bg.width,bg.height);bx.setTransform(bg.width/W,0,0,bg.height/H,0,0);
     bx.textBaseline='middle';bx.font=cx.font;
     for(let j=z>.01||i<2?-3:Math.max(0,i-8);j<=i;j++){
       const y=fy+(j-fp)*lh*s;if(y<-lh*s||y>H+lh*s)continue;
-      const d=Math.abs(j-fp),a0=clamp(1-d*.3,.14,1),al=a0+(1-a0)*z,b=clamp(d*.9,0,1)*(1-z),x0=padL-shift,st=cw*s;
+      if(j<0&&!O.ohd)continue;
+      const d=Math.abs(j-fp),a0=clamp(1-d*.3,.14,1),al=a0+(1-a0)*z,b=clamp(d*.9,0,1)*(1-z),x0=padL-shift;
       let tk,gt=null;
-      if(j<0)tk=[[[S.name+'.ts — '+$('ti').value.toUpperCase(),'#9aa4bd']],[[S.name+'.ts  ','#fff'],['TS','#5aa9ff'],['    lirik.ts','#6b7385']],[['lagu › '+S.name+'.ts › ','#8e96ab'],['ƒ '+S.name,'#f5c04a']]][j+3];
-      else{tk=tok(j===i?txt.slice(0,ty):S.D[j]);gt=[[String(j+1).padStart(2),j===i?'#d7dce8':'#586079']]}
-      if(j===-2&&b<.98){cx.globalAlpha=al*(1-b);cx.fillStyle='#f5a524';cx.fillRect(x0,y-lh*s*.55,(S.name.length+4)*st,Math.max(2,3*k));cx.globalAlpha=1}
-      if(j===i&&b<.98){cx.globalAlpha=.9;cx.fillStyle='#3fd88a';cx.fillRect(x0+2.6*st,y-lh*s*.5,Math.max(2,2*k),lh*s);cx.globalAlpha=1}
-      for(const[c,o]of[[cx,1-b],[bx,b]])if(o>.02){if(gt)paint(c,gt,x0,y,al*o,st);paint(c,tk,j<0?x0:x0+gx,y,al*o,st)}
+      if(j<0)tk=st.head[j+3];
+      else{tk=tok(j===i?txt.slice(0,ty):D[j],st.lg);if(O.oln)gt=[[String(j+1).padStart(2),j===i?'tx':'gu']]}
+      if(j===-2&&b<.98){cx.globalAlpha=al*(1-b);cx.fillStyle=C.gl;cx.fillRect(x0,y-lh*s*.55,(st.name.length+4)*sw,Math.max(2,3*k));cx.globalAlpha=1}
+      if(j===i&&O.oln&&b<.98){cx.globalAlpha=.9;cx.fillStyle='#3fd88a';cx.fillRect(x0+(gwid-.4)*sw,y-lh*s*.5,Math.max(2,2*k),lh*s);cx.globalAlpha=1}
+      for(const[c,o]of[[cx,1-b],[bx,b]])if(o>.02){if(gt)paint(c,gt,x0,y,al*o,sw);paint(c,tk,j<0?x0:x0+gx,y,al*o,sw)}
     }
     cx.globalAlpha=1;cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(bg,0,0,W,H);
-    if(z<.3&&(typing||Math.floor(t*2)%2===0)){
-      const x=padL-shift+gx+ty*cw*s,y=fy+(i-fp)*lh*s,w=Math.max(2,fs*s*.09),h=lh*s*.72;
-      const ca=clamp(1-z*3,0,1);cx.globalAlpha=.16*ca;cx.fillStyle='#ffd9a0';cx.fillRect(x-w*2,y-h/2-w,w*5,h+w*2);cx.globalAlpha=ca;cx.fillStyle='#fff';cx.fillRect(x,y-h/2,w,h);cx.globalAlpha=1;
-      if(typing&&ty>2){const f=fs*s*.28,pw=f*3.4,ph=f*1.7,px=x+w*3,py=y+h*.7;cx.font=`600 ${f}px ${FONT}`;cx.globalAlpha=.9;cx.fillStyle='#161b2a';cx.fillRect(px,py,pw,ph);cx.strokeStyle='#3a4260';cx.strokeRect(px,py,pw,ph);cx.fillStyle='#aab3cc';cx.textAlign='center';cx.fillText('Tab',px+pw/2,py+ph/2);cx.textAlign='left';cx.globalAlpha=1}
+    if(O.ocr&&z<.3&&(typing||Math.floor(t*2)%2===0)){
+      const x=padL-shift+gx+ty*sw,y=fy+(i-fp)*lh*s,w=Math.max(2,fs*s*.09),h=lh*s*.72;
+      const ca=clamp(1-z*3,0,1);cx.globalAlpha=.16*ca;cx.fillStyle=X.glc;cx.fillRect(x-w*2,y-h/2-w,w*5,h+w*2);cx.globalAlpha=ca;cx.fillStyle='#fff';cx.fillRect(x,y-h/2,w,h);cx.globalAlpha=1;
+      if(O.otb&&typing&&ty>2){const f=fs*s*.28,pw=f*3.4,ph=f*1.7,px=x+w*3,py=y+h*.7;cx.font=fontStr(O.fwt,f);cx.globalAlpha=.9;cx.fillStyle=X.pb;cx.fillRect(px,py,pw,ph);cx.strokeStyle=X.ps;cx.lineWidth=1;cx.strokeRect(px,py,pw,ph);cx.fillStyle=X.pt;cx.textAlign='center';cx.fillText('Tab',px+pw/2,py+ph/2);cx.textAlign='left';cx.globalAlpha=1}
     }
     cx.restore();
-    const ta=clamp((t-S.zo-1)/.6,0,1);
-    if(ta>0){
+    const ta=clamp((t-st.zo-1)/.6,0,1);
+    if(O.ote&&ta>0){
       cx.save();cx.globalAlpha=ta;const y0=H*.64,h=H*.29;
-      cx.fillStyle='#0d1018';cx.fillRect(W*.04,y0,W*.92,h);
+      cx.fillStyle=X.tm;cx.fillRect(W*.04,y0,W*.92,h);
       cx.fillStyle='rgba(255,255,255,.12)';cx.fillRect(W*.04,y0,W*.92,Math.max(1,k));
-      const cmd='~/'+S.slug+' → bun run '+S.name;let f=14*k;
-      cx.font=`600 ${f}px ${FONT}`;const mw=cx.measureText(cmd).width;if(mw>W*.84){f*=W*.84/mw;cx.font=`600 ${f}px ${FONT}`}
+      let f=14*k;cx.font=fontStr(600,f);const mw=cx.measureText(st.cmd).width;if(mw>W*.84){f*=W*.84/mw;cx.font=fontStr(600,f)}
       cx.textBaseline='top';
-      cx.fillStyle='#8e96ab';cx.fillText('MASALAH    KELUARAN    TERMINAL',W*.07,y0+f);
-      cx.fillStyle='#d7dce8';cx.fillText(cmd,W*.07,y0+f*3.2);
+      cx.fillStyle=X.tmu;cx.fillText('MASALAH    KELUARAN    TERMINAL',W*.07,y0+f);
+      cx.fillStyle=X.tmt;cx.fillText(st.cmd,W*.07,y0+f*3.2);
       cx.fillStyle='#7ee787';cx.fillText('✓ selesai — 0 galat',W*.07,y0+f*4.8);
       cx.restore();
     }
   }
-  const g=cx.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.75);
-  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.6)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
-}
-function loop(){
-  const t=au.currentTime||0;
-  if(S.D.length)draw(t);
-  $('tm').textContent=fmt(t)+' / '+fmt(S.dur||0);
-  if(document.activeElement!==$('sk'))$('sk').value=t;
-  requestAnimationFrame(loop);
+  const R0=Math.max(W,H);
+  if(O.fxv>0){const g=cx.createRadialGradient(W/2,H/2,R0*.25,W/2,H/2,R0*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${Math.min(1,.6*O.fxv/100)})`);cx.fillStyle=g;cx.fillRect(0,0,W,H)}
+  if(O.fxs>0){cx.fillStyle=`rgba(0,0,0,${.3*O.fxs/100})`;const step=Math.max(3,Math.round(4*k));for(let y=0;y<H;y+=step)cx.fillRect(0,y,W,Math.max(1,step/2))}
+  if(O.wm.trim()){cx.save();cx.globalAlpha=.55;cx.fillStyle='#fff';cx.font=fontStr(600,19*k);cx.textAlign='center';cx.textBaseline='middle';cx.fillText(O.wm.trim(),W/2,H*.962);cx.restore()}
 }
 
-function renderTable(){
-  $('tb').innerHTML=S.L.map((l,i)=>`<div class="r" data-i="${i}"><input type="number" step="0.1" min="0" value="${S.T[i]==null?'':S.T[i].toFixed(2)}" data-i="${i}" aria-label="Detik baris ${i+1}"><button data-a="p" title="Putar dari baris ini">▶</button><button data-a="n" title="Pakai posisi lagu sekarang">⏱</button><button data-a="m">−</button><button data-a="a">+</button><span>${esc(l.trim())}</span></div>`).join('');
-}
-function upd(){
-  $('nl').textContent=sync&&K<S.L.length?'▸ '+S.L[K].trim():(K>=S.L.length&&S.L.length?'Semua baris sudah diberi waktu.':'');
-  $('tap').disabled=!sync;
-}
-function tap(){
-  if(!sync)return;
-  S.T[K]=Math.max(0,au.currentTime-.12*au.playbackRate);K++;renderTable();$('tb').scrollTop=Math.max(0,(K-2)*30);
-  if(K>=S.L.length){sync=false;au.pause();au.playbackRate=1;build();msg('Sinkronisasi selesai. Putar pratinjau untuk mengecek.','o')}
-  upd();
-}
+/* ================= ukuran kanvas ================= */
+function setCanvas(w,h){W=w;H=h;cv.width=w;cv.height=h;bg.width=Math.ceil(w/4);bg.height=Math.ceil(h/4);cv.parentNode.style.setProperty('--ar',w/h);dirty=true}
+const expDims=()=>(SIZES[O.ra]||SIZES['9:16'])[O.qs]||SIZES['9:16'].m;
+function pvDims(){const[w,h]=expDims(),s=Math.min(1,1024/Math.max(w,h));return[Math.round(w*s/2)*2,Math.round(h*s/2)*2]}
+function applySize(){setCanvas(...pvDims());const[w,h]=expDims();$('vsz').textContent='Ukuran video: '+w+'×'+h+' piksel';}
 
-$('af').onchange=e=>{
-  const f=e.target.files[0];if(!f)return;
+/* ================= audio: muat, dekode, gelombang ================= */
+function decodeFile(f){
+  return f.arrayBuffer().then(ab=>{
+    const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,ctx=new OC(2,1,48000);
+    return new Promise((res,rej)=>{const p=ctx.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej)});
+  });
+}
+function mkPeaks(buf){
+  const B=Math.ceil(buf.duration*100),pk=new Float32Array(B),per=buf.sampleRate/100;
+  for(let c=0;c<buf.numberOfChannels;c++){const d=buf.getChannelData(c);for(let b=0;b<B;b++){let m=pk[b];const s=Math.floor(b*per),e=Math.min(d.length,Math.floor((b+1)*per));for(let i=s;i<e;i++){const v=d[i]<0?-d[i]:d[i];if(v>m)m=v}pk[b]=m}}
+  let mx=0;for(let i=0;i<B;i++)if(pk[i]>mx)mx=pk[i];S.pk=mx>0?1/mx:1;return pk;
+}
+let loadId=0;
+async function loadAudio(f){
+  if(!f)return;const id=++loadId;
   if(S.url)URL.revokeObjectURL(S.url);
-  S.url=URL.createObjectURL(f);S.dur=0;au.src=S.url;msg('Memuat audio…');
-};
-au.onloadedmetadata=()=>{
-  S.dur=isFinite(au.duration)?au.duration:0;$('sk').max=S.dur||1;
-  S.dur?msg('Audio siap ('+fmt(S.dur)+').','o'):msg('Durasi audio tidak terbaca. Coba ubah ke MP3 atau M4A.','e');
-};
-au.onerror=()=>msg('Audio tidak bisa dibaca browser. Ubah ke MP3, M4A, atau WAV.','e');
-['play','pause','ended'].forEach(ev=>au.addEventListener(ev,()=>{$('pl').textContent=au.paused?'▶ Putar':'❚❚ Jeda'}));
-$('sz').onchange=()=>{if(!busy)setSize()};
-$('md').onchange=build;$('ti').onchange=build;
+  S.url=URL.createObjectURL(f);S.fileName=f.name;S.dur=0;S.buf=null;S.peaks=null;
+  au.src=S.url;au.load();$('dzt').textContent=f.name;$('dzs').textContent='Mendekode audio…';
+  const meta=new Promise(r=>{au.onloadedmetadata=()=>r(true);au.onerror=()=>r(false)});
+  msg('Mendekode audio…');
+  let note='';
+  try{
+    const b=await decodeFile(f);if(id!==loadId)return;
+    S.buf=b;S.dur=b.duration;S.peaks=mkPeaks(b);
+    note=(b.numberOfChannels===1?'mono':'stereo')+' · '+b.sampleRate/1000+' kHz';
+  }catch(e){
+    if(id!==loadId)return;
+    const ok=await meta;
+    if(ok&&isFinite(au.duration)&&au.duration>0){S.dur=au.duration;note='mode kompatibilitas (audio tidak bisa didekode)'}
+    else{$('dzs').textContent='Gagal dibaca';return msg('Audio tidak bisa dibaca browser. Ubah ke MP3, M4A, atau WAV.','e')}
+  }
+  const p=S.pend;
+  if(p&&p.file===S.fileName&&p.t1>0&&p.t0<p.t1&&p.t1<=S.dur+.5){S.t0=Math.max(0,p.t0);S.t1=Math.min(p.t1,S.dur)}else{S.t0=0;S.t1=S.dur}
+  S.pend=null;
+  $('sk').max=S.dur;$('dzs').textContent=fmt(S.dur)+' · '+note;
+  syncTrimUI();rebuild();showApplied();showEngine();save();
+  msg('Audio siap ('+fmt(S.dur)+').'+(S.L.length?' Lirik dari sesi sebelumnya masih tersimpan.':''),'o');
+}
+au.onerror=()=>{if(S.url)msg('Audio tidak bisa diputar browser. Ubah ke MP3, M4A, atau WAV.','e')};
+['play','pause','ended'].forEach(ev=>au.addEventListener(ev,()=>{$('pl').textContent=au.paused?'▶':'❚❚';$('pl').setAttribute('aria-label',au.paused?'Putar':'Jeda')}));
+au.addEventListener('seeked',()=>{dirty=true});
 
+/* ================= linimasa (gelombang + penanda) ================= */
+let tlS=60,drag=null;
+function drawTL(){
+  const c=$('tlc'),box=$('tlb');
+  if(!S.dur||!S.L.length||$('p2').hidden){box.hidden=!(S.dur&&S.L.length);if(box.hidden)return}
+  box.hidden=false;
+  const w=Math.min(16384,Math.max(320,Math.ceil(S.dur*O.zm))),h=110;tlS=w/S.dur;
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h;$('tlc').style.width=w+'px'}
+  const g=c.getContext('2d');
+  g.clearRect(0,0,w,h);g.fillStyle='#0a0d14';g.fillRect(0,0,w,h);
+  const steps=[1,2,5,10,15,30,60,120,300],step=steps.find(s=>s*tlS>=64)||300;
+  g.font='10px ui-monospace,Consolas,monospace';g.textBaseline='top';
+  for(let s=0;s<=S.dur;s+=step){const x=Math.round(s*tlS)+.5;g.fillStyle='#2a3248';g.fillRect(x,0,1,h);g.fillStyle='#6a7490';g.fillText(fmt(s),x+3,2)}
+  if(S.peaks){const mid=76,amp=30,pk=S.peaks,sc=S.pk;g.fillStyle='#4f78c4';
+    for(let x=0;x<w;x++){const idx=Math.min(pk.length-1,Math.floor(x/tlS*100)),v=Math.min(1,pk[idx]*sc),hh=Math.max(1,v*amp*2);g.fillRect(x,mid-hh/2,1,hh)}}
+  g.fillStyle='rgba(0,0,0,.62)';g.fillRect(0,0,Math.max(0,S.t0*tlS),h);const xe=S.t1*tlS;g.fillRect(xe,0,w-xe,h);
+  g.fillStyle='#7ee787';g.fillRect(Math.round(S.t0*tlS),0,2,h);g.fillRect(Math.round(xe)-2,0,2,h);
+  const TT=fixT(S.T,S.L.length,S.dur,S.t0,S.t1);
+  g.font='600 11px system-ui,sans-serif';g.textBaseline='middle';
+  for(let i=0;i<S.L.length;i++){
+    const known=S.T[i]!=null,x=Math.round(TT[i]*tlS),nx=i+1<S.L.length?TT[i+1]*tlS:x+160,av=nx-x-6;
+    g.globalAlpha=known?1:.45;g.fillStyle='#ffb454';g.fillRect(x,16,2,h-16);
+    const lab=String(i+1),tw=g.measureText(lab).width+8;g.fillRect(x,16,tw,16);g.fillStyle='#1a1200';g.fillText(lab,x+4,24.5);
+    if(av>tw+30){g.fillStyle='#ffd9a0';g.save();g.beginPath();g.rect(x+tw+3,16,av-tw-3,16);g.clip();g.fillText(S.L[i].trim(),x+tw+5,24.5);g.restore()}
+    g.globalAlpha=1;
+  }
+  tlDirty=false;
+}
+function tlX(e){const r=$('tlc').getBoundingClientRect();return e.clientX-r.left}
+function nearMarker(x,y){
+  if(y>40)return-1;const TT=fixT(S.T,S.L.length,S.dur,S.t0,S.t1);let b=-1,bd=9;
+  for(let i=0;i<TT.length;i++){const d=Math.abs(TT[i]*tlS-x);if(d<bd){bd=d;b=i}}return b;
+}
+$('tlc').addEventListener('pointerdown',e=>{
+  if(sync||!S.dur)return;const x=tlX(e),y=e.clientY-$('tlc').getBoundingClientRect().top,m=nearMarker(x,y);
+  $('tlc').setPointerCapture(e.pointerId);
+  if(m>=0){snap();drag={m,moved:false}}else{drag={seek:true};au.currentTime=clamp(x/tlS,0,S.dur)}
+});
+$('tlc').addEventListener('pointermove',e=>{
+  const x=tlX(e);
+  if(!drag){const y=e.clientY-$('tlc').getBoundingClientRect().top;$('tlc').style.cursor=nearMarker(x,y)>=0?'ew-resize':'crosshair';return}
+  if(drag.seek)au.currentTime=clamp(x/tlS,0,S.dur);
+  else{
+    const TT=fixT(S.T,S.L.length,S.dur,S.t0,S.t1),i=drag.m,lo=i?TT[i-1]+.05:0,hi=i+1<TT.length?TT[i+1]-.05:S.dur;
+    S.T[i]=clamp(x/tlS,lo,hi);drag.moved=true;updRow(i);tlDirty=true;
+  }
+});
+const endDrag=()=>{if(drag&&drag.m!=null&&drag.moved){rebuild();save()}drag=null};
+$('tlc').addEventListener('pointerup',endDrag);$('tlc').addEventListener('pointercancel',endDrag);
+
+/* ================= riwayat (urungkan) & simpan otomatis ================= */
+function snap(){const s=JSON.stringify({L:S.L,T:S.T});if(hist[hist.length-1]!==s){hist.push(s);if(hist.length>80)hist.shift()}}
+function undo(){
+  const cur=JSON.stringify({L:S.L,T:S.T});let s;
+  while(hist.length){s=hist.pop();if(s!==cur)break;s=null}
+  if(!s)return msg('Tidak ada yang bisa diurungkan.');
+  const o=JSON.parse(s);S.L=o.L;S.T=o.T;syncTA();renderTable();rebuild();save();msg('Perubahan diurungkan.','o');
+}
+const KEY='lirik-jadikode:v2';
+const proj=()=>({app:'lirik-jadikode',v:2,O,ti:$('ti').value,ly:$('ly').value,L:S.L,T:S.T,t0:S.t0,t1:S.t1,file:S.fileName});
+const save=debounce(()=>{try{localStorage.setItem(KEY,JSON.stringify(proj()))}catch(e){}},400);
+function restore(p){
+  if(p.O){O={...DEF,...p.O};O.col={...THEMES.amber,...(p.O.col||{})}}
+  if(typeof p.ti==='string')$('ti').value=p.ti;
+  $('ly').value=typeof p.ly==='string'?p.ly:'';
+  S.L=Array.isArray(p.L)?p.L.map(String):[];
+  S.T=(Array.isArray(p.T)?p.T:[]).slice(0,S.L.length).map(x=>x==null||isNaN(+x)?null:+x);while(S.T.length<S.L.length)S.T.push(null);
+  S.t0=+p.t0||0;S.t1=+p.t1||0;S.pend={file:p.file||'',t0:S.t0,t1:S.t1};
+  if(S.dur){if(S.t1>0&&S.t0<S.t1&&S.t1<=S.dur+.5)S.t1=Math.min(S.t1,S.dur);else{S.t0=0;S.t1=S.dur}}
+  hist=[];applyUI();buildThemeUI();syncTrimUI();renderTable();showApplied();applySize();rebuild();showEngine();
+}
+
+/* ================= UI: opsi, tema, tab ================= */
+function applyUI(){
+  document.querySelectorAll('[data-o]').forEach(el=>{const v=O[el.dataset.o];if(el.type==='checkbox')el.checked=!!v;else el.value=v});
+  document.querySelectorAll('output[data-for]').forEach(o=>{const k=o.dataset.for;o.textContent=OUT[k]?OUT[k](O[k]):O[k]});
+}
+function buildThemeUI(){
+  $('ths').innerHTML=Object.entries(THEMES).map(([k,t])=>`<button type="button" class="th" data-th="${k}" aria-pressed="${O.theme===k}" style="background:${t.bg}"><span style="color:${t.kw}">const</span> <span style="color:${t.fn}">lagu</span><span style="color:${t.pr}">.api</span><span style="color:${t.tx}">()</span><small>${t.n}</small></button>`).join('');
+  $('cps').innerHTML=COLS.map(([k,n])=>`<label class="cp"><input type="color" data-c="${k}" value="${O.col[k]}" aria-label="${n}"><span>${n}</span></label>`).join('');
+}
+function showTab(id){
+  document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===id));
+  document.querySelectorAll('[role=tabpanel]').forEach(p=>p.hidden=p.id!==id);
+  if(id==='p2')tlDirty=true;
+  if(id==='p4')showEngine();
+}
+document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$('ths').addEventListener('click',e=>{
+  const b=e.target.closest('[data-th]');if(!b)return;const k=b.dataset.th;
+  O.theme=k;O.col={...THEMES[k]};buildThemeUI();rebuild();save();
+});
+$('cps').addEventListener('input',e=>{
+  const k=e.target.dataset.c;if(!k)return;O.col[k]=e.target.value;O.theme='custom';
+  document.querySelectorAll('.th').forEach(b=>b.setAttribute('aria-pressed','false'));rebuild();save();
+});
+document.addEventListener('input',e=>{
+  const el=e.target,k=el.dataset&&el.dataset.o;if(!k)return;
+  O[k]=el.type==='checkbox'?el.checked:typeof DEF[k]==='number'?parseFloat(el.value):el.value;
+  const out=document.querySelector(`output[data-for="${k}"]`);if(out)out.textContent=OUT[k]?OUT[k](O[k]):O[k];
+  if(k==='ra'||k==='qs')applySize();
+  if(k==='fam'||k==='fwt')loadFont();
+  if(k==='zm'||k==='lang'||k==='fps'||k==='fmt'||k==='ra'||k==='qs'){tlDirty=true;showEngine()}
+  syncTrimUI();rebuild();save();
+});
+$('rl').onclick=()=>{const keep={ra:O.ra,qs:O.qs,fps:O.fps,fmt:O.fmt,qb:O.qb,fad:O.fad,lang:O.lang,sp:O.sp,rt:O.rt,zm:O.zm};O={...DEF,...keep,col:{...THEMES.amber}};applyUI();buildThemeUI();loadFont();rebuild();save();msg('Tampilan dikembalikan ke bawaan.','o')};
+async function loadFont(){
+  try{const fam=FAMS[O.fam]||FAMS.jb;await Promise.all([document.fonts.load(`${O.fwt} 20px ${fam}`),document.fonts.load(`${O.fwt} 20px "JetBrains Mono"`)]);}catch(e){}
+  CW.clear();dirty=true;
+}
+function syncTrimUI(){
+  $('t0n').value=(+S.t0||0).toFixed(1);$('t1n').value=(+(S.t1||S.dur||0)).toFixed(1);
+  const len=(S.t1||S.dur)-S.t0;$('tlen').textContent=S.dur?`Durasi video: ${fmt(len,1)} (${Math.ceil(len*O.fps)} frame)`:'Pilih audio dulu untuk mengatur potongan.';
+}
+function setTrim(a,b){
+  if(!S.dur)return;
+  a=clamp(isNaN(a)?S.t0:a,0,S.dur-1);b=clamp(isNaN(b)?S.t1:b,a+1,S.dur);S.t0=a;S.t1=b;
+  syncTrimUI();rebuild();save();
+}
+$('t0n').onchange=()=>setTrim(parseFloat($('t0n').value),S.t1);
+$('t1n').onchange=()=>setTrim(S.t0,parseFloat($('t1n').value));
+$('t0b').onclick=()=>setTrim(au.currentTime,S.t1);
+$('t1b').onclick=()=>setTrim(S.t0,au.currentTime);
+$('t01').onclick=()=>setTrim(0,S.dur);
+
+/* ================= langkah 1: lirik ================= */
+function parseLy(text){
+  let L=[],T=[],off=0;
+  for(let raw of text.split(/\r?\n/)){
+    raw=raw.replace(/\s+$/,'').replace(/\t/g,'  ');if(!raw.trim())continue;
+    const meta=raw.trim().match(/^\[([a-z]+):([^\]]*)\]$/i);
+    if(meta){if(meta[1].toLowerCase()==='offset')off=(parseFloat(meta[2])||0)/1000;continue}
+    let rest=raw.trim(),ts=[],m;
+    while((m=rest.match(/^\[(\d+):(\d+(?:[.,]\d+)?)\]\s*/))){ts.push(+m[1]*60+parseFloat(m[2].replace(',','.')));rest=rest.slice(m[0].length)}
+    if(ts.length){rest=rest.replace(/<\d+:\d+(?:[.,]\d+)?>\s*/g,'').trim();if(rest)ts.forEach(x=>{L.push(rest);T.push(Math.max(0,x-off))})}
+    else{L.push(raw);T.push(null)}
+  }
+  if(L.length&&T.every(x=>x!=null)){const idx=L.map((_,i)=>i).sort((a,b)=>T[a]-T[b]||a-b);L=idx.map(i=>L[i]);T=idx.map(i=>T[i])}
+  return{L,T};
+}
+function showApplied(){const has=S.L.length>0;$('e2').hidden=has;$('c2').hidden=!has;if(has)tlDirty=true}
 $('go').onclick=()=>{
   if(!S.dur)return msg('Pilih file audio dulu dan tunggu sampai terbaca.','e');
-  const raw=$('ly').value.split(/\r?\n/).map(s=>s.replace(/\s+$/,'')).filter(s=>s.trim()&&!/^\s*\[[a-z]+:[^\]]*\]\s*$/i.test(s));
-  const L=[],T=[];
-  for(const r of raw){
-    const m=r.trim().match(/^\[(\d+):(\d+(?:[.,]\d+)?)\]\s*(.*)$/);
-    if(m){if(m[3].trim()){T.push(+m[1]*60+parseFloat(m[2].replace(',','.')));L.push(m[3])}}
-    else{T.push(null);L.push(r)}
-  }
+  const{L,T}=parseLy($('ly').value);
   if(!L.length)return msg('Isi liriknya dulu.','e');
-  S.L=L;S.T=T;sync=false;K=0;
-  $('s2').hidden=false;renderTable();setSize();build();upd();au.currentTime=0;
-  msg(T.every(x=>x!=null)?'Waktu dari LRC dipakai. Putar pratinjau atau langsung unduh.':'Lanjut: pakai tap-sync atau bagi rata.','o');
-  $('s2').scrollIntoView({behavior:'smooth',block:'start'});
+  snap();const oL=S.L,oT=S.T;
+  S.T=T.map((x,i)=>x!=null?x:(oL[i]===L[i]?oT[i]:null));S.L=L;
+  sync=false;K=0;showApplied();renderTable();upd();rebuild();save();au.currentTime=S.t0;
+  msg(S.T.every(x=>x!=null)?'Waktu dipakai dari LRC / sesi sebelumnya. Putar pratinjau atau langsung unduh.':'Lanjut: pakai tap-sync atau bagi rata.','o');
+  showTab('p2');
 };
-$('sb').onclick=()=>{
-  if(!S.L.length)return;
-  sync=true;K=0;S.T=S.L.map(()=>null);renderTable();au.currentTime=0;au.playbackRate=+$('sp').value;upd();
-  document.activeElement.blur();play().catch(e=>msg('Gagal memutar: '+e.message,'e'));
+$('rs').onclick=()=>{if(confirm('Hapus lirik, waktu, dan semua pengaturan tersimpan?')){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
+const dz=$('dz');
+$('af').onchange=e=>{loadAudio(e.target.files[0])};
+['dragenter','dragover'].forEach(ev=>window.addEventListener(ev,e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){e.preventDefault();dz.classList.add('on')}}));
+['dragleave','drop'].forEach(ev=>window.addEventListener(ev,e=>{if(ev==='dragleave'&&e.relatedTarget)return;dz.classList.remove('on')}));
+window.addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(!f)return;e.preventDefault();showTab('p1');loadAudio(f)});
+$('ti').addEventListener('input',debounce(()=>{rebuild();save()},150));
+$('ly').addEventListener('input',()=>save());
+$('sv').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(proj(),null,1)],{type:'application/json'}));a.href=u;a.download=((ST&&ST.slug)||'proyek')+'.lirik.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);msg('Proyek disimpan. Audio tidak ikut tersimpan, pilih ulang saat membuka.','o')};
+$('ld').onclick=()=>$('pf').click();
+$('pf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const p=JSON.parse(await f.text());if(p.app!=='lirik-jadikode')throw 0;restore(p);save();msg('Proyek dibuka.'+(S.dur?'':' Pilih ulang audio “'+(p.file||'')+'”.'),'o')}catch(x){msg('File proyek tidak valid.','e')}};
+
+/* ================= langkah 2: tabel & tap-sync ================= */
+function renderTable(){
+  $('tb').innerHTML=S.L.map((l,i)=>`<div class="r" data-i="${i}"><b class="n">${i+1}</b><input class="tm" type="number" step="0.01" min="0" inputmode="decimal" value="${S.T[i]==null?'':(+S.T[i]).toFixed(2)}" aria-label="Detik baris ${i+1}"><span class="rb"><button type="button" data-a="p" title="Putar dari baris ini">▶</button><button type="button" data-a="n" title="Pakai posisi lagu sekarang">⏱</button><button type="button" data-a="m" title="Mundur 0,1 detik">−</button><button type="button" data-a="a" title="Maju 0,1 detik">+</button><button type="button" data-a="s" title="Tap-sync mulai dari baris ini">⏺</button></span><input class="tx" value="${esc(l)}" aria-label="Teks baris ${i+1}"><button type="button" class="x" data-a="x" title="Hapus baris">✕</button></div>`).join('');
+  curRow=-2;tlDirty=true;
+}
+const rowEl=i=>$('tb').children[i];
+function updRow(i){const r=rowEl(i);if(r)r.querySelector('.tm').value=S.T[i]==null?'':(+S.T[i]).toFixed(2)}
+const syncTA=()=>{$('ly').value=S.L.join('\n')};
+const tAt=i=>fixT(S.T,S.L.length,S.dur,S.t0,S.t1)[i];
+function upd(){
+  const L=S.L;
+  $('nl').innerHTML=sync&&K<L.length?`<b>▸ ${esc(L[K].trim())}</b>${K+1<L.length?`<small>berikutnya: ${esc(L[K+1].trim())}</small>`:''}`:(!sync&&K>0&&K>=L.length?'Semua baris sudah diberi waktu.':'');
+  $('tap').disabled=!sync;$('sx').disabled=!sync;$('un').disabled=!sync||!K;$('sb').disabled=sync;
+}
+function startSync(from){
+  if(!S.L.length||!S.dur||busy)return;
+  snap();
+  if(from==null){S.T=S.L.map(()=>null);from=0}else for(let j=from;j<S.T.length;j++)S.T[j]=null;
+  sync=true;K=from;renderTable();
+  const ref=from>0?S.T[from-1]:0;au.currentTime=Math.max(0,(ref==null?0:ref)-(from?1.5:0));
+  au.playbackRate=O.sp;upd();if(document.activeElement)document.activeElement.blur();
+  au.play().catch(e=>msg('Gagal memutar: '+e.message,'e'));
   msg('Tap-sync berjalan. Ketuk tepat saat baris dimulai.');
-};
-$('un').onclick=()=>{if(!sync||!K)return;K--;S.T[K]=null;renderTable();upd()};
+}
+function stopSync(done){
+  sync=false;au.pause();au.playbackRate=1;upd();rebuild();save();
+  msg(done?'Sinkronisasi selesai. Putar pratinjau untuk mengecek, rapikan di linimasa bila perlu.':'Tap-sync dihentikan. Baris yang belum diketuk diisi otomatis.',done?'o':'');
+}
+function tap(){
+  if(!sync||K>=S.L.length)return;
+  S.T[K]=Math.max(0,au.currentTime-O.rt/1000*au.playbackRate);updRow(K);K++;tlDirty=true;
+  const r=rowEl(K);if(r)$('tb').scrollTop=Math.max(0,r.offsetTop-$('tb').clientHeight/2);
+  if(K>=S.L.length)stopSync(true);else upd();
+}
+$('sb').onclick=()=>startSync();
+$('sx').onclick=()=>{if(sync)stopSync(false)};
+$('un').onclick=()=>{if(!sync||!K)return;K--;S.T[K]=null;updRow(K);if(K>0&&S.T[K-1]!=null)au.currentTime=Math.max(0,S.T[K-1]);tlDirty=true;upd()};
 $('eq').onclick=()=>{
-  if(!S.L.length)return;sync=false;
-  const n=S.L.length,a=Math.min(1.5,S.dur*.1),b=Math.max(a+.5,S.dur-4.5);
-  S.T=S.L.map((_,i)=>a+i*(b-a)/n);renderTable();build();upd();msg('Waktu dibagi rata. Perbaiki di tabel bila perlu.','o');
+  if(!S.L.length||!S.dur)return;snap();sync=false;
+  const n=S.L.length,len=S.t1-S.t0,a=S.t0+Math.min(1.5,len*.1),b=Math.max(a+.5,S.t1-4.5);
+  S.T=S.L.map((_,i)=>a+i*(b-a)/n);renderTable();upd();rebuild();save();msg('Waktu dibagi rata di antara bagian yang dipotong. Perbaiki di linimasa bila perlu.','o');
 };
 $('tap').addEventListener('pointerdown',e=>{e.preventDefault();tap()});
-document.addEventListener('keydown',e=>{
-  if(sync&&e.code==='Space'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();tap()}
-});
-$('tb').addEventListener('change',e=>{
-  const i=e.target.dataset.i;if(i==null)return;
-  const v=parseFloat(e.target.value);S.T[+i]=isNaN(v)?null:v;build();
-});
-const shiftAll=d=>{S.T=S.T.map(x=>x==null?x:Math.max(0,x+d));renderTable();build()};
+$('uz').onclick=undo;
+const shiftAll=d=>{if(!S.L.length)return;snap();S.T=S.T.map(x=>x==null?x:Math.max(0,x+d));renderTable();rebuild();save()};
 $('ofm').onclick=()=>shiftAll(-.1);$('ofp').onclick=()=>shiftAll(.1);
+$('tb').addEventListener('focusin',e=>{if(e.target.classList.contains('tx'))snap()});
+$('tb').addEventListener('change',e=>{
+  const r=e.target.closest('.r');if(!r||!e.target.classList.contains('tm'))return;
+  const i=+r.dataset.i,v=parseFloat(e.target.value);snap();S.T[i]=isNaN(v)?null:Math.max(0,v);rebuild();save();
+});
+$('tb').addEventListener('input',e=>{
+  const r=e.target.closest('.r');if(!r||!e.target.classList.contains('tx'))return;
+  S.L[+r.dataset.i]=e.target.value;syncTA();deb2();
+});
+const deb2=debounce(()=>{rebuild();save()},200);
 $('tb').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||sync)return;
-  const i=+b.parentNode.dataset.i,a=b.dataset.a,v=S.T[i];
-  if(a==='p'){au.playbackRate=1;build();au.currentTime=Math.max(0,fixT()[i]-1.5);play();return}
-  if(a==='n')S.T[i]=au.currentTime;else if(v!=null)S.T[i]=Math.max(0,v+(a==='a'?.1:-.1));
-  renderTable();build();
+  const r=b.closest('.r'),i=+r.dataset.i,a=b.dataset.a,v=S.T[i];
+  if(a==='p'){au.playbackRate=1;rebuild();au.currentTime=Math.max(0,tAt(i)-1.5);au.play().catch(()=>{});return}
+  if(a==='s')return startSync(i);
+  snap();
+  if(a==='x'){S.L.splice(i,1);S.T.splice(i,1);if(!S.L.length){showApplied()}syncTA();renderTable();rebuild();save();return}
+  if(a==='n')S.T[i]=au.currentTime;else if(a==='a')S.T[i]=Math.max(0,(v==null?tAt(i):v)+.1);else if(a==='m')S.T[i]=Math.max(0,(v==null?tAt(i):v)-.1);
+  updRow(i);tlDirty=true;rebuild();save();
 });
-$('pl').onclick=()=>{
-  if(!S.dur)return msg('Pilih audio dulu.','e');
-  if(au.paused){au.playbackRate=1;build();play().catch(e=>msg('Gagal memutar: '+e.message,'e'))}else au.pause();
-};
-$('sk').oninput=e=>{au.currentTime=+e.target.value};
 
+/* ================= transport ================= */
+async function togglePlay(){
+  if(!S.dur)return msg('Pilih audio dulu.','e');
+  if(au.paused){
+    if(!sync){au.playbackRate=1;if(au.currentTime<S.t0-.05||au.currentTime>=S.t1-.05)au.currentTime=S.t0}
+    try{await au.play()}catch(e){msg('Gagal memutar: '+e.message,'e')}
+  }else au.pause();
+}
+$('pl').onclick=togglePlay;
+$('sk').oninput=e=>{au.currentTime=+e.target.value;dirty=true};
+$('png').onclick=async()=>{
+  if(busy)return;
+  const t=S.L.length?(au.currentTime||0):5,[w,h]=expDims(),sv=[W,H];
+  setCanvas(w,h);await loadFont();draw(t);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  setCanvas(...sv);
+  if(!blob)return msg('Gagal membuat gambar.','e');
+  const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=((ST&&ST.slug)||'lagu')+'-'+Math.round(t)+'s.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+  msg('Frame disimpan sebagai PNG ('+w+'×'+h+').','o');
+};
+document.addEventListener('keydown',e=>{
+  const tg=e.target,inField=tg.matches&&tg.matches('input:not([type=range]):not([type=checkbox]):not([type=color]),textarea,select');
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!inField){e.preventDefault();undo();return}
+  if(inField||busy)return;
+  if(e.code==='Space'||(e.key==='Enter'&&tg.id==='tap')){
+    if(sync){e.preventDefault();if(!e.repeat)tap()}
+    else if(e.code==='Space'&&tg.tagName!=='BUTTON'&&tg.type!=='range'){e.preventDefault();togglePlay()}
+  }else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&tg.type!=='range'&&S.dur){e.preventDefault();au.currentTime=clamp(au.currentTime+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?.5:2),0,S.dur)}
+});
+
+/* ================= loop pratinjau ================= */
+let tmTxt='';
+function lineAt(t){const TT=ST.TT;let i=-1;for(let q=0;q<TT.length;q++){if(TT[q]<=t)i=q;else break}return clamp(i-ST.off,-1,S.L.length-1)}
+function loop(){
+  requestAnimationFrame(loop);
+  if(busy&&!RT)return;
+  const demo=!S.L.length;let t;
+  if(demo)t=(performance.now()/1000)%DEMO.dur;
+  else{t=au.currentTime||0;if(!au.paused&&!sync&&!RT&&S.t1&&t>=S.t1-.02){au.pause();au.currentTime=S.t0;t=S.t0}}
+  const playing=!au.paused&&!demo;
+  if(demo||playing||dirty||t!==lastT||RT){draw(t);lastT=t;dirty=false}
+  if(demo){if(tmTxt!=='demo'){$('tm').textContent='contoh';tmTxt='demo'}return}
+  const s=fmt(t,1)+' / '+fmt(S.dur||0);if(s!==tmTxt){tmTxt=s;$('tm').textContent=s}
+  if(document.activeElement!==$('sk'))$('sk').value=t;
+  if(!$('p2').hidden&&S.dur){
+    if(tlDirty)drawTL();
+    const x=t*tlS;$('ph').style.transform=`translateX(${x}px)`;
+    if(playing&&!drag){const b=$('tlb'),vw=b.clientWidth;if(x<b.scrollLeft+16||x>b.scrollLeft+vw-60)b.scrollLeft=Math.max(0,x-vw*.3)}
+    if(ST&&ST.n){
+      const li=lineAt(t);
+      if(li!==curRow){const o=$('tb').querySelector('.r.on');if(o)o.classList.remove('on');const r=rowEl(li);if(r){r.classList.add('on');if($('fl').checked&&playing){const tb=$('tb');tb.scrollTop=Math.max(0,r.offsetTop-tb.clientHeight/2+r.offsetHeight/2)}}curRow=li}
+    }
+  }
+}
+
+/* ================= ekspor: WebCodecs + muxer ================= */
+async function pickPlan(w,h,fps,bps,SR,ch){
+  if(!(window.VideoEncoder&&window.AudioEncoder&&window.VideoFrame&&window.AudioData))return null;
+  const vs=async c=>{try{return(await VideoEncoder.isConfigSupported(c)).supported}catch(e){return false}};
+  const as=async c=>{try{return(await AudioEncoder.isConfigSupported(c)).supported}catch(e){return false}};
+  const vb={width:w,height:h,bitrate:bps,framerate:fps,bitrateMode:'variable',latencyMode:'quality'};
+  const aac={codec:'mp4a.40.2',sampleRate:SR,numberOfChannels:ch,bitrate:128e3},opus={codec:'opus',sampleRate:SR,numberOfChannels:ch,bitrate:128e3};
+  const f=O.fmt;let avc=null;
+  if(f!=='webm')for(const c of['avc1.64002a','avc1.4d002a','avc1.640028','avc1.42002a','avc1.42001f']){const cfg={...vb,codec:c,avc:{format:'avc'}};if(await vs(cfg)){avc=cfg;break}}
+  if(avc){
+    if(await as(aac))return{cont:'mp4',vm:'avc',am:'aac',vcfg:avc,acfg:aac,desc:'MP4 (H.264 + AAC)'};
+    if(f==='mp4'&&await as(opus))return{cont:'mp4',vm:'avc',am:'opus',vcfg:avc,acfg:opus,desc:'MP4 (H.264 + Opus)',warn:'Browser ini tidak punya encoder AAC, jadi suara memakai Opus. Sebagian aplikasi edit video lama mungkin tidak membacanya.'};
+  }
+  if(await as(opus))for(const[c,m]of[['vp09.00.40.08','V_VP9'],['vp09.00.10.08','V_VP9'],['vp8','V_VP8']]){
+    const cfg={...vb,codec:c};if(await vs(cfg))return{cont:'webm',vm:m,am:'A_OPUS',vcfg:cfg,acfg:opus,desc:'WebM ('+(m==='V_VP9'?'VP9':'VP8')+' + Opus)',warn:f==='mp4'||f==='auto'?'MP4 dengan AAC tidak tersedia di browser ini, jadi video dibuat sebagai WebM. Untuk MP4+AAC, pakai Chrome/Edge di Windows atau macOS, atau Safari terbaru.':''};
+  }
+  return null;
+}
+const bitrateFor=(w,h,fps)=>clamp(Math.round(w*h*fps*.14*O.qb),1.2e6,24e6);
+async function showEngine(){
+  const el=$('eng'),[w,h]=expDims(),fps=O.fps;
+  const pl=await pickPlan(w,h,fps,bitrateFor(w,h,fps),48000,2);
+  if(pl){el.className='eng';el.innerHTML=`<b>Mesin cepat aktif:</b> ${pl.desc}. Video dirender per frame lalu digabung dengan muxer, tanpa perlu menunggu lagu diputar real-time, dan durasinya tercatat benar.${pl.warn?'<br>'+esc(pl.warn):''}`}
+  else{el.className='eng w';el.innerHTML='<b>Mode kompatibilitas:</b> browser ini belum mendukung WebCodecs, jadi video direkam real-time selama lagu diputar. Biarkan tab tetap terbuka. Untuk hasil terbaik pakai Chrome, Edge, atau Safari terbaru.'}
+}
+function setPg(p,txt){$('pg').value=p;$('pgs').textContent=txt}
+async function encodeWC(){
+  const fps=O.fps,w=W,h=H,t0=S.t0,t1=S.t1,len=t1-t0,buf=S.buf,SR=buf.sampleRate,ch=Math.min(2,buf.numberOfChannels);
+  const pl=await pickPlan(w,h,fps,bitrateFor(w,h,fps),SR,ch);if(!pl)return null;
+  const M=pl.cont==='mp4'?Mp4Muxer:WebMMuxer,target=new M.ArrayBufferTarget();
+  const opt={target,video:{codec:pl.vm,width:w,height:h,frameRate:fps},audio:{codec:pl.am,numberOfChannels:ch,sampleRate:SR},firstTimestampBehavior:'offset'};
+  if(pl.cont==='mp4')opt.fastStart='in-memory';
+  const muxer=new M.Muxer(opt);
+  let err=null;
+  const venc=new VideoEncoder({output:(c,m)=>muxer.addVideoChunk(c,m),error:e=>{err=e}}),aenc=new AudioEncoder({output:(c,m)=>muxer.addAudioChunk(c,m),error:e=>{err=e}});
+  try{
+    venc.configure(pl.vcfg);aenc.configure(pl.acfg);
+    const chans=[...Array(ch)].map((_,c)=>buf.getChannelData(c)),aS=Math.round(t0*SR),aE=Math.min(buf.length,Math.round(t1*SR)),fi=Math.round(.02*SR),fo=Math.round(O.fad*SR);let aP=aS;
+    const feed=sec=>{
+      const end=Math.min(aE,aS+Math.floor(sec*SR));
+      while(aP<end){
+        const n=Math.min(8192,end-aP),data=new Float32Array(n*ch);
+        for(let c=0;c<ch;c++)data.set(chans[c].subarray(aP,aP+n),c*n);
+        if(aP-aS<fi+n||aE-aP<=fo+n)for(let c=0;c<ch;c++)for(let q=0;q<n;q++){const p=aP+q;let g=1;const a=p-aS;if(a<fi)g=a/fi;const b=aE-p;if(fo>0&&b<fo)g=Math.min(g,b/fo);data[c*n+q]*=g}
+        const ad=new AudioData({format:'f32-planar',sampleRate:SR,numberOfFrames:n,numberOfChannels:ch,timestamp:Math.round((aP-aS)/SR*1e6),data});
+        aenc.encode(ad);ad.close();aP+=n;
+      }
+    };
+    const N=Math.ceil(len*fps),dUs=Math.round(1e6/fps),T0=performance.now();
+    for(let i=0;i<N;i++){
+      if(abort)throw CANCEL;if(err)throw err;
+      draw(t0+i/fps);
+      const fr=new VideoFrame(cv,{timestamp:Math.round(i*1e6/fps),duration:dUs});
+      venc.encode(fr,{keyFrame:i%(fps*2)===0});fr.close();
+      feed(i/fps+.6);
+      while(venc.encodeQueueSize>8){await new Promise(r=>venc.addEventListener('dequeue',r,{once:true}));if(err)throw err}
+      if(i%3===0){
+        const p=i/N,el=(performance.now()-T0)/1000;
+        setPg(p,Math.floor(p*100)+'%'+(p>.03?' · sisa ±'+fmt(el/p*(1-p)):''));await yieldUI();
+      }
+    }
+    setPg(1,'Menyelesaikan…');
+    await venc.flush();feed(Infinity);await aenc.flush();
+    if(err)throw err;
+    muxer.finalize();
+    return{blob:new Blob([target.buffer],{type:pl.cont==='mp4'?'video/mp4':'video/webm'}),ext:pl.cont,desc:pl.desc,warn:pl.warn,exact:true};
+  }finally{try{venc.close()}catch(e){}try{aenc.close()}catch(e){}}
+}
+
+/* --- cadangan: rekam real-time (browser tanpa WebCodecs) --- */
+let AC=null,gain=null,dest=null,mixOK=false;
+function initAudio(){
+  if(AC)return;
+  try{AC=new(window.AudioContext||window.webkitAudioContext)();const src=AC.createMediaElementSource(au);gain=AC.createGain();dest=AC.createMediaStreamDestination();src.connect(gain);gain.connect(AC.destination);src.connect(dest);mixOK=true}catch(e){mixOK=false}
+}
+async function recordRT(){
+  if(!window.MediaRecorder||!cv.captureStream)throw new Error('Browser ini belum bisa merekam video. Pakai Chrome, Edge, atau Safari terbaru.');
+  initAudio();if(AC)await AC.resume();
+  const mt=['video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(x=>MediaRecorder.isTypeSupported(x))||'';
+  const vs=cv.captureStream(30);if(mixOK)dest.stream.getAudioTracks().forEach(x=>vs.addTrack(x));
+  let rec;try{rec=new MediaRecorder(vs,mt?{mimeType:mt,videoBitsPerSecond:W>800?8e6:4e6}:{})}catch(e){rec=new MediaRecorder(vs)}
+  const ch=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+  const fin=new Promise(r=>{rec.onstop=r});
+  au.playbackRate=1;au.pause();au.currentTime=S.t0;await sleep(250);
+  if(gain)gain.gain.value=0;RT=true;
+  try{
+    rec.start(1000);await au.play();setPg(0,'Merekam real-time…');
+    while(!au.ended&&au.currentTime<S.t1-.03){
+      if(abort)throw CANCEL;
+      const p=(au.currentTime-S.t0)/(S.t1-S.t0);setPg(p,Math.floor(p*100)+'% · biarkan tab ini terbuka'+(document.hidden?' (kembali ke tab ini!)':''));
+      await sleep(200);
+    }
+    await sleep(400);rec.stop();await fin;
+  }finally{RT=false;au.pause();if(gain)gain.gain.value=1;if(rec.state!=='inactive')try{rec.stop()}catch(e){}}
+  const type=rec.mimeType||mt||'video/webm',ext=/mp4/.test(type)?'mp4':'webm';
+  if(!ch.length)throw new Error('rekaman kosong');
+  return{blob:new Blob(ch,{type}),ext,desc:'Rekaman real-time ('+ext.toUpperCase()+')',warn:'Mode kompatibilitas: sebagian pemutar bisa menampilkan durasi 0:00 untuk file ini. Pakai Chrome/Edge/Safari terbaru untuk hasil dengan durasi akurat.',exact:false};
+}
+
+async function finish(r){
+  if(resUrl)URL.revokeObjectURL(resUrl);
+  resUrl=URL.createObjectURL(r.blob);const name=ST.slug+'.'+r.ext;
+  const mb=r.blob.size/1048576,len=S.t1-S.t0;
+  $('res').hidden=false;$('rv').src=resUrl;$('rd').href=resUrl;$('rd').download=name;
+  $('ri').innerHTML=`<dt>Berkas</dt><dd>${esc(name)}</dd><dt>Format</dt><dd>${esc(r.desc)}</dd><dt>Ukuran</dt><dd>${W}×${H} · ${O.fps} fps · ${mb.toFixed(1)} MB</dd><dt>Durasi seharusnya</dt><dd>${fmt(len,1)}</dd><dt>Durasi terbaca pemutar</dt><dd id="rdur">memeriksa…</dd>${r.warn?`<dt>Catatan</dt><dd>${esc(r.warn)}</dd>`:''}`;
+  $('rv').onloadedmetadata=()=>{const d=$('rv').duration,el=$('rdur');if(!el)return;
+    if(isFinite(d)&&d>0){el.textContent=fmt(d,1)+(Math.abs(d-len)<1.5?' ✓':' (berbeda dari seharusnya)');el.style.color=Math.abs(d-len)<1.5?'var(--ok)':'var(--er)'}
+    else{el.textContent='tidak tercatat di file ini';el.style.color='var(--er)'}};
+  const a=document.createElement('a');a.href=resUrl;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  showTab('p4');setTimeout(()=>$('res').scrollIntoView({behavior:'smooth',block:'nearest'}),50);
+  msg('Selesai. '+r.desc+', '+mb.toFixed(1)+' MB. Jika unduhan tidak muncul, buka tab Ekspor lalu tekan “Unduh lagi”.','o');
+}
+$('cx').onclick=()=>{abort=true;msg('Membatalkan…')};
+window.addEventListener('beforeunload',e=>{if(busy){e.preventDefault();e.returnValue=''}});
 $('ex').onclick=async()=>{
   if(busy)return;
-  if(!S.D.length)return msg('Klik "Lanjut ke sinkronisasi" dulu.','e');
-  if(!window.MediaRecorder||!cv.captureStream)return msg('Browser ini belum bisa merekam video. Pakai Chrome, Edge, atau Firefox terbaru.','e');
-  busy=true;sync=false;upd();
-  const ids=['ex','pl','go','sb','un','eq','sz'];ids.forEach(x=>$(x).disabled=true);
-  $('pg').hidden=false;$('pg').value=0;let wl=null,iv=0;
+  if(!S.L.length||!S.dur){showTab('p1');return msg('Pilih audio dan terapkan lirik dulu (langkah 1).','e')}
+  busy=true;abort=false;sync=false;upd();au.pause();au.playbackRate=1;
+  $('mn').inert=true;['pl','ex','png','sk'].forEach(x=>$(x).disabled=true);$('exw').hidden=false;setPg(0,'Menyiapkan…');
+  const keep=[W,H];let wl=null;
   try{
-    build();initAudio();if(AC)await AC.resume();
     try{wl=await navigator.wakeLock.request('screen')}catch(e){}
-    const mt=['video/mp4;codecs=avc1,mp4a.40.2','video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(x=>MediaRecorder.isTypeSupported(x))||'';
-    const vs=cv.captureStream(30);
-    if(mix)dest.stream.getAudioTracks().forEach(x=>vs.addTrack(x));
-    let rec;try{rec=new MediaRecorder(vs,mt?{mimeType:mt,videoBitsPerSecond:W>800?8e6:4e6}:{})}catch(e){rec=new MediaRecorder(vs)}
-    const ch=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
-    const fin=new Promise(r=>{rec.onstop=r});
-    au.playbackRate=1;au.pause();au.currentTime=0;await new Promise(r=>setTimeout(r,250));
-    if(gain)gain.gain.value=0;
-    const end=new Promise(r=>au.addEventListener('ended',r,{once:true}));
-    rec.start(1000);await play();
-    msg('Merekam (speaker dibisukan). Biarkan tab ini terbuka sampai selesai.');
-    iv=setInterval(()=>{$('pg').value=au.currentTime/S.dur;if(document.hidden)msg('Tab tersembunyi. Kembali ke tab ini agar video tidak macet.','e')},300);
-    await end;clearInterval(iv);await new Promise(r=>setTimeout(r,500));
-    rec.stop();await fin;
-    const type=rec.mimeType||mt||'video/webm',ext=/mp4/.test(type)?'mp4':'webm';
-    if(!ch.length)throw new Error('rekaman kosong');
-    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type}));a.download=S.slug+'.'+ext;
-    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
-    msg('Selesai. Video '+ext.toUpperCase()+' terunduh.'+(mix?'':' (tanpa audio: browser menolak pencampuran audio)'),'o');
-  }catch(err){msg('Gagal merekam: '+err.message,'e')}
-  finally{
-    clearInterval(iv);busy=false;if(gain)gain.gain.value=1;if(wl)try{wl.release()}catch(e){}
-    ids.forEach(x=>$(x).disabled=false);$('pg').hidden=true;upd();
+    rebuild();const[w,h]=expDims();setCanvas(w,h);await loadFont();
+    msg('Merender video…');
+    let r=null;
+    if(S.buf)r=await encodeWC();
+    if(!r)r=await recordRT();
+    await finish(r);
+  }catch(e){
+    if(e===CANCEL)msg('Ekspor dibatalkan.');else{console.error(e);msg('Gagal membuat video: '+(e&&e.message||e),'e')}
+  }finally{
+    busy=false;RT=false;if(wl)try{wl.release()}catch(e){}
+    $('mn').inert=false;['pl','ex','png','sk'].forEach(x=>$(x).disabled=false);$('exw').hidden=true;
+    setCanvas(...keep);rebuild();au.currentTime=S.t0;
   }
 };
 window.addEventListener('error',e=>msg('Error: '+e.message,'e'));
-setSize();loop();
+window.addEventListener('unhandledrejection',e=>msg('Error: '+(e.reason&&e.reason.message||e.reason),'e'));
+
+/* ================= init ================= */
+(function init(){
+  try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(p&&p.app==='lirik-jadikode'){
+    restore(p);
+    if(S.L.length)msg('Proyek sebelumnya dipulihkan. Pilih ulang file audio'+(p.file?' “'+p.file+'”':'')+' untuk melanjutkan.');
+    return}}}catch(e){}
+  applyUI();buildThemeUI();syncTrimUI();applySize();rebuild();showEngine();
+})();
+loadFont();
+loop();
 </script>
 </body>
 </html>
