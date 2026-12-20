@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Lirik Jadi Kode – pembuat video lirik</title>
+<style>
+:root{--bg:#07080d;--pn:#10131b;--ln:#252a3a;--tx:#e8ebf4;--mu:#8e96ab;--ac:#ffb454;--ok:#7ee787;--er:#ff6b81}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1000px;margin:auto;padding:20px 14px 70px;display:grid;gap:16px}
+@media(min-width:880px){.w{grid-template-columns:1fr 330px}.hd{grid-column:1/-1}.pv{position:sticky;top:14px;align-self:start}}
+h1{margin:0;font:700 24px ui-monospace,Consolas,monospace}h1 i{color:var(--ac);font-style:normal}
+h2{margin:0 0 6px;font-size:16px}
+p{margin:4px 0;color:var(--mu)}
+.c{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:14px;margin-bottom:16px}
+label{display:block;margin:10px 0 0;color:var(--mu);font-size:13px}
+input,select,textarea,button{font:inherit;color:var(--tx);background:#0a0c13;border:1px solid var(--ln);border-radius:7px;padding:8px 10px;width:100%;margin-top:4px}
+textarea{font-family:ui-monospace,Consolas,monospace;resize:vertical}
+button{cursor:pointer;background:#1a2030;width:auto;margin:8px 8px 0 0}
+button.p{background:var(--ac);color:#1a1200;border-color:var(--ac);font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#tap{display:block;width:100%;padding:18px;font-size:16px;margin:10px 0 0;border-color:var(--ac)}
+#nl{font:14px ui-monospace,Consolas,monospace;color:var(--ac);min-height:1.6em}
+#tb{max-height:300px;overflow:auto;margin-top:10px}
+.r{display:flex;gap:8px;align-items:center;padding:3px 0;border-bottom:1px solid #1a1e2b;height:30px}
+.r input{width:78px;margin:0;padding:3px 6px;flex:none}
+.r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:13px ui-monospace,Consolas,monospace}
+canvas{width:100%;max-width:330px;height:auto;display:block;margin:0 auto;background:#000;border-radius:8px;border:1px solid var(--ln)}
+#st{min-height:1.5em;font-size:13px;color:var(--mu)}#st.e{color:var(--er)}#st.o{color:var(--ok)}
+progress{width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="w">
+<header class="hd"><h1>lirik<i>.</i>jadiKode()</h1><p>Masukkan audio dan lirik, atur waktunya, unduh videonya. Semua berjalan di browser Anda, tanpa server.</p></header>
+<main>
+<section class="c">
+<h2>1. Bahan</h2>
+<label>File audio (MP3, M4A, WAV)<input type="file" id="af" accept="audio/*,video/*"></label>
+<label>Judul lagu<input id="ti" value="Kita Lewati Berdua"></label>
+<label>Lirik, satu baris per baris kode. Format LRC ([01:23.45] teks) juga bisa, waktunya otomatis terpakai.
+<textarea id="ly" rows="9" placeholder="namun percayalah&#10;kita akan lewati berdua&#10;di kala hujan turun"></textarea></label>
+<div class="g">
+<label>Gaya kode<select id="md"><option value="auto">Otomatis dari lirik</option><option value="raw">Manual (saya tulis kodenya)</option></select></label>
+<label>Ukuran video<select id="sz"><option value="576x1024">576×1024 (cepat)</option><option value="720x1280">720×1280</option><option value="1080x1920">1080×1920 (HD, berat)</option></select></label>
+</div>
+<button class="p" id="go">Lanjut ke sinkronisasi</button>
+</section>
+<section class="c" id="s2" hidden>
+<h2>2. Sinkronisasi waktu</h2>
+<p>Putar lagu, lalu ketuk tombol (atau tekan Spasi) tepat saat tiap baris mulai dinyanyikan. Waktu bisa diedit di tabel.</p>
+<button id="sb">Mulai tap-sync</button><button id="un">Ulang baris terakhir</button><button id="eq">Bagi rata otomatis</button>
+<button id="tap" disabled>KETUK saat baris ini dimulai</button>
+<div id="nl"></div>
+<div id="tb"></div>
+</section>
+</main>
+<aside class="pv c">
+<h2>3. Pratinjau dan unduh</h2>
+<canvas id="cv" width="576" height="1024"></canvas>
+<input type="range" id="sk" min="0" max="1" step="0.05" value="0" aria-label="Posisi lagu">
+<p><span id="tm">0:00</span></p>
+<button id="pl">▶ Putar</button><button class="p" id="ex">Unduh video</button>
+<progress id="pg" max="1" value="0" hidden></progress>
+<div id="st" role="status"></div>
+</aside>
+</div>
+<audio id="au" preload="auto"></audio>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),ez=x=>1-Math.pow(1-x,3);
+const FONT='"JetBrains Mono","Fira Code","SF Mono",Consolas,"DejaVu Sans Mono","Liberation Mono",monospace';
+const KW=new Set(['if','else','while','for','const','let','var','function','async','await','return','export','new','yield','import','from','try','catch','throw','true','false','null']);
+const au=$('au'),cv=$('cv'),cx=cv.getContext('2d'),bg=document.createElement('canvas'),bx=bg.getContext('2d');
+const S={L:[],T:[],D:[],TT:[],cs:0,zo:0,auto:true,dur:0,name:'lagu',slug:'lagu',url:''};
+let W=576,H=1024,AC=null,gain=null,dest=null,mix=false,busy=false,sync=false,K=0;
+const msg=(t,c='')=>{const e=$('st');e.textContent=t;e.className=c};
+const ident=w=>w.toLowerCase().replace(/[^\p{L}\p{N}_]/gu,'');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const P=Array.from({length:28},(_,i)=>{const r=n=>{const x=Math.sin(i*97.13+n*12.9898)*43758.5453;return x-Math.floor(x)};return{x:r(1),y:r(2),r:r(3)*5+2,v:r(4)*.02+.008,a:r(5)*.14+.04,c:r(6)<.6?'255,150,60':r(6)<.85?'255,90,90':'110,160,255'}});
+
+function initAudio(){
+  if(AC)return;
+  try{
+    AC=new(window.AudioContext||window.webkitAudioContext)();
+    const src=AC.createMediaElementSource(au);
+    gain=AC.createGain();dest=AC.createMediaStreamDestination();
+    src.connect(gain);gain.connect(AC.destination);src.connect(dest);mix=true;
+  }catch(e){mix=false}
+}
+async function play(){initAudio();if(AC)try{await AC.resume()}catch(e){}await au.play()}
+function setSize(){[W,H]=$('sz').value.split('x').map(Number);cv.width=W;cv.height=H;bg.width=Math.ceil(W/4);bg.height=Math.ceil(H/4)}
+
+function gen(l,i){
+  const w=l.trim().split(/\s+/).map(ident).filter(Boolean);
+  if(!w.length)return'  // '+l.trim();
+  const[o,m,...r]=w,a=r.slice(0,2).join(', '),t=r.slice(2).map(x=>'.'+x+'()').join('');
+  if(!m)return'  '+o+'();';
+  if(!r.length)return'  '+o+'.'+m+'();';
+  return'  '+[`${o}.${m}(${a})${t};`,`const ${o} = ${m}(${a})${t};`,`await ${o}.${m}(${a})${t};`,`if (${o}) ${m}(${a})${t};`][i%4];
+}
+function fixT(){
+  const n=S.L.length,dur=S.dur||60,a=Math.min(1.5,dur*.1),b=Math.max(a+.5,dur-4.5),T=S.T.slice(0,n);
+  for(let i=0;i<n;i++)if(T[i]==null||isNaN(T[i])){
+    let l=i-1;while(l>=0&&T[l]==null)l--;
+    let r=i+1;while(r<n&&T[r]==null)r++;
+    const tl=l>=0?T[l]:a,tr=r<n?T[r]:b;T[i]=tl+(i-l)*(tr-tl)/(r-l);
+  }
+  for(let i=0;i<n;i++){T[i]=clamp(T[i],.2,dur-1.2);if(i&&T[i]<T[i-1]+.15)T[i]=T[i-1]+.15}
+  return T;
+}
+function build(){
+  if(!S.L.length)return;
+  const T=fixT(),dur=S.dur||60,n=T.length;
+  S.auto=$('md').value==='auto';
+  let cs=dur>8?dur-3.6:dur*.6;cs=Math.min(Math.max(cs,T[n-1]+.9),dur-.4);S.cs=cs;
+  const w=$('ti').value.split(/\s+/).map(ident).filter(Boolean);
+  let nm=w.map((x,i)=>i?x[0].toUpperCase()+x.slice(1):x).join('')||'lagu';if(/^\d/.test(nm))nm='_'+nm;
+  S.name=nm;S.slug=w.join('-')||'lagu';
+  if(S.auto){S.D=['export async function '+nm+'() {',...S.L.map((l,i)=>gen(l,i)),'}'];S.TT=[0,...T,cs];S.zo=cs+.7}
+  else{S.D=S.L.slice();S.TT=T;S.zo=cs}
+}
+function tok(s){
+  if(/^\s*\/\//.test(s))return[[s,'#6b7385']];
+  const parts=s.match(/\s+|[\p{L}\p{N}_$]+|./gu)||[],out=[];let prev='';
+  for(let q=0;q<parts.length;q++){
+    const p=parts[q];let c='#d7dce8';
+    if(/^\s+$/.test(p)){out.push([p,c]);continue}
+    const nx=parts[q+1]||'';
+    if(/^[\p{L}_$]/u.test(p)){
+      if(prev==='.')c=nx==='('?'#e5c07b':'#5fb3ff';
+      else if(KW.has(p))c='#c678dd';
+      else if(nx==='(')c='#e5c07b';
+      else if(prev==='const'||prev==='let')c='#ff5d7a';
+      else c='#f4f6fb';
+    }else if(/^\d/.test(p))c='#ffa657';else c='#9aa4bd';
+    out.push([p,c]);prev=p;
+  }
+  return out;
+}
+
+function paint(c,tk,x,y,a,st){c.globalAlpha=a;for(const[sg,col]of tk){c.fillStyle=col;c.fillText(sg,x,y);x+=sg.length*st}c.globalAlpha=1}
+function draw(t){
+  const k=W/576,fs=26*k,lh=fs*1.7,n=S.D.length;
+  cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;
+  cx.fillStyle='#05060a';cx.fillRect(0,0,W,H);
+  P.forEach((p,j)=>{
+    const y=(((p.y-t*p.v)%1)+1)%1*H,x=p.x*W+Math.sin(t*.3+j)*10*k;
+    cx.fillStyle=`rgba(${p.c},${p.a})`;cx.beginPath();cx.arc(x,y,p.r*k*2,0,6.2832);cx.fill();
+  });
+  let i=-1;for(let q=0;q<n;q++){if(S.TT[q]<=t)i=q;else break}
+  if(i>=0){
+    cx.font=`600 ${fs}px ${FONT}`;const cw=cx.measureText('M').width;
+    const txt=S.D[i],t0=S.TT[i],nx=i+1<n?S.TT[i+1]:(S.auto?(S.dur||t+1):S.cs);
+    const td=Math.max(.05,Math.min((nx-t0)*.85,i===0&&S.auto?1.2:txt.length*.12+.3));
+    const ty=Math.floor(txt.length*clamp((t-t0)/td,0,1)+1e-9),typing=ty<txt.length;
+    const u=ez(clamp((t-t0)/.4,0,1)),p=i-1+u,z=ez(clamp((t-S.zo)/1.6,0,1));
+    const zs=2.3,mc=Math.max(...S.D.map(d=>d.length))+2;
+    const sf=Math.min(W*.88/(mc*cw),H*.4/(n*lh)),s=zs+(Math.min(sf,zs)-zs)*z;
+    const fp=p+((n-1)/2-p)*z,fy=H*.46+(H*.27-H*.46)*z,padL=W*(.06-.01*z);
+    const sh=len=>Math.max(0,(len+1)*cw*s+padL-W*.8),pl=i>0?S.D[i-1].length:0;
+    const shift=(sh(pl)+(sh(ty)-sh(pl))*u)*(1-z);
+    const gl=cx.createRadialGradient(W/2,fy,0,W/2,fy,W*.75);
+    gl.addColorStop(0,'rgba(255,170,70,.09)');gl.addColorStop(1,'rgba(255,170,70,0)');
+    cx.fillStyle=gl;cx.fillRect(0,0,W,H);
+    const bh=lh*s*1.05;
+    cx.fillStyle=`rgba(80,95,150,${.26*(1-z)})`;cx.fillRect(0,fy-bh/2,W,bh);
+    cx.fillStyle=`rgba(255,255,255,${.1*(1-z)})`;cx.fillRect(0,fy-bh/2,W,Math.max(1,k));cx.fillRect(0,fy+bh/2,W,Math.max(1,k));
+    cx.textBaseline='middle';cx.font=`600 ${fs*s}px ${FONT}`;
+    bx.setTransform(1,0,0,1,0,0);bx.clearRect(0,0,bg.width,bg.height);bx.setTransform(bg.width/W,0,0,bg.height/H,0,0);
+    bx.textBaseline='middle';bx.font=cx.font;
+    for(let j=z>.01?0:Math.max(0,i-8);j<=i;j++){
+      const y=fy+(j-fp)*lh*s;if(y<-lh*s||y>H+lh*s)continue;
+      const d=Math.abs(j-fp),a0=clamp(1-d*.3,.14,1),al=a0+(1-a0)*z,b=clamp(d*.9,0,1)*(1-z);
+      const tk=tok(j===i?txt.slice(0,ty):S.D[j]),st=cw*s;
+      if(b<.98)paint(cx,tk,padL-shift,y,al*(1-b),st);
+      if(b>.02)paint(bx,tk,padL-shift,y,al*b,st);
+    }
+    cx.globalAlpha=1;cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(bg,0,0,W,H);
+    if(z<.3&&(typing||Math.floor(t*2)%2===0)){
+      const x=padL-shift+ty*cw*s,y=fy+(i-fp)*lh*s,w=Math.max(2,fs*s*.09),h=lh*s*.72;
+      const ca=clamp(1-z*3,0,1);cx.globalAlpha=.16*ca;cx.fillStyle='#ffd9a0';cx.fillRect(x-w*2,y-h/2-w,w*5,h+w*2);cx.globalAlpha=ca;cx.fillStyle='#fff';cx.fillRect(x,y-h/2,w,h);cx.globalAlpha=1;
+    }
+    const ta=clamp((t-S.zo-1)/.6,0,1);
+    if(ta>0){
+      cx.save();cx.globalAlpha=ta;const y0=H*.64,h=H*.29;
+      cx.fillStyle='#0d1018';cx.fillRect(W*.04,y0,W*.92,h);
+      cx.fillStyle='rgba(255,255,255,.12)';cx.fillRect(W*.04,y0,W*.92,Math.max(1,k));
+      const cmd='~/'+S.slug+' → bun run '+S.name;let f=14*k;
+      cx.font=`600 ${f}px ${FONT}`;const mw=cx.measureText(cmd).width;if(mw>W*.84){f*=W*.84/mw;cx.font=`600 ${f}px ${FONT}`}
+      cx.textBaseline='top';
+      cx.fillStyle='#8e96ab';cx.fillText('MASALAH    KELUARAN    TERMINAL',W*.07,y0+f);
+      cx.fillStyle='#d7dce8';cx.fillText(cmd,W*.07,y0+f*3.2);
+      cx.fillStyle='#7ee787';cx.fillText('✓ selesai — 0 galat',W*.07,y0+f*4.8);
+      cx.restore();
+    }
+  }
+  const g=cx.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.75);
+  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.6)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+}
+function loop(){
+  const t=au.currentTime||0;
+  if(S.D.length)draw(t);
+  $('tm').textContent=fmt(t)+' / '+fmt(S.dur||0);
+  if(document.activeElement!==$('sk'))$('sk').value=t;
+  requestAnimationFrame(loop);
+}
+
+function renderTable(){
+  $('tb').innerHTML=S.L.map((l,i)=>`<div class="r"><input type="number" step="0.1" min="0" value="${S.T[i]==null?'':S.T[i].toFixed(2)}" data-i="${i}" aria-label="Detik baris ${i+1}"><span>${esc(l.trim())}</span></div>`).join('');
+}
+function upd(){
+  $('nl').textContent=sync&&K<S.L.length?'▸ '+S.L[K].trim():(K>=S.L.length&&S.L.length?'Semua baris sudah diberi waktu.':'');
+  $('tap').disabled=!sync;
+}
+function tap(){
+  if(!sync)return;
+  S.T[K]=Math.max(0,au.currentTime-.12);K++;renderTable();$('tb').scrollTop=Math.max(0,(K-2)*30);
+  if(K>=S.L.length){sync=false;au.pause();build();msg('Sinkronisasi selesai. Putar pratinjau untuk mengecek.','o')}
+  upd();
+}
+
+$('af').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(S.url)URL.revokeObjectURL(S.url);
+  S.url=URL.createObjectURL(f);S.dur=0;au.src=S.url;msg('Memuat audio…');
+};
+au.onloadedmetadata=()=>{
+  S.dur=isFinite(au.duration)?au.duration:0;$('sk').max=S.dur||1;
+  S.dur?msg('Audio siap ('+fmt(S.dur)+').','o'):msg('Durasi audio tidak terbaca. Coba ubah ke MP3 atau M4A.','e');
+};
+au.onerror=()=>msg('Audio tidak bisa dibaca browser. Ubah ke MP3, M4A, atau WAV.','e');
+['play','pause','ended'].forEach(ev=>au.addEventListener(ev,()=>{$('pl').textContent=au.paused?'▶ Putar':'❚❚ Jeda'}));
+$('sz').onchange=()=>{if(!busy)setSize()};
+$('md').onchange=build;$('ti').onchange=build;
+
+$('go').onclick=()=>{
+  if(!S.dur)return msg('Pilih file audio dulu dan tunggu sampai terbaca.','e');
+  const raw=$('ly').value.split(/\r?\n/).map(s=>s.replace(/\s+$/,'')).filter(s=>s.trim()&&!/^\s*\[[a-z]+:[^\]]*\]\s*$/i.test(s));
+  const L=[],T=[];
+  for(const r of raw){
+    const m=r.trim().match(/^\[(\d+):(\d+(?:[.,]\d+)?)\]\s*(.*)$/);
+    if(m){if(m[3].trim()){T.push(+m[1]*60+parseFloat(m[2].replace(',','.')));L.push(m[3])}}
+    else{T.push(null);L.push(r)}
+  }
+  if(!L.length)return msg('Isi liriknya dulu.','e');
+  S.L=L;S.T=T;sync=false;K=0;
+  $('s2').hidden=false;renderTable();setSize();build();upd();au.currentTime=0;
+  msg(T.every(x=>x!=null)?'Waktu dari LRC dipakai. Putar pratinjau atau langsung unduh.':'Lanjut: pakai tap-sync atau bagi rata.','o');
+  $('s2').scrollIntoView({behavior:'smooth',block:'start'});
+};
+$('sb').onclick=()=>{
+  if(!S.L.length)return;
+  sync=true;K=0;S.T=S.L.map(()=>null);renderTable();au.currentTime=0;upd();
+  document.activeElement.blur();play().catch(e=>msg('Gagal memutar: '+e.message,'e'));
+  msg('Tap-sync berjalan. Ketuk tepat saat baris dimulai.');
+};
+$('un').onclick=()=>{if(!sync||!K)return;K--;S.T[K]=null;renderTable();upd()};
+$('eq').onclick=()=>{
+  if(!S.L.length)return;sync=false;
+  const n=S.L.length,a=Math.min(1.5,S.dur*.1),b=Math.max(a+.5,S.dur-4.5);
+  S.T=S.L.map((_,i)=>a+i*(b-a)/n);renderTable();build();upd();msg('Waktu dibagi rata. Perbaiki di tabel bila perlu.','o');
+};
+$('tap').addEventListener('pointerdown',e=>{e.preventDefault();tap()});
+document.addEventListener('keydown',e=>{
+  if(sync&&e.code==='Space'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();tap()}
+});
+$('tb').addEventListener('change',e=>{
+  const i=e.target.dataset.i;if(i==null)return;
+  const v=parseFloat(e.target.value);S.T[+i]=isNaN(v)?null:v;build();
+});
+$('pl').onclick=()=>{
+  if(!S.dur)return msg('Pilih audio dulu.','e');
+  if(au.paused){build();play().catch(e=>msg('Gagal memutar: '+e.message,'e'))}else au.pause();
+};
+$('sk').oninput=e=>{au.currentTime=+e.target.value};
+
+$('ex').onclick=async()=>{
+  if(busy)return;
+  if(!S.D.length)return msg('Klik "Lanjut ke sinkronisasi" dulu.','e');
+  if(!window.MediaRecorder||!cv.captureStream)return msg('Browser ini belum bisa merekam video. Pakai Chrome, Edge, atau Firefox terbaru.','e');
+  busy=true;sync=false;upd();
+  const ids=['ex','pl','go','sb','un','eq','sz'];ids.forEach(x=>$(x).disabled=true);
+  $('pg').hidden=false;$('pg').value=0;let wl=null,iv=0;
+  try{
+    build();initAudio();if(AC)await AC.resume();
+    try{wl=await navigator.wakeLock.request('screen')}catch(e){}
+    const mt=['video/mp4;codecs=avc1,mp4a.40.2','video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(x=>MediaRecorder.isTypeSupported(x))||'';
+    const vs=cv.captureStream(30);
+    if(mix)dest.stream.getAudioTracks().forEach(x=>vs.addTrack(x));
+    let rec;try{rec=new MediaRecorder(vs,mt?{mimeType:mt,videoBitsPerSecond:W>800?8e6:4e6}:{})}catch(e){rec=new MediaRecorder(vs)}
+    const ch=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+    const fin=new Promise(r=>{rec.onstop=r});
+    au.pause();au.currentTime=0;await new Promise(r=>setTimeout(r,250));
+    if(gain)gain.gain.value=0;
+    const end=new Promise(r=>au.addEventListener('ended',r,{once:true}));
+    rec.start(1000);await play();
+    msg('Merekam (speaker dibisukan). Biarkan tab ini terbuka sampai selesai.');
+    iv=setInterval(()=>{$('pg').value=au.currentTime/S.dur;if(document.hidden)msg('Tab tersembunyi. Kembali ke tab ini agar video tidak macet.','e')},300);
+    await end;clearInterval(iv);await new Promise(r=>setTimeout(r,500));
+    rec.stop();await fin;
+    const type=rec.mimeType||mt||'video/webm',ext=/mp4/.test(type)?'mp4':'webm';
+    if(!ch.length)throw new Error('rekaman kosong');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type}));a.download=S.slug+'.'+ext;
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    msg('Selesai. Video '+ext.toUpperCase()+' terunduh.'+(mix?'':' (tanpa audio: browser menolak pencampuran audio)'),'o');
+  }catch(err){msg('Gagal merekam: '+err.message,'e')}
+  finally{
+    clearInterval(iv);busy=false;if(gain)gain.gain.value=1;if(wl)try{wl.release()}catch(e){}
+    ids.forEach(x=>$(x).disabled=false);$('pg').hidden=true;upd();
+  }
+};
+window.addEventListener('error',e=>msg('Error: '+e.message,'e'));
+setSize();loop();
+</script>
+</body>
+</html>
