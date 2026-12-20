@@ -28,6 +28,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #tb{max-height:300px;overflow:auto;margin-top:10px}
 .r{display:flex;gap:8px;align-items:center;padding:3px 0;border-bottom:1px solid #1a1e2b;height:30px}
 .r input{width:78px;margin:0;padding:3px 6px;flex:none}
+.r button{padding:1px 6px;margin:0;font-size:12px;flex:none}
 .r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:13px ui-monospace,Consolas,monospace}
 canvas{width:100%;max-width:330px;height:auto;display:block;margin:0 auto;background:#000;border-radius:8px;border:1px solid var(--ln)}
 #st{min-height:1.5em;font-size:13px;color:var(--mu)}#st.e{color:var(--er)}#st.o{color:var(--ok)}
@@ -53,8 +54,9 @@ progress{width:100%}
 </section>
 <section class="c" id="s2" hidden>
 <h2>2. Sinkronisasi waktu</h2>
-<p>Putar lagu, lalu ketuk tombol (atau tekan Spasi) tepat saat tiap baris mulai dinyanyikan. Waktu bisa diedit di tabel.</p>
-<button id="sb">Mulai tap-sync</button><button id="un">Ulang baris terakhir</button><button id="eq">Bagi rata otomatis</button>
+<p>Putar lagu lambat, ketuk tombol (atau Spasi) tepat saat tiap baris mulai dinyanyikan. Lalu koreksi di tabel: ▶ putar dari baris itu, ⏱ pakai posisi lagu sekarang, − / + geser 0,1 dtk.</p>
+<label>Kecepatan lagu saat tap-sync<select id="sp"><option value="1">Normal</option><option value="0.75" selected>Lambat 0,75×</option><option value="0.5">Sangat lambat 0,5×</option></select></label>
+<button id="sb">Mulai tap-sync</button><button id="un">Ulang baris terakhir</button><button id="eq">Bagi rata otomatis</button><button id="ofm">Semua −0,1 dtk</button><button id="ofp">Semua +0,1 dtk</button>
 <button id="tap" disabled>KETUK saat baris ini dimulai</button>
 <div id="nl"></div>
 <div id="tb"></div>
@@ -145,6 +147,8 @@ function tok(s){
   return out;
 }
 
+const CW=new Map();
+function cum(s){let c=CW.get(s);if(c)return c;let a=0;c=[];for(let q=0;q<s.length;q++){const r=((Math.sin(q*12.9898+s.length*78.233)*43758.5453)%1+1)%1;a+=(s[q]===' '?1.9:/[.(,]/.test(s[q])?1.5:1)*(.6+.8*r);c.push(a)}c=c.map(v=>v/a);CW.set(s,c);return c}
 function paint(c,tk,x,y,a,st){c.globalAlpha=a;for(const[sg,col]of tk){c.fillStyle=col;c.fillText(sg,x,y);x+=sg.length*st}c.globalAlpha=1}
 function draw(t){
   const k=W/576,fs=26*k,lh=fs*1.7,n=S.D.length;
@@ -158,35 +162,41 @@ function draw(t){
   if(i>=0){
     cx.font=`600 ${fs}px ${FONT}`;const cw=cx.measureText('M').width;
     const txt=S.D[i],t0=S.TT[i],nx=i+1<n?S.TT[i+1]:(S.auto?(S.dur||t+1):S.cs);
-    const td=Math.max(.05,Math.min((nx-t0)*.85,i===0&&S.auto?1.2:txt.length*.12+.3));
-    const ty=Math.floor(txt.length*clamp((t-t0)/td,0,1)+1e-9),typing=ty<txt.length;
-    const u=ez(clamp((t-t0)/.4,0,1)),p=i-1+u,z=ez(clamp((t-S.zo)/1.6,0,1));
-    const zs=2.3,mc=Math.max(...S.D.map(d=>d.length))+2;
-    const sf=Math.min(W*.88/(mc*cw),H*.4/(n*lh)),s=zs+(Math.min(sf,zs)-zs)*z;
-    const fp=p+((n-1)/2-p)*z,fy=H*.46+(H*.27-H*.46)*z,padL=W*(.06-.01*z);
-    const sh=len=>Math.max(0,(len+1)*cw*s+padL-W*.8),pl=i>0?S.D[i-1].length:0;
+    const hd=i===0&&S.auto,dl=hd?Math.min(.7,(nx-t0)*.3):0,td=hd?Math.min(1.3,Math.max(.05,(nx-t0)*.85-dl)):Math.max(.05,Math.min((nx-t0)*.92,txt.length*.35+.5));
+    const cm=cum(txt),pr=clamp((t-t0-dl)/td,0,1);let ty=0;while(ty<cm.length&&cm[ty]<=pr)ty++;
+    const typing=ty<txt.length,u=ez(clamp((t-t0)/(hd?1.5:.4),0,1)),p=hd?-2.6+2.6*u:i-1+u,z=ez(clamp((t-S.zo)/1.6,0,1));
+    const R=n+3,zs=2.3,mc=Math.max(...S.D.map(d=>d.length),S.name.length+6)+6;
+    const sf=Math.min(W*.88/(mc*cw),H*.42/(R*lh)),s=(zs+(Math.min(sf,zs)-zs)*z)*(1+.05*Math.exp(-(t-t0)*6)*(1-z));
+    const fp=p+((n-4)/2-p)*z,fy=H*.46+(H*.3-H*.46)*z,padL=W*(.06-.01*z),gx=3*cw*s;
+    const sh=len=>Math.max(0,(len+4)*cw*s+padL-W*.8),pl=i>0?S.D[i-1].length:0;
     const shift=(sh(pl)+(sh(ty)-sh(pl))*u)*(1-z);
     const gl=cx.createRadialGradient(W/2,fy,0,W/2,fy,W*.75);
     gl.addColorStop(0,'rgba(255,170,70,.09)');gl.addColorStop(1,'rgba(255,170,70,0)');
     cx.fillStyle=gl;cx.fillRect(0,0,W,H);
-    const bh=lh*s*1.05;
-    cx.fillStyle=`rgba(80,95,150,${.26*(1-z)})`;cx.fillRect(0,fy-bh/2,W,bh);
-    cx.fillStyle=`rgba(255,255,255,${.1*(1-z)})`;cx.fillRect(0,fy-bh/2,W,Math.max(1,k));cx.fillRect(0,fy+bh/2,W,Math.max(1,k));
+    const bh=lh*s*1.05,ba=(hd?u:1)*(1-z);
+    cx.save();cx.translate(W/2,H/2);cx.rotate((-.05+Math.sin(t*.45)*.018)*(1-z));cx.transform(1,(-.04+Math.sin(t*.31)*.015)*(1-z),0,1,0,0);cx.translate(-W/2,-H/2);
+    cx.fillStyle=`rgba(80,95,150,${.26*ba})`;cx.fillRect(-W,fy-bh/2,3*W,bh);
+    cx.fillStyle=`rgba(255,255,255,${.1*ba})`;cx.fillRect(-W,fy-bh/2,3*W,Math.max(1,k));cx.fillRect(-W,fy+bh/2,3*W,Math.max(1,k));
     cx.textBaseline='middle';cx.font=`600 ${fs*s}px ${FONT}`;
     bx.setTransform(1,0,0,1,0,0);bx.clearRect(0,0,bg.width,bg.height);bx.setTransform(bg.width/W,0,0,bg.height/H,0,0);
     bx.textBaseline='middle';bx.font=cx.font;
-    for(let j=z>.01?0:Math.max(0,i-8);j<=i;j++){
+    for(let j=z>.01||i<2?-3:Math.max(0,i-8);j<=i;j++){
       const y=fy+(j-fp)*lh*s;if(y<-lh*s||y>H+lh*s)continue;
-      const d=Math.abs(j-fp),a0=clamp(1-d*.3,.14,1),al=a0+(1-a0)*z,b=clamp(d*.9,0,1)*(1-z);
-      const tk=tok(j===i?txt.slice(0,ty):S.D[j]),st=cw*s;
-      if(b<.98)paint(cx,tk,padL-shift,y,al*(1-b),st);
-      if(b>.02)paint(bx,tk,padL-shift,y,al*b,st);
+      const d=Math.abs(j-fp),a0=clamp(1-d*.3,.14,1),al=a0+(1-a0)*z,b=clamp(d*.9,0,1)*(1-z),x0=padL-shift,st=cw*s;
+      let tk,gt=null;
+      if(j<0)tk=[[[S.name+'.ts — '+$('ti').value.toUpperCase(),'#9aa4bd']],[[S.name+'.ts  ','#fff'],['TS','#5aa9ff'],['    lirik.ts','#6b7385']],[['lagu › '+S.name+'.ts › ','#8e96ab'],['ƒ '+S.name,'#f5c04a']]][j+3];
+      else{tk=tok(j===i?txt.slice(0,ty):S.D[j]);gt=[[String(j+1).padStart(2),j===i?'#d7dce8':'#586079']]}
+      if(j===-2&&b<.98){cx.globalAlpha=al*(1-b);cx.fillStyle='#f5a524';cx.fillRect(x0,y-lh*s*.55,(S.name.length+4)*st,Math.max(2,3*k));cx.globalAlpha=1}
+      if(j===i&&b<.98){cx.globalAlpha=.9;cx.fillStyle='#3fd88a';cx.fillRect(x0+2.6*st,y-lh*s*.5,Math.max(2,2*k),lh*s);cx.globalAlpha=1}
+      for(const[c,o]of[[cx,1-b],[bx,b]])if(o>.02){if(gt)paint(c,gt,x0,y,al*o,st);paint(c,tk,j<0?x0:x0+gx,y,al*o,st)}
     }
     cx.globalAlpha=1;cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(bg,0,0,W,H);
     if(z<.3&&(typing||Math.floor(t*2)%2===0)){
-      const x=padL-shift+ty*cw*s,y=fy+(i-fp)*lh*s,w=Math.max(2,fs*s*.09),h=lh*s*.72;
+      const x=padL-shift+gx+ty*cw*s,y=fy+(i-fp)*lh*s,w=Math.max(2,fs*s*.09),h=lh*s*.72;
       const ca=clamp(1-z*3,0,1);cx.globalAlpha=.16*ca;cx.fillStyle='#ffd9a0';cx.fillRect(x-w*2,y-h/2-w,w*5,h+w*2);cx.globalAlpha=ca;cx.fillStyle='#fff';cx.fillRect(x,y-h/2,w,h);cx.globalAlpha=1;
+      if(typing&&ty>2){const f=fs*s*.28,pw=f*3.4,ph=f*1.7,px=x+w*3,py=y+h*.7;cx.font=`600 ${f}px ${FONT}`;cx.globalAlpha=.9;cx.fillStyle='#161b2a';cx.fillRect(px,py,pw,ph);cx.strokeStyle='#3a4260';cx.strokeRect(px,py,pw,ph);cx.fillStyle='#aab3cc';cx.textAlign='center';cx.fillText('Tab',px+pw/2,py+ph/2);cx.textAlign='left';cx.globalAlpha=1}
     }
+    cx.restore();
     const ta=clamp((t-S.zo-1)/.6,0,1);
     if(ta>0){
       cx.save();cx.globalAlpha=ta;const y0=H*.64,h=H*.29;
@@ -213,7 +223,7 @@ function loop(){
 }
 
 function renderTable(){
-  $('tb').innerHTML=S.L.map((l,i)=>`<div class="r"><input type="number" step="0.1" min="0" value="${S.T[i]==null?'':S.T[i].toFixed(2)}" data-i="${i}" aria-label="Detik baris ${i+1}"><span>${esc(l.trim())}</span></div>`).join('');
+  $('tb').innerHTML=S.L.map((l,i)=>`<div class="r" data-i="${i}"><input type="number" step="0.1" min="0" value="${S.T[i]==null?'':S.T[i].toFixed(2)}" data-i="${i}" aria-label="Detik baris ${i+1}"><button data-a="p" title="Putar dari baris ini">▶</button><button data-a="n" title="Pakai posisi lagu sekarang">⏱</button><button data-a="m">−</button><button data-a="a">+</button><span>${esc(l.trim())}</span></div>`).join('');
 }
 function upd(){
   $('nl').textContent=sync&&K<S.L.length?'▸ '+S.L[K].trim():(K>=S.L.length&&S.L.length?'Semua baris sudah diberi waktu.':'');
@@ -221,8 +231,8 @@ function upd(){
 }
 function tap(){
   if(!sync)return;
-  S.T[K]=Math.max(0,au.currentTime-.12);K++;renderTable();$('tb').scrollTop=Math.max(0,(K-2)*30);
-  if(K>=S.L.length){sync=false;au.pause();build();msg('Sinkronisasi selesai. Putar pratinjau untuk mengecek.','o')}
+  S.T[K]=Math.max(0,au.currentTime-.12*au.playbackRate);K++;renderTable();$('tb').scrollTop=Math.max(0,(K-2)*30);
+  if(K>=S.L.length){sync=false;au.pause();au.playbackRate=1;build();msg('Sinkronisasi selesai. Putar pratinjau untuk mengecek.','o')}
   upd();
 }
 
@@ -257,7 +267,7 @@ $('go').onclick=()=>{
 };
 $('sb').onclick=()=>{
   if(!S.L.length)return;
-  sync=true;K=0;S.T=S.L.map(()=>null);renderTable();au.currentTime=0;upd();
+  sync=true;K=0;S.T=S.L.map(()=>null);renderTable();au.currentTime=0;au.playbackRate=+$('sp').value;upd();
   document.activeElement.blur();play().catch(e=>msg('Gagal memutar: '+e.message,'e'));
   msg('Tap-sync berjalan. Ketuk tepat saat baris dimulai.');
 };
@@ -275,9 +285,18 @@ $('tb').addEventListener('change',e=>{
   const i=e.target.dataset.i;if(i==null)return;
   const v=parseFloat(e.target.value);S.T[+i]=isNaN(v)?null:v;build();
 });
+const shiftAll=d=>{S.T=S.T.map(x=>x==null?x:Math.max(0,x+d));renderTable();build()};
+$('ofm').onclick=()=>shiftAll(-.1);$('ofp').onclick=()=>shiftAll(.1);
+$('tb').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||sync)return;
+  const i=+b.parentNode.dataset.i,a=b.dataset.a,v=S.T[i];
+  if(a==='p'){au.playbackRate=1;build();au.currentTime=Math.max(0,fixT()[i]-1.5);play();return}
+  if(a==='n')S.T[i]=au.currentTime;else if(v!=null)S.T[i]=Math.max(0,v+(a==='a'?.1:-.1));
+  renderTable();build();
+});
 $('pl').onclick=()=>{
   if(!S.dur)return msg('Pilih audio dulu.','e');
-  if(au.paused){build();play().catch(e=>msg('Gagal memutar: '+e.message,'e'))}else au.pause();
+  if(au.paused){au.playbackRate=1;build();play().catch(e=>msg('Gagal memutar: '+e.message,'e'))}else au.pause();
 };
 $('sk').oninput=e=>{au.currentTime=+e.target.value};
 
@@ -297,7 +316,7 @@ $('ex').onclick=async()=>{
     let rec;try{rec=new MediaRecorder(vs,mt?{mimeType:mt,videoBitsPerSecond:W>800?8e6:4e6}:{})}catch(e){rec=new MediaRecorder(vs)}
     const ch=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
     const fin=new Promise(r=>{rec.onstop=r});
-    au.pause();au.currentTime=0;await new Promise(r=>setTimeout(r,250));
+    au.playbackRate=1;au.pause();au.currentTime=0;await new Promise(r=>setTimeout(r,250));
     if(gain)gain.gain.value=0;
     const end=new Promise(r=>au.addEventListener('ended',r,{once:true}));
     rec.start(1000);await play();
