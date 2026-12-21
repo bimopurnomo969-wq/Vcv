@@ -238,7 +238,7 @@ main[inert]{opacity:.55;pointer-events:none}
   <h2>Tampilan</h2>
   <p class="hint">Perubahan langsung terlihat di pratinjau. Sebelum audio dipilih, pratinjau memakai contoh lirik.</p>
   <h3>Gaya cepat (meniru video contoh)</h3>
-  <div class="acts"><button class="btn" type="button" data-pre="c1">Contoh 1 · Amber glow</button><button class="btn" type="button" data-pre="c2">Contoh 2 · Neon gelap</button></div>
+  <div class="acts"><button class="btn" type="button" data-pre="c1">Contoh 1 · Amber glow</button><button class="btn" type="button" data-pre="c2">Contoh 2 · Neon gelap</button><button class="btn" type="button" data-pre="c3">VS Code Dark+</button><button class="btn" type="button" data-pre="c4">GitHub Dark</button></div>
   <h3>Tema warna</h3>
   <div class="ths" id="ths"></div>
   <details class="dt"><summary>Atur warna sendiri</summary><div class="cps" id="cps"></div></details>
@@ -266,6 +266,7 @@ main[inert]{opacity:.55;pointer-events:none}
   </div>
 
   <div class="g2">
+    <label class="f">Baris yang panjang<select data-o="lm"><option value="follow">Memanjang, kamera mengikuti (disarankan)</option><option value="wrap">Dipecah ke baris baru</option><option value="fit">Teks diperkecil agar muat</option></select></label>
     <label class="f">Zoom teks<span class="rg"><input type="range" data-o="zsc" min="0.5" max="1.2" step="0.05"><output data-for="zsc"></output></span></label>
     <label class="f">Blur gerak saat pindah baris<span class="rg"><input type="range" data-o="fxm" min="0" max="150" step="10"><output data-for="fxm"></output></span></label>
     <label class="f">Cahaya mengikuti suara<span class="rg"><input type="range" data-o="fxa" min="0" max="150" step="10"><output data-for="fxa"></output></span></label>
@@ -279,9 +280,11 @@ main[inert]{opacity:.55;pointer-events:none}
     <label class="sw"><input type="checkbox" data-o="ohd"><span>Header nama file</span></label>
     <label class="sw"><input type="checkbox" data-o="oen"><span>Zoom-out di akhir</span></label>
     <label class="sw"><input type="checkbox" data-o="ote"><span>Layar terminal akhir</span></label>
-    <label class="sw"><input type="checkbox" data-o="wrap"><span>Pecah baris panjang (anti terpotong)</span></label>
     <label class="sw"><input type="checkbox" data-o="osq"><span>Garis bergelombang di kata</span></label>
     <label class="sw"><input type="checkbox" data-o="opb"><span>Bar progres lagu</span></label>
+    <label class="sw"><input type="checkbox" data-o="ovs"><span>Bingkai VS Code (judul, tab, status, minimap)</span></label>
+    <label class="sw"><input type="checkbox" data-o="ogd"><span>Garis indentasi</span></label>
+    <label class="sw"><input type="checkbox" data-o="otg"><span>Glow teks pada baris aktif</span></label>
   </div>
 
   <h3>Teks tambahan</h3>
@@ -368,13 +371,15 @@ const THEMES={
  nord:{n:'Nord',bg:'#1e222a',gl:'#88c0d0',bd:'#3b4252',kw:'#81a1c1',fn:'#88c0d0',pr:'#8fbcbb',vr:'#d08770',nm:'#b48ead',st:'#a3be8c',tx:'#eceff4',cm:'#616e88',pt:['#88c0d0','#81a1c1','#b48ead']},
  synth:{n:'Synthwave',bg:'#120d1f',gl:'#ff7edb',bd:'#4a2c7a',kw:'#fede5d',fn:'#36f9f6',pr:'#ff7edb',vr:'#72f1b8',nm:'#f97e72',st:'#ff8b39',tx:'#ffffff',cm:'#848bbd',pt:['#ff7edb','#36f9f6','#fede5d']},
  sakura:{n:'Sakura',bg:'#140a10',gl:'#ff8fb8',bd:'#5a2a43',kw:'#ff7aa8',fn:'#ffd1e0',pr:'#9ad1ff',vr:'#ffb4c8',nm:'#ffc27a',st:'#b5e8a0',tx:'#fff0f5',cm:'#8a6577',pt:['#ff8fb8','#ffc2d9','#c9a0ff']},
- matrix:{n:'Matrix',bg:'#020804',gl:'#00ff78',bd:'#0e3c20',kw:'#00ff9c',fn:'#9dff7a',pr:'#39d98a',vr:'#b6ffb0',nm:'#d7ff7a',st:'#8affc1',tx:'#c8ffd8',cm:'#2f6b43',pt:['#00ff78','#78ffa0','#00b45a']}
+ matrix:{n:'Matrix',bg:'#020804',gl:'#00ff78',bd:'#0e3c20',kw:'#00ff9c',fn:'#9dff7a',pr:'#39d98a',vr:'#b6ffb0',nm:'#d7ff7a',st:'#8affc1',tx:'#c8ffd8',cm:'#2f6b43',pt:['#00ff78','#78ffa0','#00b45a']},
+  vscode:{n:'VS Code Dark+',bg:'#1e1e1e',gl:'#3794ff',bd:'#264f78',kw:'#c586c0',fn:'#dcdcaa',pr:'#9cdcfe',vr:'#4fc1ff',nm:'#b5cea8',st:'#ce9178',tx:'#d4d4d4',cm:'#6a9955',pt:['#3794ff','#569cd6','#c586c0']},
+  ghdark:{n:'GitHub Dark',bg:'#0d1117',gl:'#58a6ff',bd:'#1f3350',kw:'#ff7b72',fn:'#d2a8ff',pr:'#79c0ff',vr:'#ffa657',nm:'#79c0ff',st:'#a5d6ff',tx:'#c9d1d9',cm:'#8b949e',pt:['#58a6ff','#d2a8ff','#ff7b72']}
 };
 const COLS=[['bg','Latar'],['gl','Cahaya / aksen'],['bd','Pita sorot'],['tx','Teks biasa'],['kw','Kata kunci'],['fn','Fungsi'],['pr','Properti'],['vr','Variabel'],['nm','Angka'],['st','String'],['cm','Komentar / nomor']];
 const FAMS={jb:'"JetBrains Mono"',fira:'"Fira Code"',cas:'"Cascadia Code","Cascadia Mono"',cons:'Consolas',sf:'"SF Mono",Menlo',cou:'"Courier New"',mono:'monospace'};
 const FALL=',"JetBrains Mono","Fira Code","SF Mono",Consolas,"DejaVu Sans Mono","Liberation Mono",monospace';
 const SIZES={'9:16':{s:[540,960],m:[720,1280],l:[1080,1920]},'4:5':{s:[576,720],m:[864,1080],l:[1080,1350]},'1:1':{s:[540,540],m:[720,720],l:[1080,1080]},'16:9':{s:[960,540],m:[1280,720],l:[1920,1080]}};
-const DEF={lang:'ts',fam:'jb',fwt:600,fsz:1,lh:1.7,tsp:1,fxp:100,fxg:100,fxt:100,fxv:100,fxs:0,oln:true,ocr:true,otb:true,obd:true,ohd:true,oen:true,ote:true,wm:'',tcmd:'',ra:'9:16',qs:'l',fps:30,fmt:'auto',qb:1.7,wrap:true,fxm:70,fxa:40,zsc:1,osq:true,opb:true,fad:.5,rt:120,sp:.75,zm:60,theme:'amber'};
+const DEF={lang:'ts',fam:'jb',fwt:600,fsz:1,lh:1.7,tsp:1,fxp:100,fxg:100,fxt:100,fxv:100,fxs:0,oln:true,ocr:true,otb:true,obd:true,ohd:true,oen:true,ote:true,wm:'',tcmd:'',ra:'9:16',qs:'l',fps:30,fmt:'auto',qb:1.7,lm:'follow',ovs:true,ogd:true,otg:true,fxm:70,fxa:40,zsc:1,osq:true,opb:true,fad:.5,rt:120,sp:.75,zm:60,theme:'amber'};
 const OUT={fsz:v=>Math.round(v*100)+'%',lh:v=>(+v).toFixed(2),tsp:v=>(+v).toFixed(1)+'×',fxp:v=>v+'%',fxg:v=>v+'%',fxt:v=>v+'%',fxv:v=>v+'%',fxs:v=>v+'%',fxm:v=>v+'%',fxa:v=>v+'%',zsc:v=>Math.round(v*100)+'%',fad:v=>v?v+' dtk':'mati',rt:v=>v+' ms'};
 let O={...DEF,col:{...THEMES.amber}};
 
@@ -440,7 +445,7 @@ function mk(L0,T0,t0,t1,dur,title){
   const[ew,eh]=expDims(),kk=Math.min(ew/576,eh/1024),cols=Math.max(12,Math.floor(ew*.84/(15.6*kk*O.fsz*1.35))),nD=[],nT=[],MP=[],GN=[];
   D.forEach((d,r)=>{
     const ly=r-st.off,ok=ly>=0&&ly<n,tN=r+1<TT.length?TT[r+1]:endT;let segs=[d];
-    if(O.wrap&&d.length>cols){segs=[];const ci=d.match(/^\s*/)[0]+'  ';let cur=d;
+    if(O.lm==='wrap'&&d.length>cols){segs=[];const ci=d.match(/^\s*/)[0]+'  ';let cur=d;
       while(cur.length>cols){let b=Math.max(cur.lastIndexOf(' ',cols),cur.lastIndexOf('.',cols-1),cur.lastIndexOf(',',cols));if(b<ci.length+4)b=cols;else if(cur[b]!==' ')b++;
         segs.push(cur.slice(0,b).replace(/\s+$/,''));cur=ci+cur.slice(b).replace(/^\s+/,'')}
       segs.push(cur)}
@@ -493,7 +498,7 @@ function tok(s,lg){
 }
 const CW=new Map();
 function cum(s){let c=CW.get(s);if(c)return c;let a=0;c=[];for(let q=0;q<s.length;q++){const r=((Math.sin(q*12.9898+s.length*78.233)*43758.5453)%1+1)%1;a+=(s[q]===' '?1.9:/[.(,]/.test(s[q])?1.5:1)*(.6+.8*r);c.push(a)}c=c.map(v=>v/a);if(CW.size>4000)CW.clear();CW.set(s,c);return c}
-let CHH=0;
+let CHH=0;const CUR=[1,1];
 function paint(c,tk,x,y,a,sw){c.globalAlpha=a;for(const[sg,r]of tk){
   if(r==='ag'&&CHH>0){c.globalAlpha=a*.8;c.fillStyle=sg.length&1?X.c1:X.c2;c.beginPath();const bx0=x-sw*.2,bw=sg.length*sw+sw*.4;if(c.roundRect)c.roundRect(bx0,y-CHH/2,bw,CHH,CHH*.24);else c.rect(bx0,y-CHH/2,bw,CHH);c.fill();c.globalAlpha=a}
   c.fillStyle=RC[r]||RC.tx;c.fillText(sg,x,y);x+=sg.length*sw}c.globalAlpha=1}
@@ -525,10 +530,10 @@ function draw(t){
     const td=hd?Math.min(1.3/O.tsp,Math.max(.05,(nx-ti0)*.85-dl)):Math.max(.05,Math.min((nx-ti0)*.92,(txt.length*.35+.5)/O.tsp));
     const cm=cum(txt),pr=clamp((t-ti0-dl)/td,0,1);let ty=0;while(ty<cm.length&&cm[ty]<=pr)ty++;
     const typing=ty<txt.length,u=ez(clamp((t-ti0)/(hd?1.5:.4),0,1)),p=hd?-2.6+2.6*u:i-1+u,z=ez(clamp((t-st.zo)/1.6,0,1));
-    const R=n+3,zs=2.3*O.zsc,sf=Math.min(W*.88/(st.mc*cw),H*.42/(R*lh)),fitA=q=>{let m=0;for(let a=Math.max(0,q-6);a<=q;a++)m=Math.max(m,D[a].length);return Math.min(zs,W*.78/((m+(O.oln?4:2))*cw))},zb=hd?fitA(i):fitA(i-1)+(fitA(i)-fitA(i-1))*u,s=(zb+(Math.min(sf,zb)-zb)*z)*(1+.05*Math.exp(-(t-ti0)*6)*(1-z));
+    const R=n+3,zs=2.3*O.zsc,sf=Math.min(W*.88/(st.mc*cw),H*.42/(R*lh)),fitA=q=>{let m=0;for(let a=Math.max(0,q-6);a<=q;a++)m=Math.max(m,D[a].length);return Math.min(zs,W*.78/((m+(O.oln?4:2))*cw))},zb=O.lm==='fit'?(hd?fitA(i):fitA(i-1)+(fitA(i)-fitA(i-1))*u):zs,s=(zb+(Math.min(sf,zb)-zb)*z)*(1+.05*Math.exp(-(t-ti0)*6)*(1-z));
     const gwid=O.oln?3:1,fp=p+((n-4)/2-p)*z,fy=H*.46+(H*.3-H*.46)*z,padL=W*(.06-.01*z),gx=gwid*cw*s,sw=cw*s;
     const sh=len=>Math.max(0,(len+gwid+1)*sw+padL-W*.8),pl=i>0?D[i-1].length:0;
-    const shift=0;
+    const c0=ty?cm[ty-1]:0,tyf=ty<cm.length?ty+(pr-c0)/Math.max(1e-6,cm[ty]-c0):ty,shift=O.lm==='follow'?(sh(pl)+(sh(tyf)-sh(pl))*u)*(1-z):0;CUR[0]=i+1;CUR[1]=ty+1;
     if(O.fxg>0){const gl=cx.createRadialGradient(W/2,fy,0,W/2,fy,W*.75);gl.addColorStop(0,rgba(C.gl,Math.min(.5,.09*O.fxg/100*(1+O.fxa/100*2.5*ampAt(t)))));gl.addColorStop(1,rgba(C.gl,0));cx.fillStyle=gl;cx.fillRect(0,0,W,H)}
     const bh=lh*s*1.05,ba=(hd?u:1)*(1-z),tf=O.fxt/100,mb=O.fxm/100*.75*(1-u)*(1-u);
     cx.save();cx.translate(W/2,H/2);cx.rotate((-.05+Math.sin(t*.45)*.018)*(1-z)*tf);cx.transform(1,(-.04+Math.sin(t*.31)*.015)*(1-z)*tf,0,1,0,0);cx.translate(-W/2,-H/2);
@@ -546,11 +551,12 @@ function draw(t){
       else{tk=tok(j===i?txt.slice(0,ty):D[j],st.lg);if(O.oln&&st.GN&&st.GN[j])gt=[[st.GN[j].padStart(2),j===i?'tx':'gu']]}
       if(j===-2&&b<.98){cx.globalAlpha=al*(1-b);cx.fillStyle=C.gl;cx.fillRect(x0,y-lh*s*.55,(st.name.length+4)*sw,Math.max(2,3*k));cx.globalAlpha=1}
       if(j===i&&O.oln&&b<.98){cx.globalAlpha=.9;cx.fillStyle='#3fd88a';cx.fillRect(x0+(gwid-.4)*sw,y-lh*s*.5,Math.max(2,2*k),lh*s);cx.globalAlpha=1}
-      for(const[c,o]of[[cx,1-b],[bx,b]])if(o>.02){if(gt)paint(c,gt,x0,y,al*o,sw);paint(c,tk,j<0?x0:x0+gx,y,al*o,sw)}
+      if(O.ogd&&j>0&&D[j].startsWith(' ')&&b<.98){cx.globalAlpha=al*.14*(1-b);cx.fillStyle=C.tx;cx.fillRect(x0+gx+sw*.12,y-lh*s*.5,Math.max(1,k*1.2),lh*s);cx.globalAlpha=1}
+      for(const[c,o]of[[cx,1-b],[bx,b]])if(o>.02){const gw=j===i&&c===cx&&O.otg&&O.fxg>0;if(gw){c.shadowColor=rgba(C.gl,.7);c.shadowBlur=fs*s*.3*O.fxg/100}if(gt)paint(c,gt,x0,y,al*o,sw);paint(c,tk,j<0?x0:x0+gx,y,al*o,sw);if(gw)c.shadowBlur=0}
     }
     cx.globalAlpha=1;cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(bg,0,0,W,H);
     if(O.ocr&&z<.3&&(typing||Math.floor(t*2)%2===0)){
-      const x=padL-shift+gx+ty*sw,y=fy+(i-fp)*lh*s,w=Math.max(2,fs*s*.09),h=lh*s*.72;
+      const x=padL-shift+gx+tyf*sw,y=fy+(i-fp)*lh*s,w=Math.max(2,fs*s*.09),h=lh*s*.72;
       const ca=clamp(1-z*3,0,1);cx.globalAlpha=.16*ca;cx.fillStyle=X.glc;cx.fillRect(x-w*2,y-h/2-w,w*5,h+w*2);cx.globalAlpha=ca;cx.fillStyle='#fff';cx.fillRect(x,y-h/2,w,h);cx.globalAlpha=1;
       if(O.otb&&typing&&ty>2){const wd=(txt.slice(0,ty).match(/[\p{L}\p{N}_$]+$/u)||['…'])[0],lb='(properti) '+wd+': string',f=fs*s*.3;cx.font=fontStr(O.fwt,f);const pw=cx.measureText(lb).width+f*1.4,ph=f*1.9,px=clamp(x-pw*.15,W*.03,W*.97-pw),py=y+h*.7;cx.globalAlpha=.9;cx.fillStyle=X.pb;cx.fillRect(px,py,pw,ph);cx.strokeStyle=X.ps;cx.lineWidth=1;cx.strokeRect(px,py,pw,ph);cx.fillStyle=X.pt;cx.textAlign='center';cx.fillText(lb,px+pw/2,py+ph/2);cx.textAlign='left';cx.globalAlpha=1}
     }
@@ -570,11 +576,32 @@ function draw(t){
       cx.restore();
     }
   }
-  if(O.opb&&S.L.length&&S.t1>S.t0){const pr=clamp((t-S.t0)/(S.t1-S.t0),0,1),bw=Math.max(2,3*k);cx.fillStyle='rgba(255,255,255,.1)';cx.fillRect(W*.06,H*.978,W*.88,bw);cx.fillStyle=C.gl;cx.fillRect(W*.06,H*.978,W*.88*pr,bw)}
+  if(O.opb&&S.L.length&&S.t1>S.t0){const pr=clamp((t-S.t0)/(S.t1-S.t0),0,1),bw=Math.max(2,3*k),py=O.ovs?H-26*k-bw:H*.978,px=O.ovs?0:W*.06,pw=O.ovs?W:W*.88;cx.fillStyle='rgba(255,255,255,.1)';cx.fillRect(px,py,pw,bw);cx.fillStyle=C.gl;cx.fillRect(px,py,pw*pr,bw)}
   const R0=Math.max(W,H);
   if(O.fxv>0){const g=cx.createRadialGradient(W/2,H/2,R0*.25,W/2,H/2,R0*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${Math.min(1,.6*O.fxv/100)})`);cx.fillStyle=g;cx.fillRect(0,0,W,H)}
   if(O.fxs>0){cx.fillStyle=`rgba(0,0,0,${.3*O.fxs/100})`;const step=Math.max(3,Math.round(4*k));for(let y=0;y<H;y+=step)cx.fillRect(0,y,W,Math.max(1,step/2))}
-  if(O.wm.trim()){cx.save();cx.globalAlpha=.55;cx.fillStyle='#fff';cx.font=fontStr(600,19*k);cx.textAlign='center';cx.textBaseline='middle';cx.fillText(O.wm.trim(),W/2,H*.962);cx.restore()}
+  if(O.ovs&&st.n){
+    cx.save();cx.globalAlpha=1;cx.textBaseline='middle';
+    const th=34*k,tbh=30*k,sbh=26*k,fn=(w,px)=>w+' '+px+'px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',tn=st.name+st.ext;
+    cx.fillStyle=mix(C.bg,'#000000',.4);cx.fillRect(0,0,W,th);
+    [['#ff5f57',16],['#febc2e',34],['#28c840',52]].forEach(([c,x])=>{cx.fillStyle=c;cx.beginPath();cx.arc(x*k,th/2,5.5*k,0,6.2832);cx.fill()});
+    cx.font=fn(500,12*k);cx.fillStyle=X.tmu;cx.textAlign='center';cx.fillText(tn+' — lirik — Visual Studio Code',W/2,th/2);
+    cx.fillStyle=mix(C.bg,'#000000',.22);cx.fillRect(0,th,W,tbh);
+    cx.font=fn(500,12.5*k);const tw=cx.measureText(tn).width+56*k;
+    cx.fillStyle=C.bg;cx.fillRect(0,th,tw,tbh);cx.fillStyle=C.gl;cx.fillRect(0,th,tw,Math.max(1.5,2*k));
+    cx.fillStyle=st.bc;cx.beginPath();cx.arc(15*k,th+tbh/2,3.5*k,0,6.2832);cx.fill();
+    cx.textAlign='left';cx.fillStyle=X.tmt;cx.fillText(tn,27*k,th+tbh/2);cx.fillStyle=X.tmu;cx.fillText('×',tw-17*k,th+tbh/2);
+    cx.globalAlpha=.55;cx.fillText('README.md',tw+14*k,th+tbh/2);cx.globalAlpha=1;
+    const mx=W-38*k,my0=th+tbh+10*k,my1=H-sbh-10*k,stp=Math.min(3.4*k,(my1-my0)/Math.max(D.length,1));
+    cx.fillStyle=rgba(C.bg,.6);cx.fillRect(mx-6*k,th+tbh,44*k,my1+10*k-th-tbh);
+    for(let r=0;r<=Math.min(i,D.length-1);r++){const ln=D[r].trim().length,ind=(D[r].length-D[r].trimStart().length)*.9*k;cx.globalAlpha=r===i?.95:.45;cx.fillStyle=r===i?C.gl:X.tmu;cx.fillRect(mx+Math.min(ind,10*k),my0+r*stp,Math.min(28*k,ln*.9*k+2*k),Math.max(1,stp*.55))}
+    cx.globalAlpha=.12;cx.fillStyle='#fff';cx.fillRect(mx-4*k,my0+Math.max(0,i-9)*stp,40*k,12*stp);cx.globalAlpha=1;
+    cx.fillStyle=mix(C.gl,'#000000',.5);cx.fillRect(0,H-sbh,W,sbh);
+    cx.font=fn(500,11.5*k);cx.fillStyle='#ffffff';cx.textAlign='left';cx.fillText('● main   ✓ 0   ⚠ 0',12*k,H-sbh/2);
+    cx.textAlign='right';cx.fillText('Ln '+CUR[0]+', Col '+CUR[1]+'    Spasi: 2    UTF-8    '+{ts:'TypeScript',py:'Python',raw:'JavaScript'}[st.lg],W-12*k,H-sbh/2);
+    cx.restore();
+  }
+  if(O.wm.trim()){cx.save();cx.globalAlpha=.55;cx.fillStyle='#fff';cx.font=fontStr(600,19*k);cx.textAlign='center';cx.textBaseline='middle';cx.fillText(O.wm.trim(),W/2,O.ovs?H-44*k:H*.962);cx.restore()}
 }
 
 /* ================= ukuran kanvas ================= */
@@ -751,8 +778,10 @@ $('t1b').onclick=()=>setTrim(S.t0,au.currentTime);
 $('t01').onclick=()=>setTrim(0,S.dur);
 
 /* ================= gaya cepat, API lirik, tebak waktu, ekspor LRC/SRT ================= */
-const PRE={c1:{t:'amber',o:{fxg:130,fxt:100,fxv:100,fxs:0,fxm:80,fxp:100,fxa:40,osq:true,ohd:true,obd:true,oln:true,fwt:600,fsz:1,zsc:1}},
-  c2:{t:'synth',c:{bg:'#020205'},o:{fxg:55,fxt:130,fxv:120,fxs:0,fxm:55,fxp:35,fxa:30,osq:false,ohd:false,obd:true,oln:true,fwt:700,fsz:1.05,zsc:1}}};
+const PRE={c1:{t:'amber',o:{fxg:130,fxt:100,fxv:100,fxs:0,fxm:80,fxp:100,fxa:40,osq:true,ohd:true,obd:true,oln:true,fwt:600,fsz:1,zsc:1,ovs:false,ogd:false,otg:true}},
+  c3:{t:'vscode',o:{fxg:45,fxt:40,fxv:80,fxs:0,fxm:40,fxp:15,fxa:20,osq:true,ohd:false,obd:true,oln:true,fwt:500,fsz:1,zsc:1,ovs:true,ogd:true,otg:true}},
+  c4:{t:'ghdark',o:{fxg:40,fxt:60,fxv:90,fxs:0,fxm:50,fxp:20,fxa:25,osq:true,ohd:false,obd:true,oln:true,fwt:500,fsz:1,zsc:1,ovs:true,ogd:true,otg:true}},
+  c2:{t:'synth',c:{bg:'#020205'},o:{fxg:55,fxt:130,fxv:120,fxs:0,fxm:55,fxp:35,fxa:30,osq:false,ohd:false,obd:true,oln:true,fwt:700,fsz:1.05,zsc:1,ovs:false,ogd:false,otg:true}}};
 function preset(k){const p=PRE[k];O={...O,...p.o,theme:p.t,col:{...THEMES[p.t],...(p.c||{})}};applyUI();buildThemeUI();loadFont();rebuild();save();msg('Gaya diterapkan. Semua bisa diatur lagi di bawah.','o')}
 document.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>preset(b.dataset.pre));
 async function findLy(){
